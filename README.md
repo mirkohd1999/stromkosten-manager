@@ -1,25 +1,20 @@
-# Stromkosten Manager
+# Stromkosten Manager – Dashboard-Karte 0.2.0 Beta
 
-Eigenständige deutschsprachige Home-Assistant-Integration – Beta 0.1.0.
+Eigenständige deutsche Karte für Home Assistant. Sie nutzt die vorhandenen Kostenstatistiken des Energie-Dashboards. Keine Python-Integration, keine Helfer, kein YAML.
 
-## Installation ohne YAML
+## Wechsel von Version 0.1.x
 
-[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=integration)
+Die alte Integration in Geräte & Dienste entfernen, falls eingerichtet. Das alte HACS-Repository (Kategorie Integration) deinstallieren und Home Assistant neu starten. Anschließend als Dashboard-Repository hinzufügen.
 
-1. In HACS unter den drei Punkten „Benutzerdefinierte Repositorys“ wählen.
-2. https://github.com/mirkohd1999/stromkosten-manager eintragen, Kategorie Integration auswählen.
-3. Stromkosten Manager herunterladen und Home Assistant neu starten.
-4. Einstellungen → Geräte & Dienste → Integration hinzufügen → Stromkosten Manager.
-5. Netzbezugszähler auswählen und monatlichen Abschlag, Grundpreis und Arbeitspreis eingeben.
-6. Die erzeugten Sensoren über „Zum Dashboard hinzufügen“ anzeigen.
+## Installation
 
-## Berechnung
+[In HACS öffnen](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin)
 
-Monatskosten = Netzbezug in kWh × Arbeitspreis + voller monatlicher Grundpreis.
-Verbleibender Abschlag = Abschlag − Monatskosten.
-Die Integration nutzt Langzeitstatistiken des Recorders und aktualisiert alle zehn Minuten.
-Erforderlich ist ein kumulativer Energiezähler mit Summenstatistik. Fehlende Daten werden nicht als null ausgegeben. Der erste Monat kann unvollständig sein. Jahreswerte beziehen sich auf das Kalenderjahr. Der Abschlag ist ein Budget, keine bestätigte Zahlung. Tarifänderungen berechnen historische Monate rückwirkend neu. Keine Einspeisevergütung. Prognosen sind Schätzungen.
+1. In HACS das Repository https://github.com/mirkohd1999/stromkosten-manager unter Benutzerdefinierte Repositorys als Dashboard hinzufügen.
+2. Herunterladen und Browser neu laden.
+3. Dashboard bearbeiten, Karte hinzufügen, Stromkosten Manager auswählen.
+4. Abschlag und Grundpreis eingeben. Fertig.
 
-## Beta-Status
+Voraussetzung: Im Energie-Dashboard muss Netzbezug mit Stromkosten eingerichtet sein. Die Karte liest dessen Kostenstatistik, einschließlich historischer Arbeitspreise. Einspeisevergütung wird nicht abgezogen. Grundpreis wird jeweils vollständig addiert und darf nicht bereits in der Kostenstatistik enthalten sein. Historische Grundpreise werden nicht gespeichert. Fehlende Monatsdaten werden nicht als null dargestellt.
 
-Noch nicht in einem echten Home Assistant getestet. Keine automatische Dashboard-Erstellung. Noch keine Aufnahme in den offiziellen HACS-Katalog. Tarifhistorie und weitere Tests stehen aus.
+Beta: Noch nicht in einem echten Home Assistant getestet. Nicht im offiziellen HACS-Katalog.

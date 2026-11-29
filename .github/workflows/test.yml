@@ -1,21 +1,8 @@
-name: Configuration flow test
+name: JavaScript validation
 on: [push, pull_request, workflow_dispatch]
 jobs:
-  smoke:
+  check:
     runs-on: ubuntu-latest
-    container: ghcr.io/home-assistant/home-assistant:2026.11.0
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          python -m compileall -q custom_components
-          python - <<'PY'
-          from custom_components.stromkosten_manager.config_flow import schema, StromkostenFlow
-          from homeassistant.helpers.config_validation import custom_serializer
-          import probatio
-          fields = probatio.to_field_list(schema({}), custom_serializer=custom_serializer)
-          assert isinstance(fields, list)
-          assert len(fields) == 4
-          fields = probatio.to_field_list(schema({}, include_meter=False), custom_serializer=custom_serializer)
-          assert len(fields) == 3
-          print("Config form serialization passed")
-          PY
+      - run: node --check dist/stromkosten-manager.js

@@ -1,4 +1,6 @@
 {
   "name": "Stromkosten Manager",
-  "homeassistant": "2026.1.0"
+  "filename": "stromkosten-manager.js",
+  "render_readme": true,
+  "homeassistant": "2024.8.0"
 }

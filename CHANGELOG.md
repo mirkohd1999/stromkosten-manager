@@ -1,5 +1,5 @@
 # Änderungen
 
-## 0.1.0 Beta
+## 0.2.0 Beta
 
-Erste öffentliche Testversion mit deutscher Einrichtung und Kostensensoren.
+Eigenständige Dashboard-Karte ersetzt die bisherige Python-Integration. Deutscher visueller Editor, Kostenstatistik, Abschlag und Monatsübersicht.
