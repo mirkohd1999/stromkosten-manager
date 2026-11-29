@@ -1,6 +1,9 @@
 """Stromkosten Manager – Konfiguration."""
 import math
-import voluptuous as vol
+try:
+    import probatio as vol
+except ImportError:
+    import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.helpers import selector
@@ -10,8 +13,8 @@ DOMAIN = "stromkosten_manager"
 def schema(data, include_meter=True):
     fields = {}
     if include_meter:
-        default = data.get("meter", vol.UNDEFINED)
-        fields[vol.Required("meter", default=default)] = selector.EntitySelector(
+        meter_key = vol.Required("meter", default=data["meter"]) if "meter" in data else vol.Required("meter")
+        fields[meter_key] = selector.EntitySelector(
             selector.EntitySelectorConfig(domain="sensor")
         )
     for key, default, maximum, step, unit in (
