@@ -13,7 +13,8 @@
       }
     },
     "error": {
-      "invalid_meter": "Bitte einen Energiezähler mit Summenstatistik auswählen (Wh, kWh oder MWh)."
+      "invalid_meter": "Bitte einen Energiezähler mit Summenstatistik auswählen (Wh, kWh oder MWh).",
+      "invalid_price": "Bitte gültige, nicht negative Preise eingeben."
     },
     "abort": {
       "already_configured": "Dieser Zähler wurde bereits eingerichtet."
@@ -23,9 +24,8 @@
     "step": {
       "init": {
         "title": "Tarif ändern",
-        "description": "Tarifänderungen berechnen auch frühere Monate mit den neuen Preisen. Der Zähler bleibt unverändert.",
+        "description": "Tarifänderungen berechnen auch frühere Monate mit den neuen Preisen.",
         "data": {
-          "meter": "Stromzähler (kumulierte Energie)",
           "payment": "Monatlicher Abschlag",
           "base": "Monatlicher Grundpreis",
           "price": "Arbeitspreis je kWh"
@@ -33,7 +33,8 @@
       }
     },
     "error": {
-      "invalid_change": "Der Zähler muss unverändert und gültig sein."
+      "invalid_change": "Der Zähler muss unverändert und gültig sein.",
+      "invalid_price": "Bitte gültige, nicht negative Preise eingeben."
     }
   }
 }
