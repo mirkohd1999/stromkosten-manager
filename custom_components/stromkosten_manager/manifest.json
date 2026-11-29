@@ -1,11 +1,9 @@
 {
   "domain": "stromkosten_manager",
   "name": "Stromkosten Manager",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "config_flow": true,
-  "dependencies": [
-    "recorder"
-  ],
+  "dependencies": [],
   "documentation": "https://github.com/mirkohd1999/stromkosten-manager",
   "issue_tracker": "https://github.com/mirkohd1999/stromkosten-manager/issues",
   "codeowners": [
@@ -13,5 +11,8 @@
   ],
   "iot_class": "local_polling",
   "integration_type": "service",
-  "requirements": []
+  "requirements": [],
+  "after_dependencies": [
+    "recorder"
+  ]
 }
