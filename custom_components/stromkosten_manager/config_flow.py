@@ -12,7 +12,7 @@ def schema(data, include_meter=True):
     if include_meter:
         default = data.get("meter", vol.UNDEFINED)
         fields[vol.Required("meter", default=default)] = selector.EntitySelector(
-            selector.EntitySelectorConfig(filter=[{"domain": "sensor"}])
+            selector.EntitySelectorConfig(domain="sensor")
         )
     for key, default, maximum, step, unit in (
         ("payment", 120.0, 100000, 0.01, "€"),
