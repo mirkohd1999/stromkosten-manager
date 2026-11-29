@@ -1,4 +1,4 @@
-/* Stromkosten Manager – eigenständige Dashboard-Karte, v0.2.0 */
+/* Stromkosten Manager – eigenständige Dashboard-Karte, v0.2.1 */
 const money = x => new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(x);
 const number = x => new Intl.NumberFormat("de-DE",{maximumFractionDigits:2}).format(x);
 const defaults = {abschlag:120,grundpreis:12.5};
@@ -54,22 +54,70 @@ class StromkostenManager extends HTMLElement {
   render(){
     const c=this.config||defaults,base=Number(c.grundpreis),payment=Number(c.abschlag);
     const valid=Number.isFinite(base)&&base>=0&&Number.isFinite(payment)&&payment>=0;
-    this.shadowRoot.innerHTML='<style>:host{display:block}ha-card{padding:18px}h2{font-size:20px;margin:0 0 16px}.amount{font-size:32px;font-weight:700}.line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--divider-color)}.muted{color:var(--secondary-text-color);font-size:12px}progress{width:100%;height:14px;accent-color:var(--primary-color)}details{margin-top:16px}summary{cursor:pointer}button{background:none;color:var(--primary-color);border:1px solid var(--divider-color);border-radius:8px;padding:8px;margin-top:12px;cursor:pointer}</style><ha-card><h2>⚡ Stromkosten Manager</h2><section></section></ha-card>';
+    const wasOpen=this.shadowRoot.querySelector("details")?.open||false;
+    this.shadowRoot.innerHTML=`
+      <style>
+        :host{display:block;color:var(--primary-text-color)}
+        ha-card{padding:18px;border-radius:var(--ha-card-border-radius,16px);overflow:hidden}
+        h2{display:flex;align-items:center;gap:12px;font-size:19px;line-height:1.3;margin:0 0 20px;font-weight:650}
+        .tile{display:inline-flex;flex:none;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--secondary-background-color);color:var(--secondary-text-color)}
+        .bolt{color:#f59e42;background:rgba(245,158,66,.14)}
+        ha-icon{--mdc-icon-size:20px}
+        .amount{font-size:clamp(28px,8vw,42px);line-height:1.2;font-weight:750;font-variant-numeric:tabular-nums;color:var(--budget-color);letter-spacing:-.8px;overflow-wrap:anywhere}
+        .status{display:inline-flex;align-items:center;gap:7px;color:var(--budget-color);font-size:13px;font-weight:600;margin:8px 0 16px}
+        .status ha-icon{--mdc-icon-size:18px}
+        .track{height:10px;border-radius:20px;background:var(--divider-color,rgba(128,128,128,.22));overflow:hidden}
+        .fill{height:100%;border-radius:20px;background:var(--budget-color);transition:width .25s ease}
+        .budget-caption{display:flex;justify-content:space-between;gap:8px;margin:6px 0 16px;font-size:12px;color:var(--secondary-text-color)}
+        .line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--divider-color);font-size:14px}
+        .line-label{display:flex;align-items:center;gap:10px;min-width:0}
+        strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+        .total{background:var(--secondary-background-color);border:0;border-radius:12px;padding:10px;margin-top:8px;font-weight:650}
+        details{margin-top:16px;border:1px solid var(--divider-color);border-radius:12px;padding:0 12px}
+        summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:13px 0;font-weight:600}
+        summary::-webkit-details-marker{display:none}
+        .chevron{transition:transform .2s}details[open] .chevron{transform:rotate(90deg)}
+        summary .chart-icon{margin-left:auto;color:var(--secondary-text-color)}
+        details .line:last-child{border:0}
+        button{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--primary-color);border:1px solid var(--divider-color);border-radius:10px;padding:9px 13px;margin-top:16px;cursor:pointer;font:inherit;font-weight:500}
+        button:hover{background:var(--secondary-background-color)}button:focus-visible,summary:focus-visible{outline:2px solid var(--primary-color);outline-offset:3px}
+        @media(prefers-reduced-motion:reduce){.fill,.chevron{transition:none}}
+      </style><ha-card><h2><span class="tile bolt"><ha-icon icon="mdi:lightning-bolt"></ha-icon></span>Stromkosten Manager</h2><section></section></ha-card>`;
     const section=this.shadowRoot.querySelector("section");
     const add=(tag,txt,cls,parent=section)=>{const el=document.createElement(tag);el.textContent=txt;if(cls)el.className=cls;parent.append(el);return el;};
+    const icon=(name,parent,cls)=>{const el=document.createElement("ha-icon");el.setAttribute("icon","mdi:"+name);el.setAttribute("aria-hidden","true");if(cls)el.className=cls;parent.append(el);return el;};
     if(this.error||!valid||this.cost===undefined){add("p",!valid?"Bitte gültige Tarifwerte eingeben.":this.error||"Kosten werden geladen …");}
     else{
       const b=balance(this.cost,base,payment);
-      const amount=add("div",money(Math.abs(b.left)),"amount");amount.style.color=b.left>=0?"var(--success-color, #2e9b55)":"var(--error-color, #db4545)";
-      add("div",b.left>=0?"Vom Abschlag noch übrig":"Abschlag überschritten");
-      if(payment>0){const p=document.createElement("progress");p.max=payment;p.value=Math.max(0,Math.min(payment,b.total));section.append(p);}
-      const line=(label,value,parent=section)=>{const el=add("div","","line",parent);add("span",label,"",el);add("strong",value,"",el);};
-      line("Monatlicher Abschlag",money(payment));line("Verbrauchskosten",money(this.cost));line("Grundpreis",money(base));line("Gesamtkosten",money(b.total));
-      const d=add("details","");add("summary","Monatsübersicht","",d);
-      for(const [key,cost] of this.rows){const [year,month]=key.split("-");line(month+"/"+year,money(cost+base),d);}
-      add("p","Grundpreis und Abschlag gelten als feste Monatswerte. Historische Grundpreise werden nicht gespeichert. Stromkosten stammen aus dem Energie-Dashboard.","muted");
+      const left=Math.round(b.left*100)/100;
+      const ratio=payment>0?b.total/payment:(b.total>0?Infinity:0);
+      const exceeded=left<0, warning=!exceeded&&payment>0&&ratio>=.8;
+      section.style.setProperty("--budget-color",exceeded?"var(--error-color, #e54848)":warning?"var(--warning-color, #e99a24)":"var(--success-color, #2eae65)");
+      add("div",money(Math.abs(left)),"amount");
+      const status=add("div","","status");icon(exceeded?"alert-circle-outline":warning?"alert-outline":"check-circle-outline",status);
+      add("span",exceeded?"Abschlag überschritten":left===0?"Abschlag ausgeschöpft":warning?"Abschlag fast aufgebraucht":"Vom Abschlag noch übrig","",status);
+      const track=add("div","","track");
+      track.setAttribute("role","progressbar");track.setAttribute("aria-label","Ausgeschöpfter Abschlag");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");
+      const pct=Math.max(0,Math.min(100,ratio*100));track.setAttribute("aria-valuenow",String(Math.round(pct)));
+      add("div","","fill",track).style.width=pct+"%";
+      const cap=add("div","","budget-caption");
+      add("span","Abschlag ausgeschöpft","",cap);
+      add("span",Number.isFinite(ratio)?number(ratio*100)+" %":"Kein Abschlag","",cap);
+      const line=(label,value,parent=section,ico="",total=false)=>{
+        const el=add("div","",total?"line total":"line",parent);
+        const lab=add("span","","line-label",el);
+        if(ico)icon(ico,add("span","","tile",lab));
+        add("span",label,"",lab);add("strong",value,"",el);
+      };
+      line("Monatlicher Abschlag",money(payment),section,"calendar-month-outline");
+      line("Verbrauchskosten",money(this.cost),section,"lightning-bolt-outline");
+      line("Grundpreis",money(base),section,"layers-outline");
+      line("Gesamtkosten",money(b.total),section,"calculator",true);
+      const d=add("details","");d.open=wasOpen;
+      const summary=add("summary","", "",d);icon("chevron-right",summary,"chevron");add("span","Monatsübersicht","",summary);icon("chart-bar",summary,"chart-icon");
+      for(const [key,cost] of this.rows){const [year,month]=key.split("-");line(new Intl.DateTimeFormat("de-DE",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(Number(year),Number(month)-1,1))),money(cost+base),d);}
     }
-    const button=add("button","Aktualisieren");button.onclick=()=>this.refresh();
+    const button=add("button","");button.type="button";icon("refresh",button);add("span","Aktualisieren","",button);button.onclick=()=>this.refresh();
   }
 }
 class StromkostenManagerEditor extends HTMLElement {
