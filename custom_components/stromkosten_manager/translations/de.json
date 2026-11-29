@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Stromkosten Manager einrichten",
+        "description": "Wähle deinen Netzbezug-Zähler und gib die Bruttopreise ein.",
+        "data": {
+          "meter": "Stromzähler (kumulierte Energie)",
+          "payment": "Monatlicher Abschlag",
+          "base": "Monatlicher Grundpreis",
+          "price": "Arbeitspreis je kWh"
+        }
+      }
+    },
+    "error": {
+      "invalid_meter": "Bitte einen Energiezähler mit Summenstatistik auswählen (Wh, kWh oder MWh)."
+    },
+    "abort": {
+      "already_configured": "Dieser Zähler wurde bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tarif ändern",
+        "description": "Tarifänderungen berechnen auch frühere Monate mit den neuen Preisen. Der Zähler bleibt unverändert.",
+        "data": {
+          "meter": "Stromzähler (kumulierte Energie)",
+          "payment": "Monatlicher Abschlag",
+          "base": "Monatlicher Grundpreis",
+          "price": "Arbeitspreis je kWh"
+        }
+      }
+    },
+    "error": {
+      "invalid_change": "Der Zähler muss unverändert und gültig sein."
+    }
+  }
+}
