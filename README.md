@@ -1,4 +1,4 @@
-# Stromkosten Manager – Dashboard-Karte 0.2.0 Beta
+# Stromkosten Manager – Dashboard-Karte 0.2.1 Beta
 
 Eigenständige deutsche Karte für Home Assistant. Sie nutzt die vorhandenen Kostenstatistiken des Energie-Dashboards. Keine Python-Integration, keine Helfer, kein YAML.
 
@@ -18,3 +18,5 @@ Die alte Integration in Geräte & Dienste entfernen, falls eingerichtet. Das alt
 Voraussetzung: Im Energie-Dashboard muss Netzbezug mit Stromkosten eingerichtet sein. Die Karte liest dessen Kostenstatistik, einschließlich historischer Arbeitspreise. Einspeisevergütung wird nicht abgezogen. Grundpreis wird jeweils vollständig addiert und darf nicht bereits in der Kostenstatistik enthalten sein. Historische Grundpreise werden nicht gespeichert. Fehlende Monatsdaten werden nicht als null dargestellt.
 
 Beta: Noch nicht in einem echten Home Assistant getestet. Nicht im offiziellen HACS-Katalog.
+
+Die Budgetanzeige wechselt zwischen Grün (unter 80 %), Orange (ab 80 % bis 100 %) und Rot (Abschlag überschritten). Betrag, Status und Balken verwenden dieselbe Farbe.
