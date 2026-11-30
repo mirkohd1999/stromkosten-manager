@@ -1,4 +1,4 @@
-/* Stromkosten Manager – eigenständige Dashboard-Karte, v0.2.1 */
+/* Stromkosten Manager – eigenständige Dashboard-Karte, v0.2.2 */
 const money = x => new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(x);
 const number = x => new Intl.NumberFormat("de-DE",{maximumFractionDigits:2}).format(x);
 const defaults = {abschlag:120,grundpreis:12.5};
@@ -47,14 +47,15 @@ class StromkostenManager extends HTMLElement {
       const current=y+"-"+String(m).padStart(2,"0");
       if(counts.get(current)!==ids.size)throw Error("Für den aktuellen Monat fehlen noch Kostenstatistiken. Prüfe das Energie-Dashboard.");
       this.rows=[...totals].filter(([key])=>counts.get(key)===ids.size&&key<=current).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,12);
-      this.cost=totals.get(current);this.error=null;
+      this.cost=totals.get(current);this.currentMonth=new Intl.DateTimeFormat("de-DE",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,1)));this.error=null;
     }catch(e){this.error=e.message||String(e);}
     finally{this.busy=false;this.render();}
   }
   render(){
     const c=this.config||defaults,base=Number(c.grundpreis),payment=Number(c.abschlag);
     const valid=Number.isFinite(base)&&base>=0&&Number.isFinite(payment)&&payment>=0;
-    const wasOpen=this.shadowRoot.querySelector("details")?.open||false;
+    const wasOpen=this.shadowRoot.querySelector(".history")?.open||false;
+    const detailsOpen=this.shadowRoot.querySelector(".cost-details")?.open||false;
     this.shadowRoot.innerHTML=`
       <style>
         :host{display:block;color:var(--primary-text-color)}
@@ -63,7 +64,7 @@ class StromkostenManager extends HTMLElement {
         .tile{display:inline-flex;flex:none;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--secondary-background-color);color:var(--secondary-text-color)}
         .bolt{color:#f59e42;background:rgba(245,158,66,.14)}
         ha-icon{--mdc-icon-size:20px}
-        .amount{font-size:clamp(28px,8vw,42px);line-height:1.2;font-weight:750;font-variant-numeric:tabular-nums;color:var(--budget-color);letter-spacing:-.8px;overflow-wrap:anywhere}
+        .hero{text-align:center;padding:6px 0 4px}.month{color:var(--secondary-text-color);font-size:13px;margin-bottom:12px}.hero-label{color:var(--secondary-text-color);font-size:14px;margin-bottom:5px}.amount{font-size:clamp(28px,8vw,42px);line-height:1.2;font-weight:750;font-variant-numeric:tabular-nums;color:var(--primary-text-color);letter-spacing:-.8px;overflow-wrap:anywhere}
         .status{display:inline-flex;align-items:center;gap:7px;color:var(--budget-color);font-size:13px;font-weight:600;margin:8px 0 16px}
         .status ha-icon{--mdc-icon-size:18px}
         .track{height:10px;border-radius:20px;background:var(--divider-color,rgba(128,128,128,.22));overflow:hidden}
@@ -93,27 +94,31 @@ class StromkostenManager extends HTMLElement {
       const ratio=payment>0?b.total/payment:(b.total>0?Infinity:0);
       const exceeded=left<0, warning=!exceeded&&payment>0&&ratio>=.8;
       section.style.setProperty("--budget-color",exceeded?"var(--error-color, #e54848)":warning?"var(--warning-color, #e99a24)":"var(--success-color, #2eae65)");
-      add("div",money(Math.abs(left)),"amount");
-      const status=add("div","","status");icon(exceeded?"alert-circle-outline":warning?"alert-outline":"check-circle-outline",status);
-      add("span",exceeded?"Abschlag überschritten":left===0?"Abschlag ausgeschöpft":warning?"Abschlag fast aufgebraucht":"Vom Abschlag noch übrig","",status);
+      const hero=add("div","","hero");
+      add("div",this.currentMonth||"Aktueller Monat","month",hero);
+      add("div","Monatliche Gesamtkosten","hero-label",hero);
+      add("div",money(b.total),"amount",hero);
+      const status=add("div","","status",hero);icon(exceeded?"alert-circle-outline":warning?"alert-outline":"check-circle-outline",status);
+      add("span",exceeded?money(Math.abs(left))+" über dem Abschlag":left===0?"Abschlag ausgeschöpft":money(left)+" vom Abschlag übrig","",status);
       const track=add("div","","track");
       track.setAttribute("role","progressbar");track.setAttribute("aria-label","Ausgeschöpfter Abschlag");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");
       const pct=Math.max(0,Math.min(100,ratio*100));track.setAttribute("aria-valuenow",String(Math.round(pct)));
       add("div","","fill",track).style.width=pct+"%";
       const cap=add("div","","budget-caption");
-      add("span","Abschlag ausgeschöpft","",cap);
-      add("span",Number.isFinite(ratio)?number(ratio*100)+" %":"Kein Abschlag","",cap);
+      add("span","Abschlag: "+money(payment),"",cap);
+      const percent=add("span",Number.isFinite(ratio)?number(ratio*100)+" %":"Kein Abschlag","",cap);percent.style.color="var(--budget-color)";
       const line=(label,value,parent=section,ico="",total=false)=>{
         const el=add("div","",total?"line total":"line",parent);
         const lab=add("span","","line-label",el);
         if(ico)icon(ico,add("span","","tile",lab));
         add("span",label,"",lab);add("strong",value,"",el);
       };
-      line("Monatlicher Abschlag",money(payment),section,"calendar-month-outline");
-      line("Verbrauchskosten",money(this.cost),section,"lightning-bolt-outline");
-      line("Grundpreis",money(base),section,"layers-outline");
-      line("Gesamtkosten",money(b.total),section,"calculator",true);
-      const d=add("details","");d.open=wasOpen;
+      const costs=add("details","","cost-details");costs.open=detailsOpen;
+      const cs=add("summary","","",costs);icon("chevron-right",cs,"chevron");add("span","Kostendetails","",cs);icon("receipt-text-outline",cs,"chart-icon");
+      line("Monatlicher Abschlag",money(payment),costs,"calendar-month-outline");
+      line("Verbrauchskosten",money(this.cost),costs,"lightning-bolt-outline");
+      line("Grundpreis",money(base),costs,"layers-outline");
+      const d=add("details","","history");d.open=wasOpen;
       const summary=add("summary","", "",d);icon("chevron-right",summary,"chevron");add("span","Monatsübersicht","",summary);icon("chart-bar",summary,"chart-icon");
       for(const [key,cost] of this.rows){const [year,month]=key.split("-");line(new Intl.DateTimeFormat("de-DE",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(Number(year),Number(month)-1,1))),money(cost+base),d);}
     }
