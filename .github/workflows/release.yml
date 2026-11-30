@@ -16,8 +16,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v0.3.0 >/dev/null 2>&1; then
+          if gh release view v0.3.1 >/dev/null 2>&1; then
             echo "Release already exists"
           else
-            gh release create v0.3.0 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v0.3.0 – International edition" --notes "Automatic Home Assistant language and currency selection; 27 translations; compact monthly cost overview. Beta: real-world testing pending."
+            gh release create v0.3.1 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v0.3.1 – International edition" --notes "Automatic Home Assistant language and currency selection; 33 languages including all 24 EU official languages; compact monthly cost overview. Beta: real-world testing pending."
           fi
