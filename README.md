@@ -12,6 +12,8 @@
 
 Stromkosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. Sie zeigt die aktuellen monatlichen Stromkosten inklusive Grundpreis und vergleicht sie mit deinem Abschlag. Die Daten stammen direkt aus dem Energie-Dashboard.
 
+[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin)
+
 ### Funktionen
 
 - Monatliche Gesamtkosten auf einen Blick
@@ -25,8 +27,6 @@ Stromkosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. 
 - Grafischer Editor – keine YAML-Konfiguration und keine zusätzlichen Helfer nötig
 
 ### Installation über HACS
-
-[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin)
 
 1. Öffne HACS und füge bei Bedarf unter **Benutzerdefinierte Repositorys** die Adresse `https://github.com/mirkohd1999/stromkosten-manager` als **Dashboard** hinzu.
 2. Lade Stromkosten Manager herunter.
@@ -43,9 +43,6 @@ Im Energie-Dashboard muss der Netzbezug mit Stromkosten eingerichtet sein. Die K
 
 Der Grundpreis darf nicht bereits in den Kostenstatistiken enthalten sein. Historische Arbeitspreise werden über die gespeicherten Kosten berücksichtigt; für historische Grundpreise verwendet die Karte den aktuell eingestellten Wert. Einspeisevergütung wird bei vollständigen Vergütungsstatistiken abgezogen; andernfalls bleiben die Kosten brutto und die fehlenden Daten werden unter Kostendetails angezeigt. Fehlende Monatsdaten werden nicht als null ausgegeben.
 
-### Sprachen
-
-Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Tschechisch, Slowakisch, Dänisch, Schwedisch, Norwegisch, Finnisch, Griechisch, Rumänisch, Ungarisch, Bulgarisch, Kroatisch, Slowenisch, Estnisch, Lettisch, Litauisch, Ukrainisch, Russisch, Türkisch, Isländisch, Irisch, Maltesisch, Katalanisch, Serbisch, Albanisch und Mazedonisch. Andere Sprachen verwenden Englisch.
 
 ## English
 
