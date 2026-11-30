@@ -1,0 +1,23 @@
+name: Publish HACS release
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/release.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check dist/stromkosten-manager.js
+      - name: Publish beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.3.0 >/dev/null 2>&1; then
+            echo "Release already exists"
+          else
+            gh release create v0.3.0 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v0.3.0 – International edition" --notes "Automatic Home Assistant language and currency selection; 27 translations; compact monthly cost overview. Beta: real-world testing pending."
+          fi
