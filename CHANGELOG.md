@@ -1,13 +1,9 @@
-# Änderungen
+# Changelog
 
-## 0.3.1 Beta
+## v1.0.0
 
-33 Sprachvarianten plus norwegischer Sprachalias, automatische Währung, Release-Automatisierung und MIT-Lizenz.
-
-## 0.2.1 Beta
-
-Modernisierte Oberfläche mit Symbolen, hervorgehobenen Gesamtkosten, synchroner Budgetampel und Prozentanzeige. Hinweistext aus der Karte entfernt; Monatsübersicht bleibt beim Aktualisieren geöffnet.
-
-## 0.2.0 Beta
-
-Eigenständige Dashboard-Karte ersetzt die bisherige Python-Integration. Deutscher visueller Editor, Kostenstatistik, Abschlag und Monatsübersicht.
+- Public international edition with 33 languages.
+- Monthly electricity costs including fixed fee and remaining budget.
+- Automatic budget colors, collapsible cost details and monthly history.
+- Visual configuration, automatic locale and currency, light and dark themes.
+- HACS-compatible dashboard distribution.
