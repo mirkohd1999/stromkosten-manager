@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0
+
+- Automatic solar and grid export detection.
+- Deduct recorded export compensation when complete.
+- Estimated solar savings and energy statistics in expandable cost details.
+- Missing-data indicators and English fallback for new solar labels.
+
 ## v1.0.1
 
 - HACS repository validation passed with all checks enabled.
