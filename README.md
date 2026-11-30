@@ -1,4 +1,4 @@
-# Stromkosten Manager – Dashboard-Karte 0.2.1 Beta
+# Stromkosten Manager – Dashboard-Karte 0.3.1 Beta
 
 Eigenständige deutsche Karte für Home Assistant. Sie nutzt die vorhandenen Kostenstatistiken des Energie-Dashboards. Keine Python-Integration, keine Helfer, kein YAML.
 
@@ -20,3 +20,11 @@ Voraussetzung: Im Energie-Dashboard muss Netzbezug mit Stromkosten eingerichtet 
 Beta: Noch nicht in einem echten Home Assistant getestet. Nicht im offiziellen HACS-Katalog.
 
 Die Budgetanzeige wechselt zwischen Grün (unter 80 %), Orange (ab 80 % bis 100 %) und Rot (Abschlag überschritten). Betrag, Status und Balken verwenden dieselbe Farbe.
+
+## International edition
+
+![Illustrative preview with example values](docs/preview.svg)
+
+Automatically uses Home Assistant's language and currency. All 24 EU official languages plus Norwegian, Icelandic, Ukrainian, Russian, Turkish, Catalan, Serbian, Albanian and Macedonian. Other languages fall back to English. Translations are not professionally reviewed. Currency formatting does not convert values: configure budget and fixed fee in the currency used by your Energy dashboard.
+
+[Install with HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin). Add the repository as a dashboard if needed. No YAML required.
