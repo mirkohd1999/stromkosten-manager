@@ -28,7 +28,7 @@ Stromkosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. 
 
 ### Installation über HACS
 
-1. Öffne HACS und füge bei Bedarf unter **Benutzerdefinierte Repositorys** die Adresse `https://github.com/mirkohd1999/stromkosten-manager` als **Dashboard** hinzu.
+1. [Öffne HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin) und füge bei Bedarf unter **Benutzerdefinierte Repositorys** die Adresse `https://github.com/mirkohd1999/stromkosten-manager` als **Dashboard** hinzu.
 2. Lade Stromkosten Manager herunter.
 3. Aktualisiere den Browser.
 4. Bearbeite dein Dashboard, wähle **Karte hinzufügen** und suche nach **Stromkosten Manager**.
