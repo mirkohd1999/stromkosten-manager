@@ -6,11 +6,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![JavaScript validation](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/test.yml/badge.svg)](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/test.yml)
 
-[Deutsch](#deutsch) · [English](#english)
 
 <p align="center"><img src="docs/preview.svg" width="420" alt="Stromkosten Manager – illustrative dashboard preview"></p>
 
-## Deutsch
 
 Stromkosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. Sie zeigt die aktuellen monatlichen Stromkosten inklusive Grundpreis und vergleicht sie mit deinem Abschlag. Die Daten stammen direkt aus dem Energie-Dashboard.
 
