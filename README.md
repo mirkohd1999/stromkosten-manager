@@ -17,6 +17,7 @@ Stromkosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. 
 - Monatliche Gesamtkosten auf einen Blick
 - Verbleibender Abschlag oder Budgetüberschreitung
 - Automatische Budgetampel: Grün unter 80 %, Orange ab 80 % bis 100 %, Rot bei Überschreitung
+- Automatische Solar-Erkennung, Einspeisevergütung und geschätzte Solar-Ersparnis unter Kostendetails
 - Aufklappbare Kostendetails und Übersicht der letzten zwölf Monate mit verfügbaren Daten
 - Automatische Sprache und Währung aus Home Assistant
 - Alle 24 EU-Amtssprachen sowie weitere europäische Sprachen
@@ -37,10 +38,10 @@ Stromkosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. 
 
 Im Energie-Dashboard muss der Netzbezug mit Stromkosten eingerichtet sein. Die Karte verwendet die vorhandenen Kostenstatistiken und aktualisiert sie regelmäßig.
 
-- Gesamtkosten = Verbrauchskosten + monatlicher Grundpreis
+- Gesamtkosten = Verbrauchskosten + monatlicher Grundpreis − verfügbare Einspeisevergütung
 - Restbudget = monatlicher Abschlag − Gesamtkosten
 
-Der Grundpreis darf nicht bereits in den Kostenstatistiken enthalten sein. Historische Arbeitspreise werden über die gespeicherten Kosten berücksichtigt; für historische Grundpreise verwendet die Karte den aktuell eingestellten Wert. Einspeisevergütung wird nicht abgezogen. Fehlende Monatsdaten werden nicht als null ausgegeben.
+Der Grundpreis darf nicht bereits in den Kostenstatistiken enthalten sein. Historische Arbeitspreise werden über die gespeicherten Kosten berücksichtigt; für historische Grundpreise verwendet die Karte den aktuell eingestellten Wert. Einspeisevergütung wird bei vollständigen Vergütungsstatistiken abgezogen; andernfalls bleiben die Kosten brutto und die fehlenden Daten werden unter Kostendetails angezeigt. Fehlende Monatsdaten werden nicht als null ausgegeben.
 
 ### Sprachen
 
@@ -54,6 +55,7 @@ Stromkosten Manager is a multilingual Home Assistant dashboard card that display
 
 - Monthly total costs and remaining budget
 - Green, orange and red budget indicator
+- Automatic solar detection and recorded export compensation
 - Expandable cost breakdown and monthly history
 - Automatic language and currency formatting
 - Visual configuration, light and dark themes
@@ -68,7 +70,7 @@ Stromkosten Manager is a multilingual Home Assistant dashboard card that display
 
 ### Requirements
 
-Grid electricity costs must be configured in the Home Assistant Energy dashboard. The card uses recorded electricity costs and adds the configured fixed monthly fee. Do not include that fee twice. Historic fixed fees are not stored separately. Export compensation is not deducted. Currency formatting does not convert values; use the currency of your Energy dashboard.
+Grid electricity costs must be configured in the Home Assistant Energy dashboard. The card uses recorded electricity costs and adds the configured fixed monthly fee. Do not include that fee twice. Historic fixed fees are not stored separately. Export compensation is deducted when complete recorded compensation data is available; otherwise gross costs are shown and missing data is indicated in cost details. Currency formatting does not convert values; use the currency of your Energy dashboard.
 
 All 24 official EU languages and nine additional European languages are included, with English as fallback. Community translation feedback is welcome.
 
@@ -77,3 +79,7 @@ All 24 official EU languages and nine additional European languages are included
 Report problems or suggest improvements via [GitHub Issues](https://github.com/mirkohd1999/stromkosten-manager/issues). The project is distributed under the [MIT License](LICENSE).
 
 This card is an independent community project, not affiliated with Home Assistant or HACS.
+
+### Solar / PV
+
+Solar savings are an estimate based on monthly generation minus measured grid export, multiplied by the average grid import cost per kWh. The estimate requires complete energy statistics, positive grid imports and no configured battery; it is not deducted again from costs. Missing compensation data is indicated rather than invented. Solar-specific labels currently have seven translations with English fallback.
