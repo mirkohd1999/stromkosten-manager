@@ -16,8 +16,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.1.0 >/dev/null 2>&1; then
+          if gh release view v1.2.0 >/dev/null 2>&1; then
             echo "Release already exists"
           else
-            gh release create v1.1.0 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v1.1.0 – Stromkosten Manager" --notes "Solar and grid export detection, recorded feed-in compensation, and estimated solar savings under cost details. Missing data is indicated; solar savings are not deducted twice."
+            gh release create v1.2.0 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v1.2.0 – Stromkosten Manager" --notes "Daily grid consumption and recorded costs from the Energy dashboard. Consumption budget excludes the fixed fee. Localized labels and missing-data handling."
           fi
