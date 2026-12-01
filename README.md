@@ -18,7 +18,8 @@ Stromkosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. 
 
 - Monatliche Gesamtkosten auf einen Blick
 - Verbleibender Abschlag oder Budgetüberschreitung
-- Automatische Budgetampel: Grün unter 80 %, Orange ab 80 % bis 100 %, Rot bei Überschreitung
+- Automatische Budgetampel auf Basis des Verbrauchsbudgets (Abschlag minus Grundpreis): Grün unter 80 %, Orange ab 80 % bis 100 %, Rot bei Überschreitung
+- Heutiger Netzbezug in kWh und dessen Kosten direkt aus den Energie-Statistiken; fehlende Kostendaten werden gekennzeichnet
 - Automatische Solar-Erkennung, Einspeisevergütung und geschätzte Solar-Ersparnis unter Kostendetails
 - Aufklappbare Kostendetails und Übersicht der letzten zwölf Monate mit verfügbaren Daten
 - Automatische Sprache und Währung aus Home Assistant
@@ -39,7 +40,10 @@ Stromkosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. 
 Im Energie-Dashboard muss der Netzbezug mit Stromkosten eingerichtet sein. Die Karte verwendet die vorhandenen Kostenstatistiken und aktualisiert sie regelmäßig.
 
 - Gesamtkosten = Verbrauchskosten + monatlicher Grundpreis − verfügbare Einspeisevergütung
+- Verbrauchsbudget = monatlicher Abschlag − monatlicher Grundpreis
 - Restbudget = monatlicher Abschlag − Gesamtkosten
+- Budgetauslastung = Netto-Verbrauchskosten / Verbrauchsbudget (wenn positiv)
+- Tageskosten zeigen den heutigen Netzbezug ohne Grundpreis und ohne Einspeisevergütung. Der Tageswechsel folgt der Home-Assistant-Zeitzone.
 
 Der Grundpreis darf nicht bereits in den Kostenstatistiken enthalten sein. Historische Arbeitspreise werden über die gespeicherten Kosten berücksichtigt; für historische Grundpreise verwendet die Karte den aktuell eingestellten Wert. Einspeisevergütung wird bei vollständigen Vergütungsstatistiken abgezogen; andernfalls bleiben die Kosten brutto und die fehlenden Daten werden unter Kostendetails angezeigt. Fehlende Monatsdaten werden nicht als null ausgegeben.
 
@@ -51,7 +55,8 @@ Stromkosten Manager is a multilingual Home Assistant dashboard card that display
 ### Features
 
 - Monthly total costs and remaining budget
-- Green, orange and red budget indicator
+- Green, orange and red indicator based on the consumption budget (monthly payment minus fixed fee)
+- Today's grid import in kWh and recorded import costs, excluding fixed fee and export compensation
 - Automatic solar detection and recorded export compensation
 - Expandable cost breakdown and monthly history
 - Automatic language and currency formatting
