@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0
+
+- Today's grid consumption and recorded electricity costs directly from the Energy dashboard.
+- Consumption budget excludes the monthly fixed fee; progress and budget colors reflect that budget.
+- Missing daily data is indicated; dates use the Home Assistant time zone.
+- Localized labels and preserved solar/export accounting.
+
 ## v1.1.0
 
 - Automatic solar and grid export detection.
