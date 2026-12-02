@@ -22,7 +22,8 @@ Stromkosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. 
 - Heutiger Netzbezug in kWh und dessen Kosten direkt aus den Energie-Statistiken; fehlende Kostendaten werden gekennzeichnet
 - Automatische Solar-Erkennung, Einspeisevergütung und geschätzte Solar-Ersparnis unter Kostendetails
 - Aufklappbare Kostendetails und Übersicht der letzten zwölf Monate mit verfügbaren Daten
-- Automatische Sprache und Währung aus Home Assistant
+- Automatische Sprache und Währung aus Home Assistant; manuelle Währungsauswahl unabhängig von der Sprache
+- Grundpreis pro Tag, Monat oder Jahr; monatlicher Abschlag oder frei definiertes Strombudget
 - Alle 24 EU-Amtssprachen sowie weitere europäische Sprachen
 - Unterstützung für helle und dunkle Themes
 - Grafischer Editor – keine YAML-Konfiguration und keine zusätzlichen Helfer nötig
@@ -45,6 +46,8 @@ Im Energie-Dashboard muss der Netzbezug mit Stromkosten eingerichtet sein. Die K
 - Budgetauslastung = Netto-Verbrauchskosten / Verbrauchsbudget (wenn positiv)
 - Tageskosten zeigen den heutigen Netzbezug ohne Grundpreis und ohne Einspeisevergütung. Der Tageswechsel folgt der Home-Assistant-Zeitzone.
 
+Tagesgrundpreise werden mit der tatsächlichen Anzahl der Kalendertage des jeweiligen Monats multipliziert (auch in der Monatsübersicht); Jahresgrundpreise werden durch zwölf geteilt. Das gesamte so berechnete Monatsentgelt wird vom Budget abgezogen. Bestehende Konfigurationen behalten den monatlichen Grundpreis und Abschlagsmodus. Die manuell gewählte Währung muss mit der Währung aller Energie-Kostendaten übereinstimmen: Es findet keine Währungsumrechnung statt.
+
 Der Grundpreis darf nicht bereits in den Kostenstatistiken enthalten sein. Historische Arbeitspreise werden über die gespeicherten Kosten berücksichtigt; für historische Grundpreise verwendet die Karte den aktuell eingestellten Wert. Einspeisevergütung wird bei vollständigen Vergütungsstatistiken abgezogen; andernfalls bleiben die Kosten brutto und die fehlenden Daten werden unter Kostendetails angezeigt. Fehlende Monatsdaten werden nicht als null ausgegeben.
 
 
@@ -59,7 +62,8 @@ Stromkosten Manager is a multilingual Home Assistant dashboard card that display
 - Today's grid import in kWh and recorded import costs, excluding fixed fee and export compensation
 - Automatic solar detection and recorded export compensation
 - Expandable cost breakdown and monthly history
-- Automatic language and currency formatting
+- Automatic language and currency formatting, with optional currency override
+- Daily, monthly or annual fixed fees; monthly payment or custom electricity budget
 - Visual configuration, light and dark themes
 - No YAML or additional helpers required
 
@@ -72,7 +76,7 @@ Stromkosten Manager is a multilingual Home Assistant dashboard card that display
 
 ### Requirements
 
-Grid electricity costs must be configured in the Home Assistant Energy dashboard. The card uses recorded electricity costs and adds the configured fixed monthly fee. Do not include that fee twice. Historic fixed fees are not stored separately. Export compensation is deducted when complete recorded compensation data is available; otherwise gross costs are shown and missing data is indicated in cost details. Currency formatting does not convert values; use the currency of your Energy dashboard.
+Grid electricity costs must be configured in the Home Assistant Energy dashboard. The card uses recorded electricity costs and adds the configured fixed monthly fee. Do not include that fee twice. Historic fixed fees are not stored separately. Export compensation is deducted when complete recorded compensation data is available; otherwise gross costs are shown and missing data is indicated in cost details. Daily fees use the actual calendar days in each month, including leap years; annual fees are divided by twelve. The full monthly fee is reserved from the budget. Existing configurations retain monthly fees and payment mode. Currency formatting does not convert values; use the currency of your Energy dashboard. New international settings are translated in German, English, French, Spanish, Italian, Dutch, Portuguese and Polish, with English fallback elsewhere.
 
 All 24 official EU languages and nine additional European languages are included, with English as fallback. Community translation feedback is welcome.
 
