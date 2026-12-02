@@ -7,7 +7,7 @@
 [![JavaScript validation](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/test.yml/badge.svg)](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/test.yml)
 [![HACS validation](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/hacs.yml/badge.svg)](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/hacs.yml)
 
-<p align="center"><img src="docs/preview.svg" width="420" alt="Stromkosten Manager – Dashboard preview"></p>
+<p align="center"><img src="docs/preview.webp" width="420" alt="Stromkosten Manager – Dashboard preview"></p>
 
 [Deutsch](#deutsch) · [English](#english)
 
