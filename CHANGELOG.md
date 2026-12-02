@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3.0
+
+- Automatic or manually selected currency with localized formatting (no conversion).
+- Daily, monthly and annual fixed fees, including calendar-aware historical totals.
+- Monthly payment or custom electricity budget.
+- Backward-compatible defaults and currency-specific rounding.
+- New editor labels in eight languages, English fallback elsewhere.
+
 ## v1.2.0
 
 - Today's grid consumption and recorded electricity costs directly from the Energy dashboard.
