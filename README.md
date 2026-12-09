@@ -29,6 +29,29 @@ Stromkosten Manager ist eine internationale Dashboard-Karte für Home Assistant.
 - **Monatsübersicht:** Aufklappbare Kostendetails und bis zu zwölf Monate mit verfügbaren Statistiken.
 - **Einfache Einrichtung:** Grafischer Karteneditor, helle und dunkle Themes, keine zusätzlichen Helfer oder YAML erforderlich.
 
+
+### Energiefluss-Karten (Tag und Monat)
+
+Eine HACS-Installation stellt drei unabhängig platzierbare Karten bereit. Die bestehende Stromkosten-Manager-Karte bleibt unverändert. Die zwei zusätzlichen Sankey-Karten zeigen den heutigen Tag beziehungsweise den laufenden Kalendermonat (Home-Assistant-Zeitzone).
+
+| Karte | YAML-Typ |
+| --- | --- |
+| Stromkosten Manager | `custom:stromkosten-manager` |
+| Energiefluss – Heute | `custom:stromkosten-sankey-daily` |
+| Energiefluss – Monat | `custom:stromkosten-sankey-monthly` |
+
+Im Karteneditor kannst du den Titel, die maximale Zahl einzelner Geräte (1–24, Standard 8) und die Standardansicht Energie/Kosten festlegen. Weitere Geräte werden zusammengefasst. Ein Beispiel:
+
+```yaml
+type: custom:stromkosten-sankey-daily
+max_devices: 8
+mode: energy
+```
+
+Die Karten übernehmen Netzbezug, Solarproduktion, Speicher, Einspeisung und konfigurierte Einzelgeräte aus dem Energie-Dashboard. Ein vorhandener Hausverbrauchszähler wird berücksichtigt; Abweichungen werden als Messdifferenz oder nicht zugeordnete Quelle ausgewiesen. Unterzähler, die in übergeordneten Gerätezählern enthalten sind, werden nicht doppelt gezählt. Fehlende Gerätestatistiken werden als nicht zugeordnet und fehlende Quellenstatistiken als Fehler angezeigt. Ohne Einzelgeräte wird der Hausverbrauch als nicht erfasst angezeigt. Die Statistikabfrage erfolgt etwa alle fünf Minuten; Recorder-Daten können verzögert vorliegen.
+
+Die Bandbreiten im Diagramm stellen stets Energie in kWh dar. Im Kostenmodus erscheinen aufgezeichnete Netzbezugskosten und, sofern sinnvoll berechenbar, geschätzte Gerätekostenanteile in der Home-Assistant-Währung. Es handelt sich nicht um tatsächliche Einzelabrechnungen; Grundpreis und Einspeisevergütung sind nicht enthalten. Bei Batteriespeichern, fehlenden Kostendaten oder unplausibler Bilanz bleiben Gerätekosten unverfügbar. Keine zusätzlichen Helfer nötig. Auf kleinen Bildschirmen ist das Diagramm horizontal scrollbar; vollständige Gerätenamen stehen in den aufklappbaren Flussdetails (keine zusätzliche Gerätekarte). Deutsch und Englisch sind vollständig verfügbar, weitere Sprachen teilweise mit englischem Fallback.
+
 ### Installation über HACS
 
 1. Öffne [Stromkosten Manager in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin). Füge bei Bedarf das Repository `https://github.com/mirkohd1999/stromkosten-manager` unter **Benutzerdefinierte Repositorys** als **Dashboard** hinzu.
@@ -99,6 +122,29 @@ Stromkosten Manager is an international Home Assistant dashboard card that combi
 - Automatic solar detection, recorded feed-in compensation and estimated solar savings.
 - Expandable cost details and up to twelve months of available history.
 - Visual configuration, light and dark themes; no additional helpers or YAML required.
+
+
+### Energy flow cards (day and month)
+
+One HACS installation registers three independent cards. The original Stromkosten Manager card is unchanged. The two Sankey cards show today's energy and the current calendar month in the Home Assistant time zone.
+
+| Card | YAML type |
+| --- | --- |
+| Stromkosten Manager | `custom:stromkosten-manager` |
+| Energy flow – Today | `custom:stromkosten-sankey-daily` |
+| Energy flow – Month | `custom:stromkosten-sankey-monthly` |
+
+The visual editor supports a custom title, maximum individual devices (1–24, default 8), and default energy/cost view. Remaining devices are grouped.
+
+```yaml
+type: custom:stromkosten-sankey-monthly
+max_devices: 8
+mode: energy
+```
+
+The cards use existing Energy dashboard statistics for grid import, solar, batteries, export, and configured devices. An explicit home consumption meter is supported; discrepancies are shown as an unassigned source or meter difference. Nested device meters are not counted twice. Missing source statistics prevent a misleading diagram, while missing device statistics leave an unassigned balance. Statistics refresh approximately every five minutes and may be delayed by Recorder.
+
+Ribbon widths always represent kWh. Cost mode shows recorded grid import costs and estimated device cost shares where supported, in the Home Assistant currency; no fixed charges or export compensation are included. Estimates are unavailable with battery storage, incomplete costs, or inconsistent balances. No additional helpers are required. The diagram scrolls horizontally on narrow screens; full labels are available in expandable flow details. German and English have full translations; additional languages are partial with English fallback.
 
 ### Installation via HACS
 
