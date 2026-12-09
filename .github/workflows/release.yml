@@ -2,22 +2,28 @@ name: Publish HACS release
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - .github/workflows/release.yml
 permissions:
   contents: write
+concurrency:
+  group: hacs-release
+  cancel-in-progress: false
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: node --check dist/stromkosten-manager.js
+      - run: node --test tests/*.test.mjs
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.3.0 >/dev/null 2>&1; then
+          if gh release view v1.4.0 >/dev/null 2>&1; then
             echo "Release already exists"
           else
-            gh release create v1.3.0 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v1.3.0 – Stromkosten Manager" --notes "International currencies, daily/monthly/annual fixed fees, monthly payment or custom budget, calendar-aware historical totals, and backward-compatible settings. Currency formatting only; no conversion."
+            gh release create v1.4.0 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v1.4.0 – Energy Flow Cards" --notes "Two new independent daily and monthly Sankey cards in the same HACS installation. Automatic energy dashboard data, solar, battery, export and device flows, estimated cost labels, configurable visual editor, and regression tests. The original Stromkosten Manager card remains unchanged."
           fi
