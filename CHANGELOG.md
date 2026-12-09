@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Two independent daily and monthly energy Sankey cards in the same HACS bundle.
+- Grid, solar, battery, export, home and configured devices; grouped devices and explicit missing-data handling.
+- Energy and estimated cost labels, visual editor, theme support and regression tests.
+- Original Stromkosten Manager card and configurations remain unchanged.
+
 ## v1.3.0
 
 - Automatic or manually selected currency with localized formatting (no conversion).
