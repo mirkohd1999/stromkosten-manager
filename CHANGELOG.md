@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.4.0
 
 - Two independent daily and monthly energy Sankey cards in the same HACS bundle.
 - Grid, solar, battery, export, home and configured devices; grouped devices and explicit missing-data handling.
