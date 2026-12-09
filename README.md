@@ -3,6 +3,8 @@
 **Your electricity costs at a glance – directly in Home Assistant.**
 
 [![Latest release](https://img.shields.io/github/v/release/mirkohd1999/stromkosten-manager)](https://github.com/mirkohd1999/stromkosten-manager/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/mirkohd1999/stromkosten-manager/total?label=Downloads%20total)](https://github.com/mirkohd1999/stromkosten-manager/releases)
+[![Latest release downloads](https://img.shields.io/github/downloads/mirkohd1999/stromkosten-manager/latest/total?label=Downloads%20latest)](https://github.com/mirkohd1999/stromkosten-manager/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![JavaScript validation](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/test.yml/badge.svg)](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/test.yml)
 [![HACS validation](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/hacs.yml/badge.svg)](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/hacs.yml)
