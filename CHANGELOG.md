@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased (v1.5.0)
+
+- Optional calendar-based monthly and annual cost projections from complete recorded days and available preceding months.
+- Percentage mode, measured device coverage, clickable device details and responsive compact Sankey layout.
+- Matched completed-hour/day consumption and recorded-cost comparisons with measured device increase detection.
+- Preserve expanded flow details, bypass cache on manual refresh, and cache repeated comparisons.
+- Suppress device cost estimates during grid export; protect forecasts from missing import or compensation data.
+- Original implementation without third-party card libraries; German and English new labels with fallback.
+- Added regression tests; existing three card types and configurations remain supported.
+
 ## v1.4.0
 
 - Two independent daily and monthly energy Sankey cards in the same HACS bundle.
