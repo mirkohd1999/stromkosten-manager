@@ -22,8 +22,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.4.0 >/dev/null 2>&1; then
+          if gh release view v1.5.0 >/dev/null 2>&1; then
             echo "Release already exists"
           else
-            gh release create v1.4.0 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v1.4.0 – Energy Flow Cards" --notes "Two new independent daily and monthly Sankey cards in the same HACS installation. Automatic energy dashboard data, solar, battery, export and device flows, estimated cost labels, configurable visual editor, and regression tests. The original Stromkosten Manager card remains unchanged."
+            gh release create v1.5.0 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v1.5.0 – Energy & Cost Insights" --notes "Original monthly and annual cost forecasts, responsive Sankey diagrams with percent mode and clickable devices, matched-period trends, measured device coverage and 23 regression tests. All three existing cards remain supported. No new dependencies."
           fi
