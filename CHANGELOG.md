@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (v1.5.0)
+## v1.5.0
 
 - Optional calendar-based monthly and annual cost projections from complete recorded days and available preceding months.
 - Percentage mode, measured device coverage, clickable device details and responsive compact Sankey layout.
