@@ -321,14 +321,16 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     pl:{daily:"Przepływ energii – Dzisiaj",monthly:"Przepływ energii – Miesiąc",energy:"Energia",cost:"Koszty",home:"Zużycie domu",grid:"Pobór z sieci",solar:"Fotowoltaika",discharge:"Rozładowanie baterii",charge:"Ładowanie baterii",export:"Oddawanie do sieci",hub:"Bilans energii",untracked:"Niemonitorowane",other:"Inne urządzenia",unknown:"Nieprzypisane",refresh:"Odśwież",sources:"Źródła",destinations:"Cele"},
     pt:{daily:"Fluxo de energia – Hoje",monthly:"Fluxo de energia – Mês",energy:"Energia",cost:"Custos",home:"Consumo doméstico",grid:"Rede elétrica",solar:"Solar",discharge:"Descarga da bateria",charge:"Carga da bateria",export:"Injeção na rede",hub:"Balanço energético",untracked:"Não monitorizado",other:"Outros dispositivos",unknown:"Não atribuído",refresh:"Atualizar",sources:"Fontes",destinations:"Destinos"}
   };
+  Object.assign(labels.en,{percent:"Share %",percentNote:"Shares use the total energy flowing through the balance as denominator, including export and storage.",coverage:"Measured device coverage",coverageNote:"Share of household consumption covered by valid, non-overlapping device meters.",comparison:"Comparable consumption trend",compareDay:"Same completed local hours yesterday",compareMonth:"Same completed calendar days in the previous month",compareUnavailable:"Comparable statistics are not yet available.",increase:"Largest measured device increase",compareCost:"Comparable grid cost",openDevice:"Open sensor details",shareHome:"Share of home consumption",change:"Change in comparable interval",showTrend:"Show consumption trend",close:"Close"});
+  Object.assign(labels.de,{percent:"Anteil %",percentNote:"Anteile beziehen sich auf die gesamte Energie der Bilanz einschließlich Einspeisung und Speicher.",coverage:"Erfasster Geräteverbrauch",coverageNote:"Anteil des Hausverbrauchs, der durch gültige, nicht überlappende Gerätezähler erfasst ist.",comparison:"Vergleichbarer Verbrauchstrend",compareDay:"Gleiche abgeschlossene Ortsstunden gestern",compareMonth:"Gleiche abgeschlossene Kalendertage im Vormonat",compareUnavailable:"Vergleichbare Statistiken sind noch nicht verfügbar.",increase:"Größter gemessener Geräteanstieg",compareCost:"Vergleichbare Netzbezugskosten",openDevice:"Sensordetails öffnen",shareHome:"Anteil am Hausverbrauch",change:"Änderung im Vergleichszeitraum",showTrend:"Verbrauchstrend anzeigen",close:"Schließen"});
   const tr = (h,k) => labels[locale(h).toLowerCase().split(/[-_]/)[0]]?.[k] || labels.en[k] || k;
   const colors = {grid:"#3997d0",solar:"#e5a528",discharge:"#8b71d3",charge:"#8b71d3",export:"#3997d0",supply:"#9099a2",balance:"#9099a2",unknown:"#9099a2",untracked:"#9099a2",other:"#9099a2",home:"#3997d0"};
   const palette = ["#319d88","#527dcc","#c68a42","#a575c4","#d26d83","#659c56","#509caf","#b08d54"];
   const finite = v => typeof v === "number" && Number.isFinite(v);
   const sum = xs => xs.reduce((a,b)=>a+b,0);
   const unique = xs => [...new Set(xs.filter(x=>typeof x==="string"&&x))];
-  const options = {title:"",max_devices:8,mode:"energy"};
-  const normalize = c => ({...c,title:typeof c.title==="string"?c.title:"",max_devices:Math.max(1,Math.min(24,Math.trunc(Number(c.max_devices)||8))),mode:c.mode==="cost"?"cost":"energy"});
+  const options = {title:"",max_devices:8,mode:"energy",show_trend:true};
+  const normalize = c => ({...c,title:typeof c.title==="string"?c.title:"",max_devices:Math.max(1,Math.min(24,Math.trunc(Number(c.max_devices)||8))),mode:["energy","cost","percent"].includes(c.mode)?c.mode:"energy",show_trend:c.show_trend!==false});
   const periodKey = (date,tz,period) => new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",...(period==="day"?{day:"2-digit"}:{})}).format(date);
   function rangeFor(now,tz,period){
     const key=periodKey(now,tz,period);
@@ -422,29 +424,98 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     const costValues=inv.costIds.map(id=>reading(cost,id,range));
     const gridCost=!inv.missingCost&&inv.costIds.length&&costValues.every(finite)?sum(costValues):null;
     // Do not attribute storage charging, possible re-export, or inconsistent data to appliances.
-    const allocatable=finite(gridCost)&&!inv.battery&&home>0&&g.grid<=home+tolerance&&
+    const allocatable=finite(gridCost)&&!inv.battery&&home>0&&g.grid<=home+tolerance&&g.export===0&&
       !warnings.includes("difference")&&!warnings.includes("over");
-    return {home,gridCost,allocatable,left:left.filter(n=>n.value>0),right:right.filter(n=>n.value>0),warnings,total:sum(left.map(n=>n.value))};
+    return {home,gridCost,allocatable,coverage:home>0&&deviceSum<=home&&known.length?deviceSum/home:null,deviceValues:known,left:left.filter(n=>n.value>0),right:right.filter(n=>n.value>0),warnings,total:sum(left.map(n=>n.value))};
   }
   const cache = new WeakMap();
-  function load(h,range){
-    const key=range.period+":"+range.key+":"+range.tz;
+  function load(h,range,force=false,showTrend=true){
+    const key=range.period+":"+range.key+":"+range.tz+":"+showTrend;
     const connection=h.connection||h;
     let entries=cache.get(connection);
     if(!entries){entries=new Map();cache.set(connection,entries);}
     const previous=entries.get(key);
-    if(previous&&Date.now()-previous.at<30000)return previous.promise;
+    if(!force&&previous&&Date.now()-previous.at<30000)return previous.promise;
     for(const k of entries.keys())if(k!==key&&k.startsWith(range.period+":"))entries.delete(k);
     const promise=(async()=>{
       const [prefs,info]=await Promise.all([h.callWS({type:"energy/get_prefs"}),h.callWS({type:"energy/info"}).catch(()=>({}))]);
       const inv=inventory(prefs,info);
       const query=(ids,units)=>ids.length?h.callWS({type:"recorder/statistics_during_period",start_time:range.start,end_time:range.end,statistic_ids:ids,period:range.period,types:["change"],...(units?{units}:{})}):Promise.resolve({});
       const [energy,cost]=await Promise.all([query(inv.energyIds,{energy:"kWh"}),query(inv.costIds).catch(()=>({}))]);
-      return {inv,energy,cost,range};
+      let trend=null;
+      if(showTrend){
+        try{trend=await loadTrend(h,inv,range);}catch{/* Comparison is optional. */}
+      }
+      return {inv,energy,cost,range,trend};
     })();
     entries.set(key,{at:Date.now(),promise});
     promise.catch(()=>{if(entries.get(key)?.promise===promise)entries.delete(key);});
     return promise;
+  }
+  // Match completed local clock buckets. Never compare a partial day to a full day.
+  function comparableKeys(now,tz,period){
+    const local=periodKey(now,tz,"day");
+    const [y,m,d]=local.split("-").map(Number);
+    const a=[],b=[];
+    if(period==="month"){
+      const prev=new Date(Date.UTC(y,m-2,1));
+      const py=prev.getUTCFullYear(),pm=prev.getUTCMonth()+1;
+      const n=Math.min(d-1,new Date(Date.UTC(py,pm,0)).getUTCDate());
+      for(let i=1;i<=n;i++){a.push(dateCode(y,m,i));b.push(dateCode(py,pm,i));}
+    }else{
+      const hour=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(now));
+      const yesterday=dateCode(y,m,d-1);
+      for(let i=0;i<hour;i++){const suffix="T"+String(i).padStart(2,"0");a.push(local+suffix);b.push(yesterday+suffix);}
+    }
+    const start=period==="month"?new Date(Date.UTC(y,m-2,1)-2*86400000):new Date(Date.UTC(y,m-1,d)-3*86400000);
+    return {a,b,start:start.toISOString(),bucket:period==="month"?"day":"hour"};
+  }
+  function aggregateBuckets(data,ids,keys,tz,bucket){
+    const wanted=new Set(keys),out=Object.create(null);
+    const dayFmt=new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"});
+    const clockFmt=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    for(const id of ids){
+      const seen=new Map();
+      for(const row of data?.[id]||[]){
+        const dt=new Date(typeof row.start==="number"?row.start:Date.parse(row.start));
+        if(!Number.isFinite(dt.getTime()))continue;
+        let key=dayFmt.format(dt);
+        if(bucket==="hour"){
+          const clock=clockFmt.format(dt);
+          if(!clock.endsWith(":00"))continue;
+          key+="T"+clock.slice(0,2);
+        }
+        if(!wanted.has(key))continue;
+        const v=row.change==null||row.change===""?NaN:Number(row.change);
+        seen.set(key,seen.has(key)||!finite(v)?null:v);
+      }
+      if(keys.length&&keys.every(key=>finite(seen.get(key))))out[id]=sum(keys.map(key=>seen.get(key)));
+    }
+    return out;
+  }
+  function trendModel(inv,energy,cost,keys,range){
+    if(!keys.a.length)return null;
+    const fake=values=>Object.fromEntries(Object.entries(values).map(([id,change])=>[id,[{start:range.end,change}]]));
+    const a=aggregateBuckets(energy,inv.energyIds,keys.a,range.tz,keys.bucket),b=aggregateBuckets(energy,inv.energyIds,keys.b,range.tz,keys.bucket);
+    const ca=aggregateBuckets(cost,inv.costIds,keys.a,range.tz,keys.bucket),cb=aggregateBuckets(cost,inv.costIds,keys.b,range.tz,keys.bucket);
+    const curr=model(inv,fake(a),fake(ca),range,24),prev=model(inv,fake(b),fake(cb),range,24);
+    if(curr.error||prev.error)return null;
+    const delta=curr.home-prev.home;
+    const changes=new Map();
+    for(const dev of inv.devices){
+      const id=dev.stat_consumption;
+      if(finite(a[id])&&finite(b[id])&&a[id]>=0&&b[id]>=0)changes.set(id,{delta:a[id]-b[id],previous:b[id],current:a[id],name:dev.name});
+    }
+    const threshold=range.period==="day"?.2:1;
+    const increase=curr.warnings.includes("over")||prev.warnings.includes("over")?null:[...changes].filter(([,v])=>v.delta>=threshold&&(v.previous===0||v.delta/v.previous>=.25)).sort((a,b)=>b[1].delta-a[1].delta)[0]||null;
+    return {delta,previous:prev.home,current:curr.home,costDelta:finite(curr.gridCost)&&finite(prev.gridCost)?curr.gridCost-prev.gridCost:null,changes,increase,count:keys.a.length};
+  }
+  async function loadTrend(h,inv,range){
+    const keys=comparableKeys(new Date(range.end),range.tz,range.period);
+    if(!keys.a.length)return null;
+    const query=(ids,units)=>ids.length?h.callWS({type:"recorder/statistics_during_period",start_time:keys.start,end_time:range.end,statistic_ids:ids,period:keys.bucket,types:["change"],...(units?{units}:{})}):Promise.resolve({});
+    const [energy,cost]=await Promise.all([query(inv.energyIds,{energy:"kWh"}),query(inv.costIds).catch(()=>({}))]);
+    return trendModel(inv,energy,cost,keys,range);
   }
   const svgNS="http://www.w3.org/2000/svg";
   function svgEl(tag,attrs={},text){
@@ -453,12 +524,12 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     if(text!==undefined)e.textContent=text;
     return e;
   }
-  function draw(model,label,format){
+  function draw(model,label,format,compact=false,onSelect){
     const {left,right,total}=model;
-    const w=640, x1=169, x2=314, x3=457, bar=7, gap=34;
+    const w=compact?360:640, x1=compact?111:169, x2=compact?177:314, x3=compact?242:457, bar=7, gap=compact?38:34;
     const flowHeight=Math.max(128,Math.max(left.length,right.length)*10);
     const height=64+flowHeight+(Math.max(left.length,right.length,1)-1)*gap;
-    const svg=svgEl("svg",{viewBox:"0 0 "+w+" "+height,role:"img","aria-label":label("hub")});
+    const svg=svgEl("svg",{viewBox:"0 0 "+w+" "+height,role:"group","aria-label":label("hub"),class:compact?"compact":""});
     const layout=nodes=>{
       const occupied=flowHeight+Math.max(0,nodes.length-1)*gap;
       let y=(height-occupied)/2,offset=(height-flowHeight)/2;
@@ -473,11 +544,18 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     for(const n of ls)ribbon(x1+bar,n.y,x2,n.offset,n.h,n.color,label(n)+" · "+format(n));
     for(const n of rs)ribbon(x2+bar,n.offset,x3,n.y,n.h,n.color,label(n)+" · "+format(n));
     svg.append(svgEl("rect",{x:x2,y:center,width:bar,height:flowHeight,rx:2,fill:"currentColor",opacity:".65"}));
-    const truncate=s=>Array.from(s).length>22?Array.from(s).slice(0,21).join("")+"…":s;
+    const truncate=s=>{const limit=compact?15:22;return Array.from(s).length>limit?Array.from(s).slice(0,limit-1).join("")+"…":s;};
     const textNode=(n,x,anchor)=>{
       const y=n.y+n.h/2;
       const title=svgEl("text",{x,y:y-3,"text-anchor":anchor,class:"node-name"},truncate(label(n)));
-      title.append(svgEl("title",{},label(n)));svg.append(title,svgEl("text",{x,y:y+12,"text-anchor":anchor,class:"node-value"},format(n)));
+      title.append(svgEl("title",{},label(n)));
+      const group=svgEl("g",{});
+      group.append(title,svgEl("text",{x,y:y+12,"text-anchor":anchor,class:"node-value"},format(n)));
+      if(n.id&&onSelect){
+        group.setAttribute("role","button");group.setAttribute("tabindex","0");group.setAttribute("aria-label",label(n)+" · "+format(n));group.setAttribute("class","device-link");
+        group.onclick=()=>onSelect(n);group.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onSelect(n);}};
+      }
+      svg.append(group);
     };
     for(const n of ls){svg.append(svgEl("rect",{x:x1,y:n.y,width:bar,height:n.h,fill:n.color,rx:1}));textNode(n,x1-8,"end");}
     for(const n of rs){svg.append(svgEl("rect",{x:x3,y:n.y,width:bar,height:n.h,fill:n.color,rx:1}));textNode(n,x3+bar+8,"start");}
@@ -495,18 +573,24 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
       if(oldLocale!==locale(h)||oldCurrency!==currency(h))this.render();
       this.tick();
     }
-    connectedCallback(){this.tick();if(!this.timer)this.timer=setInterval(()=>this.tick(),30000);}
-    disconnectedCallback(){clearInterval(this.timer);this.timer=null;}
+    connectedCallback(){
+      this.tick();if(!this.timer)this.timer=setInterval(()=>this.tick(),30000);
+      if(typeof ResizeObserver!=="undefined"&&!this.observer){this.observer=new ResizeObserver(entries=>{
+        const compact=entries[0].contentRect.width<570;
+        if(this.compact!==compact){this.compact=compact;this.render();}
+      });this.observer.observe(this);}
+    }
+    disconnectedCallback(){clearInterval(this.timer);this.timer=null;this.observer?.disconnect();this.observer=null;}
     get range(){return rangeFor(new Date(),this._hass?.config?.time_zone||"UTC",this.constructor.period);}
     tick(){if(!this._hass||!this.config)return;const range=this.range;
       if(this.lastKey!==range.key||Date.now()-(this.attempt||0)>300000)this.refresh();}
-    async refresh(){
+    async refresh(force=false){
       if(!this._hass||!this.config||this.busy)return;
       const h=this._hass,range=this.range;this.busy=true;this.attempt=Date.now();
-      if(this.lastKey!==range.key){this.data=null;this.error=null;this.lastKey=range.key;}
+      if(this.lastKey!==range.key){this.data=null;this.error=null;this.selected=null;this.updated=null;this.lastKey=range.key;}
       this.render();
       try{
-        const data=await load(h,range);
+        const data=await load(h,range,force,this.config.show_trend);
         if(this.range.key!==range.key){this.lastKey=null;return;}
         this.data=data;this.error=null;this.updated=new Date();
       }catch{this.error="failed";}
@@ -520,13 +604,14 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
       const money=moneyFor(h,{});
       const lang=locale(h);
       const period=this.constructor.period;
+      const detailsOpen=this.shadowRoot.querySelector(".flow-details")?.open||false;
       this.shadowRoot.innerHTML='<style>'+
         ':host{display:block;color:var(--primary-text-color)}ha-card{padding:16px;overflow:hidden}'+
         'header{display:flex;align-items:center;gap:8px}h2{font-size:19px;line-height:1.3;margin:0;flex:1;font-weight:650;overflow-wrap:anywhere}ha-icon{color:var(--primary-color);--mdc-icon-size:24px}'+
         '.period,.note{font-size:12px;color:var(--secondary-text-color);line-height:1.5}.period{margin:5px 0 14px}'+
         '.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.metric{padding:12px;border-radius:12px;background:var(--secondary-background-color,rgba(128,128,128,.1));overflow-wrap:anywhere}.metric span{display:block;font-size:12px;color:var(--secondary-text-color)}.metric strong{display:block;font-size:clamp(16px,4vw,25px);font-variant-numeric:tabular-nums;margin-top:4px}'+
         '.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}.switch{display:flex;gap:4px;background:var(--secondary-background-color);padding:3px;border-radius:10px}button{font:inherit;color:var(--primary-text-color);background:transparent;border:1px solid var(--divider-color);border-radius:8px;cursor:pointer;padding:7px 10px}button[aria-pressed=true]{background:var(--card-background-color);color:var(--primary-color);font-weight:600}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible,.chart:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}'+
-        '.chart{overflow-x:auto;max-width:100%;margin-top:8px;border-radius:8px}.chart svg{display:block;width:100%;min-width:540px;height:auto;color:var(--primary-text-color);font-family:inherit;overflow:visible}.node-name{font-size:12px;font-weight:600;fill:currentColor}.node-value{font-size:11px;fill:var(--secondary-text-color)}'+
+        '.chart{max-width:100%;margin-top:8px;border-radius:8px}.chart svg{display:block;width:100%;height:auto;color:var(--primary-text-color);font-family:inherit}.node-name{font-size:12px;font-weight:600;fill:currentColor}.node-value{font-size:11px;fill:var(--secondary-text-color)}.compact .node-name{font-size:10px}.compact .node-value{font-size:10px}.device-link{cursor:pointer}.device-link:focus-visible{outline:2px solid var(--primary-color)}.device-link:hover .node-name{text-decoration:underline}.coverage{margin:10px 0;padding:10px;border:1px solid var(--divider-color);border-radius:10px}.coverage-head{display:flex;justify-content:space-between;gap:8px;font-size:13px}.coverage-track{height:6px;border-radius:6px;background:var(--divider-color);overflow:hidden;margin:7px 0}.coverage-fill{height:100%;background:#319d88}.insight{margin:10px 0;padding:10px;border-radius:10px;background:var(--secondary-background-color);font-size:13px;overflow-wrap:anywhere}.insight strong{display:block;margin-bottom:5px}.insight p{margin:4px 0}.insight button{margin-top:6px}'+
         '.warning{font-size:13px;line-height:1.45;color:var(--primary-text-color);border-left:3px solid var(--warning-color,#e99a24);padding:6px 9px;margin:8px 0;overflow-wrap:anywhere}.status{padding:15px 0;color:var(--secondary-text-color)}details{margin-top:8px}summary{cursor:pointer;color:var(--secondary-text-color);font-size:13px}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--divider-color);font-size:13px}.line span{overflow-wrap:anywhere}.line strong{white-space:nowrap;font-variant-numeric:tabular-nums}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}.group{font-size:12px;font-weight:600;margin:12px 0 0}'+
         '</style><ha-card><header><ha-icon icon="mdi:chart-sankey"></ha-icon><h2></h2></header><div class="period"></div><main></main></ha-card>';
       const root=this.shadowRoot,main=root.querySelector("main");
@@ -542,30 +627,61 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
           const tile=add("div",undefined,"metric",metrics);add("span",title,"",tile);add("strong",value,"",tile);
         }
         const toolbar=add("div",undefined,"toolbar"),sw=add("div",undefined,"switch",toolbar);
-        for(const mode of ["energy","cost"]){const b=add("button",T(mode),"",sw);b.type="button";b.setAttribute("aria-pressed",String(this.mode===mode));b.onclick=()=>{this.mode=mode;this.render();};}
+        for(const mode of ["energy","cost","percent"]){const b=add("button",T(mode),"",sw);b.type="button";b.setAttribute("aria-pressed",String(this.mode===mode));b.onclick=()=>{this.mode=mode;this.render();};}
         const name=n=>typeof n==="string"?T(n):n.id?(n.name||h?.states?.[n.id]?.attributes?.friendly_name||n.id):T(n.key);
         const value=n=>{
+          if(this.mode==="percent")return m.total>0?fmt(n.value/m.total*100)+" %":"—";
           if(this.mode!=="cost")return kwh(n.value);
           if(n.key==="grid"&&finite(m.gridCost))return money(m.gridCost);
           if(n.household&&m.allocatable)return "≈ "+money(n.value/m.home*m.gridCost);
           return kwh(n.value);
         };
         if(m.total>0){
-          const chart=add("div",undefined,"chart");chart.tabIndex=0;chart.setAttribute("aria-label",T("hub"));chart.append(draw(m,name,value));
+          const chart=add("div",undefined,"chart");chart.tabIndex=0;chart.setAttribute("aria-label",T("hub"));chart.append(draw(m,name,value,this.compact!==false,n=>{this.selected=n.id;this.render();this.shadowRoot.querySelector(".device-insight")?.focus();}));
           // Accessible full labels, including names clipped in the SVG.
-          const details=add("details");add("summary",T("sources")+" / "+T("destinations"),"",details);
+          const details=add("details",undefined,"flow-details");details.open=detailsOpen;add("summary",T("sources")+" / "+T("destinations"),"",details);
           for(const [key,nodes] of [["sources",m.left],["destinations",m.right]]){
             add("p",T(key),"group",details);
-            for(const n of nodes){const row=add("div",undefined,"line",details),lab=add("span",undefined,"",row);const dot=add("i",undefined,"dot",lab);dot.style.backgroundColor=n.color;lab.append(document.createTextNode(name(n)));add("strong",value(n),"",row);}
+            for(const n of nodes){const row=add("div",undefined,"line",details),lab=add("span",undefined,"",row);const dot=add("i",undefined,"dot",lab);dot.style.backgroundColor=n.color;if(n.id){const b=add("button",name(n),"",lab);b.type="button";b.onclick=()=>{this.selected=n.id;this.render();this.shadowRoot.querySelector(".device-insight")?.focus();};}else lab.append(document.createTextNode(name(n)));add("strong",value(n),"",row);}
           }
         }else add("p",T("zero"),"status");
         if(this.mode==="cost"){add("p",T("costNote"),"note");if(!m.allocatable)add("p",T("noCost"),"warning");}
+        if(this.mode==="percent")add("p",T("percentNote"),"note");
+        if(finite(m.coverage)){
+          const cov=add("div",undefined,"coverage"),head=add("div",undefined,"coverage-head",cov);
+          add("span",T("coverage"),"",head);add("strong",fmt(m.coverage*100)+" %","",head);
+          const track=add("div",undefined,"coverage-track",cov);
+          track.setAttribute("role","progressbar");track.setAttribute("aria-label",T("coverage"));track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");track.setAttribute("aria-valuenow",String(Math.round(m.coverage*100)));
+          add("div",undefined,"coverage-fill",track).style.width=(m.coverage*100)+"%";
+          add("div",T("coverageNote"),"note",cov);
+        }
+        const trend=this.data.trend;
+        const signed=(n,formatter)=>(n>0?"+":n<0?"−":"")+formatter(Math.abs(n));
+        if(c.show_trend){
+          const p=add("div",undefined,"insight");add("strong",T("comparison"),"",p);
+          add("p",T(period==="day"?"compareDay":"compareMonth"),"note",p);
+          if(trend){
+            add("p",kwh(trend.current)+" / "+kwh(trend.previous)+" · "+signed(trend.delta,kwh)+(trend.previous>0?" ("+signed(trend.delta/trend.previous*100,n=>fmt(n)+" %")+")":""),"",p);
+            if(finite(trend.costDelta))add("p",T("compareCost")+": "+signed(trend.costDelta,money),"",p);
+            if(trend.increase){const [id,v]=trend.increase;add("p",T("increase")+": "+name({id,name:v.name})+" · "+signed(v.delta,kwh),"",p);}
+          }else add("p",T("compareUnavailable"),"note",p);
+        }
+        const selected=this.selected?m.right.find(n=>n.id===this.selected):null;
+        if(selected){
+          const p=add("div",undefined,"insight device-insight");p.tabIndex=-1;
+          add("strong",name(selected),"",p);add("p",kwh(selected.value)+(m.home>0?" · "+T("shareHome")+": "+fmt(selected.value/m.home*100)+" %":""),"",p);
+          if(m.allocatable)add("p","≈ "+money(selected.value/m.home*m.gridCost),"",p);
+          const change=trend?.changes.get(selected.id);
+          if(c.show_trend&&change)add("p",T("change")+": "+signed(change.delta,kwh),"",p);
+          if(h?.states?.[selected.id]){const more=add("button",T("openDevice"),"",p);more.type="button";more.onclick=()=>this.dispatchEvent(new CustomEvent("hass-more-info",{detail:{entityId:selected.id},bubbles:true,composed:true}));}
+          const close=add("button",T("close"),"",p);close.type="button";close.onclick=()=>{this.selected=null;this.render();};
+        }
         for(const warning of m.warnings)add("p",T(warning),"warning");
         if(this.error)add("p",T("retry"),"warning");
       }
       const foot=add("div",undefined,"toolbar");
       const note=add("span",this.updated?T("updated")+": "+new Intl.DateTimeFormat(lang,{timeZone:tz,hour:"2-digit",minute:"2-digit"}).format(this.updated):T("stale"),"note",foot);
-      const refresh=add("button",T("refresh"),"",foot);refresh.type="button";refresh.disabled=!!this.busy;refresh.onclick=()=>this.refresh();
+      const refresh=add("button",T("refresh"),"",foot);refresh.type="button";refresh.disabled=!!this.busy;refresh.onclick=()=>this.refresh(true);
     }
   }
   class DailyEnergyFlow extends EnergyFlowCard {static period="day";}
@@ -581,16 +697,17 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
         const label=document.createElement("label");label.textContent=T(key==="max_devices"?"limit":key);label.style.cssText="display:block;margin:12px 0";
         const el=document.createElement(tag);el.style.cssText="box-sizing:border-box;display:block;width:100%;margin-top:5px;padding:10px;color:var(--primary-text-color);background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:6px;font:inherit";
         if(type)el.type=type;if(type==="number"){el.min=1;el.max=24;el.step=1;}
-        if(tag==="select")for(const mode of ["energy","cost"]){const op=document.createElement("option");op.value=mode;op.textContent=T(mode);el.append(op);}
+        if(tag==="select")for(const mode of ["energy","cost","percent"]){const op=document.createElement("option");op.value=mode;op.textContent=T(mode);el.append(op);}
         el.value=this.config[key];el.onchange=()=>{if(el.checkValidity())emit(key,type==="number"?Number(el.value):el.value);};
         label.append(el);this.append(label);
       };
       field("title","input","text");field("max_devices","input","number");field("mode","select");
+      const label=document.createElement("label");label.style.cssText="display:flex;align-items:center;gap:8px;margin:12px 0";const toggle=document.createElement("input");toggle.type="checkbox";toggle.checked=this.config.show_trend;toggle.onchange=()=>emit("show_trend",toggle.checked);label.append(toggle,document.createTextNode(T("showTrend")));this.append(label);
     }
   }
   if(!customElements.get("stromkosten-sankey-editor"))customElements.define("stromkosten-sankey-editor",EnergyFlowEditor);
   for(const [type,cls,key] of [["stromkosten-sankey-daily",DailyEnergyFlow,"daily"],["stromkosten-sankey-monthly",MonthlyEnergyFlow,"monthly"]]){
     if(!customElements.get(type))customElements.define(type,cls);
-    if(!window.customCards.some(c=>c.type===type))window.customCards.push({type,name:tr({language:navigator.language},key),description:tr({language:navigator.language},"hub")+" · kWh / "+tr({language:navigator.language},"cost"),preview:false});
+    if(!window.customCards.some(c=>c.type===type))window.customCards.push({type,name:tr({language:navigator.language},key),description:tr({language:navigator.language},"hub")+" · kWh / % / "+tr({language:navigator.language},"cost"),preview:false});
   }
 })();
