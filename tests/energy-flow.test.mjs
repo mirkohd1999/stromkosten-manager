@@ -8,8 +8,8 @@ const registry=new Map();
 const context=vm.createContext({HTMLElement:class{},navigator:{language:"de"},window:{},customElements:{get:k=>registry.get(k),define:(k,v)=>registry.set(k,v)}});
 const hook="  class DailyEnergyFlow extends EnergyFlowCard";
 assert.ok(code.includes(hook));
-vm.runInContext(code.replace(hook,"  globalThis.testEnergy = {rangeFor,reading,inventory,model,normalize};\n"+hook),context);
-const {rangeFor,reading,inventory,model,normalize}=context.testEnergy;
+vm.runInContext(code.replace(hook,"  globalThis.testEnergy = {rangeFor,reading,inventory,model,normalize,forecastFromDays,monthlyFee,comparableKeys,aggregateBuckets,trendModel,load};\n"+hook),context);
+const {rangeFor,reading,inventory,model,normalize,forecastFromDays,monthlyFee,comparableKeys,aggregateBuckets,trendModel,load}=context.testEnergy;
 const r=rangeFor(new Date("2026-12-09T12:00:00Z"),"Europe/Berlin","day");
 const stats=values=>Object.fromEntries(Object.entries(values).map(([id,change])=>[id,[{start:"2026-12-08T23:00:00Z",change}]]));
 const grid={type:"grid",flow_from:[{stat_energy_from:"g",stat_cost:"c"}],flow_to:[]};
@@ -89,4 +89,76 @@ test("statistics must match the period and be present",()=>{
 test("configuration is bounded",()=>{
   assert.equal(normalize({max_devices:100,mode:"unknown"}).max_devices,24);
   assert.equal(normalize({max_devices:-5}).max_devices,1);
+});
+
+
+const rows=(values)=>Object.entries(values).map(([start,change])=>({start,change}));
+const febDays={c:rows({"2028-02-01T00:00:00Z":2,"2028-02-02T00:00:00Z":3,"2028-02-03T00:00:00Z":4,"2028-02-04T00:00:00Z":999})};
+test("forecast uses completed days only, leap February and full monthly fee",()=>{
+  const f=forecastFromDays(febDays,["c"],[],"UTC","2028-02-04",new Map([["2028-01",50]]),d=>monthlyFee(1,"day",d),150,true);
+  assert.equal(f.monthly,116);
+  assert.equal(f.monthlyLeft,34);
+  assert.equal(f.yearly,1421);
+  assert.equal(f.yearlyLeft,379);
+  assert.equal(f.days,3);
+});
+test("forecast hides annual total without prior months and rejects incomplete days",()=>{
+  const f=forecastFromDays(febDays,["c"],[],"UTC","2028-02-04",new Map(),()=>10,100,true);
+  assert.equal(f.yearly,null);
+  assert.equal(f.yearlyLeft,null);
+  assert.equal(forecastFromDays(febDays,["c"],[],"UTC","2028-02-05",new Map(),()=>10,100,false),null);
+  assert.equal(forecastFromDays(febDays,["c"],[],"UTC","2028-02-03",new Map(),()=>10,100,true),null);
+  const missing={c:febDays.c.filter(r=>!r.start.includes("02-02"))};
+  assert.equal(forecastFromDays(missing,["c"],[],"UTC","2028-02-04",new Map(),()=>10,100,true),null);
+});
+test("forecast deducts recorded export compensation once and permits negative net costs",()=>{
+  const f=forecastFromDays({c:febDays.c,e:rows({"2028-02-01T00:00:00Z":5,"2028-02-02T00:00:00Z":5,"2028-02-03T00:00:00Z":5})},["c"],["e"],"UTC","2028-02-04",new Map(),()=>10,100,true);
+  assert.equal(f.monthly,-48);
+});
+test("matching local hours excludes current partial hour; month caps shorter comparison",()=>{
+  const k=comparableKeys(new Date("2026-12-09T02:25:00Z"),"Europe/Berlin","day");
+  assert.equal(k.a.join(","),"2026-12-09T00,2026-12-09T01,2026-12-09T02");
+  assert.equal(k.b.join(","),"2026-12-08T00,2026-12-08T01,2026-12-08T02");
+  const m=comparableKeys(new Date("2028-03-31T12:00:00Z"),"Europe/Berlin","month");
+  assert.equal(m.a.length,29);assert.equal(m.b.at(-1),"2028-02-29");
+  assert.equal(comparableKeys(new Date("2027-01-01T00:00:00Z"),"UTC","month").a.length,0);
+});
+test("ambiguous DST hour and missing bucket are not silently treated as zero",()=>{
+  const a=aggregateBuckets({g:rows({"2026-10-25T00:00:00Z":1,"2026-10-25T01:00:00Z":2})},["g"],["2026-10-25T02"],"Europe/Berlin","hour");
+  assert.equal(a.g,undefined);
+  assert.equal(aggregateBuckets({g:rows({"2026-12-09T00:00:00Z":0})},["g"],["2026-12-09T00"],"UTC","hour").g,0);
+  assert.equal(aggregateBuckets({g:rows({"2026-12-09T00:00:00Z":0})},["g"],["2026-12-09T00","2026-12-09T01"],"UTC","hour").g,undefined);
+});
+test("trend compares like periods and identifies measured increases, not fabricated costs",()=>{
+  const inv=inventory({energy_sources:[grid],device_consumption:[d("a"),d("b")]});
+  const k=comparableKeys(new Date("2026-12-09T02:30:00Z"),"UTC","day");
+  const range=rangeFor(new Date("2026-12-09T02:30:00Z"),"UTC","day");
+  const vals=(old,newer)=>rows({"2026-12-08T00:00:00Z":old,"2026-12-08T01:00:00Z":old,"2026-12-09T00:00:00Z":newer,"2026-12-09T01:00:00Z":newer});
+  const energy={g:vals(5,6),a:vals(1,2),b:vals(1,1)};
+  const result=trendModel(inv,energy,{c:vals(1,1.5)},k,range);
+  assert.equal(result.delta,2);assert.equal(result.costDelta,1);
+  assert.equal(result.increase[0],"a");assert.equal(result.changes.get("a").delta,2);
+  assert.equal(trendModel(inv,energy,{},k,range).costDelta,null);
+  assert.equal(trendModel(inv,{...energy,g:[]},{},k,range),null);
+});
+test("coverage is not overstated and export costs are not allocated to household",()=>{
+  const a=run([grid],[d("a"),d("b")],{g:10,a:3,b:2});
+  assert.equal(a.coverage,.5);
+  assert.equal(run([grid],[d("a")],{g:5,a:8}).coverage,null);
+  const b=run([{type:"grid",stat_energy_from:"g",stat_energy_to:"e",stat_cost:"c"},{type:"solar",stat_energy_from:"s"}],[d("a")],{g:5,s:5,e:2,a:3});
+  assert.equal(b.allocatable,false);
+  assert.equal(normalize({mode:"percent",show_trend:false}).mode,"percent");
+  assert.equal(normalize({mode:"percent",show_trend:false}).show_trend,false);
+});
+test("manual refresh bypasses cache; disabled trends do not request comparison buckets",async()=>{
+  let calls=0;
+  const h={connection:{},callWS:async req=>{
+    calls++;
+    if(req.type==="energy/get_prefs")return {energy_sources:[grid],device_consumption:[]};
+    if(req.type==="energy/info")return {};
+    return req.statistic_ids.includes("g")?stats({g:10}):stats({c:3});
+  }};
+  await load(h,r,false,false);assert.equal(calls,4);
+  await load(h,r,false,false);assert.equal(calls,4);
+  await load(h,r,true,false);assert.equal(calls,8);
 });
