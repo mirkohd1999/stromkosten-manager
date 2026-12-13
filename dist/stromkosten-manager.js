@@ -1,4 +1,4 @@
-/* Stromkosten Manager – eigenständige Dashboard-Karte, v1.3.0 */
+/* Stromkosten Manager – eigenständige Dashboard-Karte, v1.5.0 */
 const translations = {"en":{"total":"Monthly total costs","over":"{amount} over budget","exhausted":"Budget exhausted","left":"{amount} remaining","payment":"Monthly payment","details":"Cost details","usage":"Usage costs","base":"Fixed monthly fee","history":"Monthly overview","refresh":"Refresh","current":"Current month","used":"Consumption budget","none":"No budget","invalid":"Enter valid tariff values.","loading":"Loading costs…","noSource":"Set up grid electricity costs in the Energy dashboard first.","noData":"No cost statistics for this month yet. Check the Energy dashboard.","help":"The electricity price is taken from the Energy dashboard. Grid costs must be configured there.","description":"Monthly electricity costs and remaining budget","exportPay":"Export compensation","saving":"Estimated solar savings","solar":"Solar generation","exportEnergy":"Grid export","missingPay":"Incomplete export compensation data","missingSaving":"Solar savings unavailable","consumptionBudget":"Consumption budget","todayConsumption":"Today's grid consumption","dailyMissing":"No data","currencyLabel":"Currency","autoCurrency":"Automatic (Home Assistant)","currencyNote":"Use the same currency as the Energy dashboard. No currency conversion.","feePeriod":"Fixed fee period","day":"Per day","month":"Per month","year":"Per year","paymentMode":"Budget type","monthlyBudget":"Monthly electricity budget","budgetLeft":"{amount} of budget remaining","budgetOver":"{amount} over budget","budgetExhausted":"Budget exhausted","monthlyFee":"Monthly fixed fee"},"de":{"total":"Monatliche Gesamtkosten","over":"{amount} über dem Abschlag","exhausted":"Abschlag ausgeschöpft","left":"{amount} vom Abschlag übrig","payment":"Monatlicher Abschlag","details":"Kostendetails","usage":"Verbrauchskosten","base":"Grundpreis","history":"Monatsübersicht","refresh":"Aktualisieren","current":"Aktueller Monat","used":"Verbrauchsbudget","none":"Kein Abschlag","invalid":"Bitte gültige Tarifwerte eingeben.","loading":"Kosten werden geladen …","noSource":"Bitte zuerst im Energie-Dashboard den Strompreis für den Netzbezug hinterlegen.","noData":"Für den aktuellen Monat fehlen noch Kostenstatistiken. Prüfe das Energie-Dashboard.","help":"Der Strompreis wird aus dem Energie-Dashboard übernommen. Dort müssen Netzbezugskosten eingerichtet sein.","description":"Monatliche Stromkosten und verbleibender Abschlag","exportPay":"Einspeisevergütung","saving":"Solar-Ersparnis (geschätzt)","solar":"Solarproduktion","exportEnergy":"Netzeinspeisung","missingPay":"Keine vollständigen Vergütungsdaten","missingSaving":"Solar-Ersparnis nicht berechenbar","consumptionBudget":"Verbrauchsbudget","todayConsumption":"Heutiger Verbrauch (Netzbezug)","dailyMissing":"Keine Daten","currencyLabel":"Währung","autoCurrency":"Automatisch (Home Assistant)","currencyNote":"Dieselbe Währung wie im Energie-Dashboard verwenden. Keine Währungsumrechnung.","feePeriod":"Grundpreis-Zeitraum","day":"Pro Tag","month":"Pro Monat","year":"Pro Jahr","paymentMode":"Budgetart","monthlyBudget":"Monatliches Strombudget","budgetLeft":"{amount} vom Budget übrig","budgetOver":"{amount} über dem Budget","budgetExhausted":"Budget ausgeschöpft","monthlyFee":"Monatlicher Grundpreis"},"fr":{"total":"Coût mensuel total","over":"{amount} au-dessus du budget","exhausted":"Budget épuisé","left":"{amount} restants","payment":"Mensualité","details":"Détail des coûts","usage":"Coût de consommation","base":"Abonnement mensuel","history":"Historique mensuel","refresh":"Actualiser","current":"Mois en cours","used":"Budget de consommation","none":"Aucun budget","invalid":"Saisissez des tarifs valides.","loading":"Chargement des coûts…","noSource":"Configurez les coûts du réseau dans le tableau de bord Énergie.","noData":"Statistiques de coût indisponibles pour ce mois.","help":"Le prix provient du tableau de bord Énergie. Configurez les coûts du réseau.","description":"Coûts mensuels et budget restant","exportPay":"Rémunération de l’injection","saving":"Économies solaires estimées","solar":"Production solaire","exportEnergy":"Injection réseau","missingPay":"Données de rémunération incomplètes","missingSaving":"Économies solaires indisponibles","consumptionBudget":"Budget de consommation","todayConsumption":"Consommation réseau aujourd’hui","dailyMissing":"Pas de données","currencyLabel":"Devise","autoCurrency":"Automatique (Home Assistant)","feePeriod":"Période de l’abonnement","day":"Par jour","month":"Par mois","year":"Par an","paymentMode":"Type de budget","monthlyBudget":"Budget mensuel d’électricité","budgetLeft":"{amount} de budget restant","budgetOver":"{amount} au-dessus du budget","budgetExhausted":"Budget épuisé","monthlyFee":"Abonnement mensuel"},"es":{"total":"Coste mensual total","over":"{amount} por encima del presupuesto","exhausted":"Presupuesto agotado","left":"Quedan {amount}","payment":"Cuota mensual","details":"Detalle de costes","usage":"Coste de consumo","base":"Cuota fija mensual","history":"Historial mensual","refresh":"Actualizar","current":"Mes actual","used":"Presupuesto de consumo","none":"Sin presupuesto","invalid":"Introduce tarifas válidas.","loading":"Cargando costes…","noSource":"Configura los costes de red en el panel de Energía.","noData":"No hay estadísticas de costes para este mes.","help":"El precio procede del panel de Energía. Configura los costes de red.","description":"Costes mensuales y presupuesto restante","exportPay":"Compensación de excedentes","saving":"Ahorro solar estimado","solar":"Producción solar","exportEnergy":"Inyección a la red","missingPay":"Datos de compensación incompletos","missingSaving":"Ahorro solar no disponible","consumptionBudget":"Presupuesto de consumo","todayConsumption":"Consumo de red hoy","dailyMissing":"Sin datos","currencyLabel":"Moneda","autoCurrency":"Automática (Home Assistant)","feePeriod":"Periodo de cuota fija","day":"Por día","month":"Por mes","year":"Por año","paymentMode":"Tipo de presupuesto","monthlyBudget":"Presupuesto eléctrico mensual","budgetLeft":"Quedan {amount}","budgetOver":"{amount} sobre el presupuesto","budgetExhausted":"Presupuesto agotado","monthlyFee":"Cuota fija mensual"},"it":{"total":"Costo mensile totale","over":"{amount} oltre il budget","exhausted":"Budget esaurito","left":"Restano {amount}","payment":"Rata mensile","details":"Dettaglio costi","usage":"Costo dei consumi","base":"Quota fissa mensile","history":"Storico mensile","refresh":"Aggiorna","current":"Mese corrente","used":"Budget di consumo","none":"Nessun budget","invalid":"Inserisci tariffe valide.","loading":"Caricamento costi…","noSource":"Configura i costi della rete nel pannello Energia.","noData":"Statistiche dei costi non disponibili per questo mese.","help":"Il prezzo proviene dal pannello Energia. Configura i costi della rete.","description":"Costi mensili e budget residuo","exportPay":"Compenso immissione","saving":"Risparmio solare stimato","solar":"Produzione solare","exportEnergy":"Immissione in rete","missingPay":"Dati di compenso incompleti","missingSaving":"Risparmio solare non disponibile","consumptionBudget":"Budget di consumo","todayConsumption":"Consumo dalla rete oggi","dailyMissing":"Nessun dato","currencyLabel":"Valuta","autoCurrency":"Automatica (Home Assistant)","feePeriod":"Periodo quota fissa","day":"Al giorno","month":"Al mese","year":"All’anno","paymentMode":"Tipo di budget","monthlyBudget":"Budget elettrico mensile","budgetLeft":"{amount} rimanenti","budgetOver":"{amount} oltre il budget","budgetExhausted":"Budget esaurito","monthlyFee":"Quota fissa mensile"},"pt":{"total":"Custo mensal total","over":"{amount} acima do orçamento","exhausted":"Orçamento esgotado","left":"Restam {amount}","payment":"Mensalidade","details":"Detalhes dos custos","usage":"Custo do consumo","base":"Taxa fixa mensal","history":"Histórico mensal","refresh":"Atualizar","current":"Mês atual","used":"Orçamento de consumo","none":"Sem orçamento","invalid":"Introduza tarifas válidas.","loading":"A carregar custos…","noSource":"Configure os custos da rede no painel Energia.","noData":"Sem estatísticas de custos para este mês.","help":"O preço vem do painel Energia. Configure os custos da rede.","description":"Custos mensais e orçamento restante","consumptionBudget":"Orçamento de consumo","todayConsumption":"Consumo da rede hoje","dailyMissing":"Sem dados","currencyLabel":"Moeda","autoCurrency":"Automática (Home Assistant)","feePeriod":"Período da tarifa fixa","day":"Por dia","month":"Por mês","year":"Por ano","paymentMode":"Tipo de orçamento","monthlyBudget":"Orçamento mensal de eletricidade","budgetLeft":"Restam {amount}","budgetOver":"{amount} acima do orçamento","budgetExhausted":"Orçamento esgotado","monthlyFee":"Tarifa fixa mensal"},"nl":{"total":"Totale maandkosten","over":"{amount} boven budget","exhausted":"Budget opgebruikt","left":"{amount} over","payment":"Maandelijks voorschot","details":"Kostendetails","usage":"Verbruikskosten","base":"Vaste maandkosten","history":"Maandoverzicht","refresh":"Vernieuwen","current":"Huidige maand","used":"Verbruiksbudget","none":"Geen budget","invalid":"Voer geldige tarieven in.","loading":"Kosten laden…","noSource":"Stel netkosten in het energiedashboard in.","noData":"Geen kostenstatistieken voor deze maand.","help":"De prijs komt uit het energiedashboard. Stel netkosten in.","description":"Maandkosten en resterend budget","exportPay":"Terugleververgoeding","saving":"Geschatte zonnebesparing","solar":"Zonneproductie","exportEnergy":"Teruglevering","missingPay":"Onvolledige vergoedingsgegevens","missingSaving":"Zonnebesparing niet beschikbaar","consumptionBudget":"Verbruiksbudget","todayConsumption":"Netverbruik vandaag","dailyMissing":"Geen gegevens","currencyLabel":"Valuta","autoCurrency":"Automatisch (Home Assistant)","feePeriod":"Periode vaste kosten","day":"Per dag","month":"Per maand","year":"Per jaar","paymentMode":"Budgettype","monthlyBudget":"Maandelijks stroombudget","budgetLeft":"{amount} budget over","budgetOver":"{amount} boven budget","budgetExhausted":"Budget opgebruikt","monthlyFee":"Maandelijkse vaste kosten"},"pl":{"total":"Łączne koszty miesięczne","over":"{amount} ponad budżet","exhausted":"Budżet wyczerpany","left":"Pozostało {amount}","payment":"Miesięczna zaliczka","details":"Szczegóły kosztów","usage":"Koszt zużycia","base":"Stała opłata miesięczna","history":"Historia miesięczna","refresh":"Odśwież","current":"Bieżący miesiąc","used":"Budżet zużycia","none":"Brak budżetu","invalid":"Wprowadź poprawne stawki.","loading":"Wczytywanie kosztów…","noSource":"Ustaw koszty sieci w panelu Energia.","noData":"Brak statystyk kosztów za ten miesiąc.","help":"Cena pochodzi z panelu Energia. Ustaw koszty sieci.","description":"Koszty miesięczne i pozostały budżet","exportPay":"Wynagrodzenie za oddanie energii","saving":"Szacowane oszczędności solarne","solar":"Produkcja słoneczna","exportEnergy":"Oddanie do sieci","missingPay":"Niepełne dane wynagrodzenia","missingSaving":"Oszczędności niedostępne","consumptionBudget":"Budżet zużycia","todayConsumption":"Dzisiejsze zużycie z sieci","dailyMissing":"Brak danych","currencyLabel":"Waluta","autoCurrency":"Automatyczna (Home Assistant)","feePeriod":"Okres opłaty stałej","day":"Dziennie","month":"Miesięcznie","year":"Rocznie","paymentMode":"Typ budżetu","monthlyBudget":"Miesięczny budżet na prąd","budgetLeft":"Pozostało {amount}","budgetOver":"{amount} ponad budżet","budgetExhausted":"Budżet wyczerpany","monthlyFee":"Miesięczna opłata stała"},"cs":{"total":"Celkové měsíční náklady","over":"{amount} nad rozpočet","exhausted":"Rozpočet vyčerpán","left":"Zbývá {amount}","payment":"Měsíční záloha","details":"Podrobnosti nákladů","usage":"Náklady na spotřebu","base":"Stálý měsíční poplatek","history":"Měsíční přehled","refresh":"Obnovit","current":"Aktuální měsíc","used":"Rozpočet spotřeby","none":"Bez rozpočtu","invalid":"Zadejte platné sazby.","loading":"Načítání nákladů…","noSource":"Nastavte náklady sítě v panelu Energie.","noData":"Chybí statistiky nákladů za tento měsíc.","help":"Cena pochází z panelu Energie. Nastavte náklady sítě.","description":"Měsíční náklady a zbývající rozpočet","consumptionBudget":"Rozpočet spotřeby","todayConsumption":"Dnešní odběr ze sítě","dailyMissing":"Bez dat"},"sk":{"total":"Celkové mesačné náklady","over":"{amount} nad rozpočet","exhausted":"Rozpočet vyčerpaný","left":"Zostáva {amount}","payment":"Mesačný preddavok","details":"Podrobnosti nákladov","usage":"Náklady na spotrebu","base":"Stály mesačný poplatok","history":"Mesačný prehľad","refresh":"Obnoviť","current":"Aktuálny mesiac","used":"Rozpočet spotreby","none":"Bez rozpočtu","invalid":"Zadajte platné sadzby.","loading":"Načítavanie nákladov…","noSource":"Nastavte náklady siete v paneli Energia.","noData":"Chýbajú štatistiky nákladov za tento mesiac.","help":"Cena pochádza z panela Energia. Nastavte náklady siete.","description":"Mesačné náklady a zostávajúci rozpočet","consumptionBudget":"Rozpočet spotreby","todayConsumption":"Dnešný odber zo siete","dailyMissing":"Bez údajov"},"da":{"total":"Samlede månedlige omkostninger","over":"{amount} over budget","exhausted":"Budget opbrugt","left":"{amount} tilbage","payment":"Månedlig aconto","details":"Omkostningsdetaljer","usage":"Forbrugsomkostninger","base":"Fast månedlig afgift","history":"Månedsoversigt","refresh":"Opdater","current":"Aktuel måned","used":"Forbrugsbudget","none":"Intet budget","invalid":"Indtast gyldige priser.","loading":"Indlæser omkostninger…","noSource":"Indstil netomkostninger i energipanelet.","noData":"Ingen omkostningsstatistik for denne måned.","help":"Prisen kommer fra energipanelet. Indstil netomkostninger.","description":"Månedlige omkostninger og resterende budget","consumptionBudget":"Forbrugsbudget","todayConsumption":"Netforbrug i dag","dailyMissing":"Ingen data"},"sv":{"total":"Totala månadskostnader","over":"{amount} över budget","exhausted":"Budget förbrukad","left":"{amount} kvar","payment":"Månadsbetalning","details":"Kostnadsdetaljer","usage":"Förbrukningskostnad","base":"Fast månadsavgift","history":"Månadsöversikt","refresh":"Uppdatera","current":"Aktuell månad","used":"Förbrukningsbudget","none":"Ingen budget","invalid":"Ange giltiga priser.","loading":"Läser in kostnader…","noSource":"Ange nätkostnader i energipanelen.","noData":"Ingen kostnadsstatistik för denna månad.","help":"Priset hämtas från energipanelen. Ange nätkostnader.","description":"Månadskostnader och återstående budget","consumptionBudget":"Förbrukningsbudget","todayConsumption":"Nätförbrukning idag","dailyMissing":"Inga data"},"nb":{"total":"Totale månedskostnader","over":"{amount} over budsjett","exhausted":"Budsjett oppbrukt","left":"{amount} igjen","payment":"Månedlig forskudd","details":"Kostnadsdetaljer","usage":"Forbrukskostnader","base":"Fast månedsavgift","history":"Månedsoversikt","refresh":"Oppdater","current":"Inneværende måned","used":"Forbruksbudsjett","none":"Intet budsjett","invalid":"Angi gyldige priser.","loading":"Laster kostnader…","noSource":"Angi nettkostnader i energipanelet.","noData":"Ingen kostnadsstatistikk for denne måneden.","help":"Prisen hentes fra energipanelet. Angi nettkostnader.","description":"Månedskostnader og gjenværende budsjett","consumptionBudget":"Forbruksbudsjett","todayConsumption":"Nettforbruk i dag","dailyMissing":"Ingen data"},"fi":{"total":"Kuukauden kokonaiskulut","over":"{amount} yli budjetin","exhausted":"Budjetti käytetty","left":"Jäljellä {amount}","payment":"Kuukausierä","details":"Kuluerittely","usage":"Kulutuskustannukset","base":"Kiinteä kuukausimaksu","history":"Kuukausihistoria","refresh":"Päivitä","current":"Kuluva kuukausi","used":"Kulutusbudjetti","none":"Ei budjettia","invalid":"Anna kelvolliset hinnat.","loading":"Ladataan kuluja…","noSource":"Määritä verkkosähkön kulut energianäkymässä.","noData":"Tälle kuukaudelle ei ole kulutilastoja.","help":"Hinta saadaan energianäkymästä. Määritä verkkosähkön kulut.","description":"Kuukausikulut ja jäljellä oleva budjetti","consumptionBudget":"Kulutusbudjetti","todayConsumption":"Verkkokulutus tänään","dailyMissing":"Ei tietoja"},"el":{"total":"Συνολικό μηνιαίο κόστος","over":"{amount} πάνω από τον προϋπολογισμό","exhausted":"Εξαντλήθηκε ο προϋπολογισμός","left":"Απομένουν {amount}","payment":"Μηνιαία προκαταβολή","details":"Ανάλυση κόστους","usage":"Κόστος κατανάλωσης","base":"Μηνιαίο πάγιο","history":"Μηνιαίο ιστορικό","refresh":"Ανανέωση","current":"Τρέχων μήνας","used":"Προϋπολογισμός κατανάλωσης","none":"Χωρίς προϋπολογισμό","invalid":"Εισαγάγετε έγκυρες τιμές.","loading":"Φόρτωση κόστους…","noSource":"Ρυθμίστε το κόστος δικτύου στον πίνακα Ενέργεια.","noData":"Δεν υπάρχουν στατιστικά κόστους για αυτόν τον μήνα.","help":"Η τιμή προέρχεται από τον πίνακα Ενέργεια. Ρυθμίστε το κόστος δικτύου.","description":"Μηνιαίο κόστος και υπόλοιπο προϋπολογισμού","consumptionBudget":"Προϋπολογισμός κατανάλωσης","todayConsumption":"Σημερινή κατανάλωση δικτύου","dailyMissing":"Χωρίς δεδομένα"},"ro":{"total":"Costuri lunare totale","over":"{amount} peste buget","exhausted":"Buget epuizat","left":"Au rămas {amount}","payment":"Avans lunar","details":"Detalii costuri","usage":"Costul consumului","base":"Taxă fixă lunară","history":"Istoric lunar","refresh":"Actualizează","current":"Luna curentă","used":"Buget de consum","none":"Fără buget","invalid":"Introduceți tarife valide.","loading":"Se încarcă costurile…","noSource":"Configurați costurile rețelei în panoul Energie.","noData":"Nu există statistici de cost pentru această lună.","help":"Prețul provine din panoul Energie. Configurați costurile rețelei.","description":"Costuri lunare și buget rămas","consumptionBudget":"Buget de consum","todayConsumption":"Consum din rețea astăzi","dailyMissing":"Fără date"},"hu":{"total":"Teljes havi költség","over":"{amount} a keret felett","exhausted":"Keret kimerült","left":"Maradt {amount}","payment":"Havi előleg","details":"Költségrészletek","usage":"Fogyasztási költség","base":"Havi alapdíj","history":"Havi áttekintés","refresh":"Frissítés","current":"Aktuális hónap","used":"Fogyasztási keret","none":"Nincs keret","invalid":"Adjon meg érvényes díjakat.","loading":"Költségek betöltése…","noSource":"Állítsa be a hálózati költségeket az Energia irányítópulton.","noData":"Nincs költségstatisztika erre a hónapra.","help":"Az ár az Energia irányítópultról származik. Állítsa be a hálózati költségeket.","description":"Havi költségek és fennmaradó keret","consumptionBudget":"Fogyasztási keret","todayConsumption":"Mai hálózati fogyasztás","dailyMissing":"Nincs adat"},"bg":{"total":"Общи месечни разходи","over":"{amount} над бюджета","exhausted":"Бюджетът е изчерпан","left":"Остават {amount}","payment":"Месечна вноска","details":"Разбивка на разходите","usage":"Разход за потребление","base":"Месечна фиксирана такса","history":"Месечна справка","refresh":"Обновяване","current":"Текущ месец","used":"Бюджет за потребление","none":"Няма бюджет","invalid":"Въведете валидни тарифи.","loading":"Зареждане на разходите…","noSource":"Настройте разходите за мрежата в таблото Енергия.","noData":"Няма статистика за разходите за този месец.","help":"Цената идва от таблото Енергия. Настройте разходите за мрежата.","description":"Месечни разходи и оставащ бюджет","consumptionBudget":"Бюджет за потребление","todayConsumption":"Днешно потребление от мрежата","dailyMissing":"Няма данни"},"hr":{"total":"Ukupni mjesečni troškovi","over":"{amount} iznad proračuna","exhausted":"Proračun iscrpljen","left":"Preostalo {amount}","payment":"Mjesečni predujam","details":"Detalji troškova","usage":"Trošak potrošnje","base":"Fiksna mjesečna naknada","history":"Mjesečni pregled","refresh":"Osvježi","current":"Trenutni mjesec","used":"Proračun potrošnje","none":"Nema proračuna","invalid":"Unesite valjane tarife.","loading":"Učitavanje troškova…","noSource":"Postavite troškove mreže na nadzornoj ploči Energija.","noData":"Nema statistike troškova za ovaj mjesec.","help":"Cijena se preuzima s ploče Energija. Postavite troškove mreže.","description":"Mjesečni troškovi i preostali proračun","consumptionBudget":"Proračun potrošnje","todayConsumption":"Današnja potrošnja iz mreže","dailyMissing":"Nema podataka"},"sl":{"total":"Skupni mesečni stroški","over":"{amount} nad proračunom","exhausted":"Proračun porabljen","left":"Preostane {amount}","payment":"Mesečna akontacija","details":"Podrobnosti stroškov","usage":"Strošek porabe","base":"Fiksna mesečna pristojbina","history":"Mesečni pregled","refresh":"Osveži","current":"Trenutni mesec","used":"Proračun porabe","none":"Brez proračuna","invalid":"Vnesite veljavne tarife.","loading":"Nalaganje stroškov…","noSource":"Nastavite stroške omrežja na plošči Energija.","noData":"Ni statistike stroškov za ta mesec.","help":"Cena je iz plošče Energija. Nastavite stroške omrežja.","description":"Mesečni stroški in preostali proračun","consumptionBudget":"Proračun porabe","todayConsumption":"Današnja poraba iz omrežja","dailyMissing":"Ni podatkov"},"et":{"total":"Kuu kogukulud","over":"{amount} üle eelarve","exhausted":"Eelarve kasutatud","left":"Alles {amount}","payment":"Igakuine ettemakse","details":"Kulude üksikasjad","usage":"Tarbimiskulu","base":"Igakuine püsitasu","history":"Kuuülevaade","refresh":"Värskenda","current":"Jooksev kuu","used":"Tarbimise eelarve","none":"Eelarve puudub","invalid":"Sisesta kehtivad hinnad.","loading":"Kulude laadimine…","noSource":"Seadista võrgukulud energia töölaual.","noData":"Selle kuu kulustatistika puudub.","help":"Hind pärineb energia töölaualt. Seadista võrgukulud.","description":"Kuukulud ja järelejäänud eelarve","consumptionBudget":"Tarbimise eelarve","todayConsumption":"Tänane võrgutarbimine","dailyMissing":"Andmed puuduvad"},"lv":{"total":"Kopējās mēneša izmaksas","over":"{amount} virs budžeta","exhausted":"Budžets iztērēts","left":"Atlikuši {amount}","payment":"Mēneša avanss","details":"Izmaksu detaļas","usage":"Patēriņa izmaksas","base":"Fiksētā mēneša maksa","history":"Mēnešu pārskats","refresh":"Atjaunināt","current":"Pašreizējais mēnesis","used":"Patēriņa budžets","none":"Nav budžeta","invalid":"Ievadiet derīgus tarifus.","loading":"Ielādē izmaksas…","noSource":"Iestatiet tīkla izmaksas Enerģijas panelī.","noData":"Nav šī mēneša izmaksu statistikas.","help":"Cena tiek iegūta no Enerģijas paneļa. Iestatiet tīkla izmaksas.","description":"Mēneša izmaksas un atlikušais budžets","consumptionBudget":"Patēriņa budžets","todayConsumption":"Šodienas tīkla patēriņš","dailyMissing":"Nav datu"},"lt":{"total":"Bendros mėnesio išlaidos","over":"{amount} virš biudžeto","exhausted":"Biudžetas išnaudotas","left":"Liko {amount}","payment":"Mėnesio avansas","details":"Išlaidų informacija","usage":"Vartojimo išlaidos","base":"Fiksuotas mėnesio mokestis","history":"Mėnesių apžvalga","refresh":"Atnaujinti","current":"Dabartinis mėnuo","used":"Vartojimo biudžetas","none":"Nėra biudžeto","invalid":"Įveskite tinkamus tarifus.","loading":"Įkeliamos išlaidos…","noSource":"Nustatykite tinklo išlaidas Energijos skydelyje.","noData":"Nėra šio mėnesio išlaidų statistikos.","help":"Kaina gaunama iš Energijos skydelio. Nustatykite tinklo išlaidas.","description":"Mėnesio išlaidos ir likęs biudžetas","consumptionBudget":"Vartojimo biudžetas","todayConsumption":"Šiandienos tinklo vartojimas","dailyMissing":"Nėra duomenų"},"uk":{"total":"Загальні витрати за місяць","over":"{amount} понад бюджет","exhausted":"Бюджет вичерпано","left":"Залишилось {amount}","payment":"Щомісячний аванс","details":"Деталі витрат","usage":"Вартість споживання","base":"Фіксована місячна плата","history":"Огляд за місяцями","refresh":"Оновити","current":"Поточний місяць","used":"Бюджет споживання","none":"Немає бюджету","invalid":"Введіть дійсні тарифи.","loading":"Завантаження витрат…","noSource":"Налаштуйте вартість електроенергії на панелі Енергія.","noData":"Немає статистики витрат за цей місяць.","help":"Ціна береться з панелі Енергія. Налаштуйте вартість мережі.","description":"Місячні витрати та залишок бюджету","consumptionBudget":"Бюджет споживання","todayConsumption":"Сьогоднішнє споживання з мережі","dailyMissing":"Немає даних"},"ru":{"total":"Общие расходы за месяц","over":"{amount} сверх бюджета","exhausted":"Бюджет исчерпан","left":"Осталось {amount}","payment":"Ежемесячный аванс","details":"Детали расходов","usage":"Стоимость потребления","base":"Фиксированная месячная плата","history":"Обзор по месяцам","refresh":"Обновить","current":"Текущий месяц","used":"Бюджет потребления","none":"Нет бюджета","invalid":"Введите допустимые тарифы.","loading":"Загрузка расходов…","noSource":"Настройте стоимость сети в панели Энергия.","noData":"Нет статистики расходов за этот месяц.","help":"Цена берётся из панели Энергия. Настройте стоимость сети.","description":"Месячные расходы и остаток бюджета","consumptionBudget":"Бюджет потребления","todayConsumption":"Сегодняшнее потребление из сети","dailyMissing":"Нет данных"},"tr":{"total":"Toplam aylık maliyet","over":"Bütçeyi {amount} aştı","exhausted":"Bütçe tükendi","left":"Kalan {amount}","payment":"Aylık avans","details":"Maliyet ayrıntıları","usage":"Tüketim maliyeti","base":"Sabit aylık ücret","history":"Aylık geçmiş","refresh":"Yenile","current":"Geçerli ay","used":"Tüketim bütçesi","none":"Bütçe yok","invalid":"Geçerli tarifeler girin.","loading":"Maliyetler yükleniyor…","noSource":"Enerji panelinde şebeke maliyetlerini ayarlayın.","noData":"Bu ay için maliyet istatistiği yok.","help":"Fiyat Enerji panelinden alınır. Şebeke maliyetlerini ayarlayın.","description":"Aylık maliyetler ve kalan bütçe","consumptionBudget":"Tüketim bütçesi","todayConsumption":"Bugünkü şebeke tüketimi","dailyMissing":"Veri yok"},"is":{"total":"Heildarkostnaður mánaðar","over":"{amount} yfir áætlun","exhausted":"Áætlun fullnýtt","left":"{amount} eftir","payment":"Mánaðarleg fyrirframgreiðsla","details":"Kostnaðarupplýsingar","usage":"Notkunarkostnaður","base":"Fast mánaðargjald","history":"Mánaðaryfirlit","refresh":"Uppfæra","current":"Núverandi mánuður","used":"Notkunaráætlun","none":"Engin áætlun","invalid":"Sláðu inn gild verð.","loading":"Hleð kostnaði…","noSource":"Stilltu raforkukostnað í orkuskjánum.","noData":"Engin kostnaðartölfræði fyrir þennan mánuð.","help":"Verðið kemur úr orkuskjánum. Stilltu raforkukostnað.","description":"Mánaðarkostnaður og eftirstöðvar","consumptionBudget":"Notkunaráætlun","todayConsumption":"Notkun úr rafkerfi í dag","dailyMissing":"Engin gögn"},"ga":{"total":"Costais mhíosúla iomlána","over":"{amount} thar an mbuiséad","exhausted":"Buiséad ídithe","left":"{amount} fágtha","payment":"Réamhíocaíocht mhíosúil","details":"Sonraí costais","usage":"Costas tomhaltais","base":"Táille sheasta mhíosúil","history":"Forbhreathnú míosúil","refresh":"Athnuaigh","current":"An mhí reatha","used":"Buiséad tomhaltais","none":"Gan bhuiséad","invalid":"Cuir rátaí bailí isteach.","loading":"Costais á lódáil…","noSource":"Socraigh costais an líonra sa phainéal Fuinnimh.","noData":"Níl staitisticí costais don mhí seo.","help":"Tagann an praghas ón bpainéal Fuinnimh. Socraigh costais an líonra.","description":"Costais mhíosúla agus buiséad fágtha","consumptionBudget":"Buiséad tomhaltais","todayConsumption":"Tomhaltas ón eangach inniu","dailyMissing":"Gan sonraí"},"mt":{"total":"Spejjeż totali fix-xahar","over":"{amount} aktar mill-baġit","exhausted":"Baġit eżawrit","left":"Fadal {amount}","payment":"Ħlas bil-quddiem fix-xahar","details":"Dettalji tal-ispejjeż","usage":"Spiża tal-konsum","base":"Tariffa fissa fix-xahar","history":"Ħarsa ġenerali fix-xahar","refresh":"Aġġorna","current":"Ix-xahar kurrenti","used":"Baġit tal-konsum","none":"Ebda baġit","invalid":"Daħħal tariffi validi.","loading":"Qed jitgħabbew l-ispejjeż…","noSource":"Issettja l-ispejjeż tan-netwerk fid-dashboard tal-Enerġija.","noData":"M'hemmx statistika tal-ispejjeż għal dan ix-xahar.","help":"Il-prezz jiġi mid-dashboard tal-Enerġija. Issettja l-ispejjeż tan-netwerk.","description":"Spejjeż fix-xahar u baġit li fadal","consumptionBudget":"Baġit tal-konsum","todayConsumption":"Konsum mill-grilja llum","dailyMissing":"Ebda dejta"},"ca":{"total":"Cost mensual total","over":"{amount} per sobre del pressupost","exhausted":"Pressupost esgotat","left":"Queden {amount}","payment":"Quota mensual","details":"Detalls dels costos","usage":"Cost del consum","base":"Quota fixa mensual","history":"Historial mensual","refresh":"Actualitza","current":"Mes actual","used":"Pressupost de consum","none":"Sense pressupost","invalid":"Introdueix tarifes vàlides.","loading":"Carregant costos…","noSource":"Configura els costos de xarxa al tauler d'Energia.","noData":"No hi ha estadístiques de costos per a aquest mes.","help":"El preu prové del tauler d'Energia. Configura els costos de xarxa.","description":"Costos mensuals i pressupost restant","consumptionBudget":"Pressupost de consum","todayConsumption":"Consum de xarxa avui","dailyMissing":"Sense dades"},"sr":{"total":"Укупни месечни трошкови","over":"{amount} преко буџета","exhausted":"Буџет потрошен","left":"Преостало {amount}","payment":"Месечни аванс","details":"Детаљи трошкова","usage":"Трошак потрошње","base":"Фиксна месечна накнада","history":"Месечни преглед","refresh":"Освежи","current":"Текући месец","used":"Буџет потрошње","none":"Нема буџета","invalid":"Унесите важеће тарифе.","loading":"Учитавање трошкова…","noSource":"Подесите трошкове мреже у панелу Енергија.","noData":"Нема статистике трошкова за овај месец.","help":"Цена се преузима из панела Енергија. Подесите трошкове мреже.","description":"Месечни трошкови и преостали буџет","consumptionBudget":"Буџет потрошње","todayConsumption":"Данашња потрошња из мреже","dailyMissing":"Нема података"},"sq":{"total":"Kosto totale mujore","over":"{amount} mbi buxhetin","exhausted":"Buxheti i shteruar","left":"Mbeten {amount}","payment":"Parapagimi mujor","details":"Detajet e kostos","usage":"Kostoja e konsumit","base":"Tarifa fikse mujore","history":"Përmbledhje mujore","refresh":"Rifresko","current":"Muaji aktual","used":"Buxheti i konsumit","none":"Pa buxhet","invalid":"Vendosni tarifa të vlefshme.","loading":"Duke ngarkuar kostot…","noSource":"Konfiguroni kostot e rrjetit në panelin e Energjisë.","noData":"Nuk ka statistika të kostos për këtë muaj.","help":"Çmimi merret nga paneli i Energjisë. Konfiguroni kostot e rrjetit.","description":"Kostot mujore dhe buxheti i mbetur","consumptionBudget":"Buxheti i konsumit","todayConsumption":"Konsumi nga rrjeti sot","dailyMissing":"Pa të dhëna"},"mk":{"total":"Вкупни месечни трошоци","over":"{amount} над буџетот","exhausted":"Буџетот е исцрпен","left":"Преостануваат {amount}","payment":"Месечен аванс","details":"Детали за трошоците","usage":"Трошок за потрошувачка","base":"Фиксна месечна такса","history":"Месечен преглед","refresh":"Освежи","current":"Тековен месец","used":"Буџет за потрошувачка","none":"Нема буџет","invalid":"Внесете валидни тарифи.","loading":"Се вчитуваат трошоците…","noSource":"Поставете ги мрежните трошоци во панелот Енергија.","noData":"Нема статистика за трошоците за овој месец.","help":"Цената доаѓа од панелот Енергија. Поставете ги мрежните трошоци.","description":"Месечни трошоци и преостанат буџет","consumptionBudget":"Буџет за потрошувачка","todayConsumption":"Денешна потрошувачка од мрежата","dailyMissing":"Нема податоци"},"no":{"total":"Totale månedskostnader","over":"{amount} over budsjett","exhausted":"Budsjett oppbrukt","left":"{amount} igjen","payment":"Månedlig forskudd","details":"Kostnadsdetaljer","usage":"Forbrukskostnader","base":"Fast månedsavgift","history":"Månedsoversikt","refresh":"Oppdater","current":"Inneværende måned","used":"Forbruksbudsjett","none":"Intet budsjett","invalid":"Angi gyldige priser.","loading":"Laster kostnader…","noSource":"Angi nettkostnader i energipanelet.","noData":"Ingen kostnadsstatistikk for denne måneden.","help":"Prisen hentes fra energipanelet. Angi nettkostnader.","description":"Månedskostnader og gjenværende budsjett","consumptionBudget":"Forbruksbudsjett","todayConsumption":"Nettforbruk i dag","dailyMissing":"Ingen data"}};
 const locale = h => h?.locale?.language || h?.language || "en";
 const t = (h,key,amount) => (translations[locale(h).toLowerCase().split(/[-_]/)[0]]?.[key] || translations.en[key]).replace("{amount}",amount??"");
@@ -7,10 +7,55 @@ const currencyFor=(h,c)=>{const code=String(c?.currency||currency(h)).toUpperCas
 const supportedCurrencies=()=>{try{return Intl.supportedValuesOf("currency");}catch{return ["EUR","CHF","GBP","PLN","CZK","DKK","SEK","NOK","HUF","RON","ISK","USD","CAD","AUD","NZD","JPY","INR","BRL","ZAR","MXN","SGD","HKD","KRW","CNY","TWD","ILS","TRY"];}};
 const moneyFor = (h,c) => x => new Intl.NumberFormat(locale(h),{style:"currency",currency:currencyFor(h,c)}).format(x);
 const numberFor = h => x => new Intl.NumberFormat(locale(h),{maximumFractionDigits:2}).format(x);
-const defaults = {abschlag:120,grundpreis:12.5,grundpreis_zeitraum:"month",budget_typ:"payment",currency:""};
+const defaults = {abschlag:120,grundpreis:12.5,grundpreis_zeitraum:"month",budget_typ:"payment",currency:"",show_forecast:true};
 function monthlyFee(value,period,date){if(period==="day")return value*new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate();if(period==="year")return value/12;return value;}
 const budgetLabel=(h,c)=>t(h,c.budget_typ==="budget"?"monthlyBudget":"payment");
 function balance(cost, base, payment){return {total:cost+base,left:payment-cost-base};}
+/* Independent calendar-based forecasting. Only completed, recorded days are used. */
+const forecastText={
+  de:{title:"Kostenprognose",month:"Voraussichtliche Monatskosten",year:"Voraussichtliche Jahreskosten",monthLeft:"Voraussichtliches Monatsbudget übrig",yearLeft:"Voraussichtliches Jahresbudget übrig",monthOver:"Voraussichtliche Monatsüberschreitung",yearOver:"Voraussichtliche Jahresüberschreitung",note:"Lineare Schätzung aus abgeschlossenen Tagen; zukünftige Tarife und Verbrauch können abweichen. Jahresprognose verwendet vorhandene Vormonate und den aktuellen Tagesdurchschnitt. Grundpreis inklusive, Jahresbudget = 12 × aktuelles Monatsbudget.",missing:"Noch keine ausreichenden vollständigen Kostendaten (mindestens drei abgeschlossene Tage).",yearMissing:"Jahresprognose nicht verfügbar: Vormonate oder Vergütungsdaten fehlen.",setting:"Kostenprognose anzeigen"},
+  en:{title:"Cost forecast",month:"Estimated monthly costs",year:"Estimated annual costs",monthLeft:"Estimated monthly budget remaining",yearLeft:"Estimated annual budget remaining",monthOver:"Estimated monthly budget exceeded",yearOver:"Estimated annual budget exceeded",note:"Linear estimate based on completed days; future tariffs and usage may differ. Annual estimate uses available preceding months and the current daily average. Fixed fees included; annual budget = 12 × current monthly budget.",missing:"Insufficient complete cost data (at least three completed days required).",yearMissing:"Annual estimate unavailable: preceding months or compensation data missing.",setting:"Show cost forecast"}
+};
+const forecastLabel=(h,k)=>(forecastText[locale(h).toLowerCase().split(/[-_]/)[0]]||forecastText.en)[k];
+const dateCode=(y,m,d)=>new Date(Date.UTC(y,m-1,d)).toISOString().slice(0,10);
+function dailyIndex(data,ids,tz){
+  const keyOf=new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"});
+  const out=new Map();
+  for(const id of ids){
+    const map=new Map();
+    for(const row of data?.[id]||[]){
+      const dt=new Date(typeof row.start==="number"?row.start:Date.parse(row.start));
+      if(!Number.isFinite(dt.getTime()))continue;
+      const key=keyOf.format(dt);
+      const n=row.change==null||row.change===""?NaN:Number(row.change);
+      map.set(key,map.has(key)||!Number.isFinite(n)?null:n);
+    }
+    out.set(id,map);
+  }
+  return out;
+}
+function forecastFromDays(data,ids,exportIds,tz,today,priorMonths,fee,payment,compensationComplete){
+  const [y,m,d]=today.split("-").map(Number);
+  if(!compensationComplete||!ids.length||d<4)return null;
+  const index=dailyIndex(data,[...new Set([...ids,...exportIds])],tz);
+  let cost=0;
+  for(let day=1;day<d;day++){
+    const key=dateCode(y,m,day);
+    for(const [list,sign] of [[ids,1],[exportIds,-1]]){
+      for(const id of list){const n=index.get(id)?.get(key);if(!Number.isFinite(n))return null;cost+=sign*n;}
+    }
+  }
+  const rate=cost/(d-1);
+  const monthly=rate*new Date(Date.UTC(y,m,0)).getUTCDate()+fee(new Date(Date.UTC(y,m-1,1)));
+  let yearly=0;
+  for(let month=1;month<=12;month++){
+    const key=y+"-"+String(month).padStart(2,"0");
+    const amount=month<m?priorMonths.get(key):rate*new Date(Date.UTC(y,month,0)).getUTCDate();
+    if(!Number.isFinite(amount)){yearly=null;break;}
+    yearly+=amount+fee(new Date(Date.UTC(y,month-1,1)));
+  }
+  return {monthly,monthlyLeft:payment-monthly,yearly,yearlyLeft:yearly===null?null:payment*12-yearly,days:d-1};
+}
 class StromkostenManager extends HTMLElement {
   constructor(){super();this.attachShadow({mode:"open"});}
   setConfig(config){this.config={...defaults,...config};this.loaded=0;this.refresh();}
@@ -26,7 +71,7 @@ class StromkostenManager extends HTMLElement {
     try{
       const [prefs,info]=await Promise.all([h.callWS({type:"energy/get_prefs"}),h.callWS({type:"energy/info"})]);
       const ids=new Set(), exportIds=new Set(), solarIds=new Set(), importEnergy=new Set(), exportEnergy=new Set();
-      let missingComp=false, battery=false;
+      let missingComp=false, missingImportCost=false, battery=false;
       for(const source of prefs.energy_sources||[]){
         if(source.type==="solar"&&source.stat_energy_from)solarIds.add(source.stat_energy_from);
         if(source.type==="battery")battery=true;
@@ -43,10 +88,11 @@ class StromkostenManager extends HTMLElement {
         if(source.type!=="grid")continue;
         for(const flow of source.flow_from||[source]){
           const id=flow.stat_cost||info.cost_sensors?.[flow.stat_energy_from];
-          if(id)ids.add(id);
+          if(id)ids.add(id);else if(flow.stat_energy_from)missingImportCost=true;
         }
       }
-      if(c.kostensensor){ids.clear();ids.add(c.kostensensor);}
+      if(c.kostensensor){ids.clear();ids.add(c.kostensensor);missingImportCost=false;}
+      this.forecast=null;
       if(!ids.size)throw Error("noSource");
       const tz=h.config.time_zone;
       const now=new Date();
@@ -107,6 +153,14 @@ class StromkostenManager extends HTMLElement {
       this.rows=[...totals].filter(([key])=>counts.get(key)===ids.size&&key<=current).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,12);
       this.rows=this.rows.map(([key,value])=>[key,value-compensationFor(key)]);
       this.cost=totals.get(current);this.currentMonth=new Date(Date.UTC(y,m-1,1));this.error=null;
+      if(c.show_forecast!==false&&!missingComp&&!missingImportCost&&Number(today.slice(-2))>=4){
+        try{
+          const costIds=[...ids], compensationIds=[...exportIds];
+          const dayStats=await h.callWS({type:"recorder/statistics_during_period",start_time:new Date(Date.UTC(y,m-1,1)-2*86400000).toISOString(),end_time:now.toISOString(),statistic_ids:[...new Set([...costIds,...compensationIds])],period:"day",types:["change"]});
+          const previous=new Map([...totals].filter(([key])=>counts.get(key)===ids.size&&key<current&&(!exportEnergy.size||(!missingComp&&comp.has(key)))).map(([key,value])=>[key,value-compensationFor(key)]));
+          this.forecast=forecastFromDays(dayStats,costIds,compensationIds,tz,today,previous,date=>monthlyFee(Number(c.grundpreis),c.grundpreis_zeitraum,date),Number(c.abschlag),!exportEnergy.size||(!missingComp&&compensationIds.length>0&&this.compensationAvailable));
+        }catch{/* The original card remains usable without optional forecast data. */}
+      }
     }catch(e){this.error=e.message||String(e);}
     finally{this.busy=false;this.render();}
   }
@@ -120,6 +174,7 @@ class StromkostenManager extends HTMLElement {
     const valid=Number.isFinite(base)&&base>=0&&Number.isFinite(payment)&&payment>=0;
     const wasOpen=this.shadowRoot.querySelector(".history")?.open||false;
     const detailsOpen=this.shadowRoot.querySelector(".cost-details")?.open||false;
+    const forecastOpen=this.shadowRoot.querySelector(".forecast-details")?.open||false;
     this.shadowRoot.innerHTML=`
       <style>
         :host{display:block;color:var(--primary-text-color)}
@@ -197,6 +252,21 @@ class StromkostenManager extends HTMLElement {
         if(Number.isFinite(this.exportKwh))line(t(h,"exportEnergy"),number(this.exportKwh)+" kWh",costs,"transmission-tower-export");
         line(t(h,"saving"),Number.isFinite(this.solarSaving)?money(this.solarSaving):t(h,"missingSaving"),costs,"sun-wireless-outline");
       }
+      if(c.show_forecast!==false){
+        const fc=add("details","","forecast-details");fc.open=forecastOpen;
+        const fs=add("summary","","",fc);icon("chevron-right",fs,"chevron");add("span",forecastLabel(h,"title"),"",fs);icon("chart-timeline-variant",fs,"chart-icon");
+        const f=this.forecast;
+        if(!f||!fresh)add("p",forecastLabel(h,"missing"),"",fc);
+        else{
+          line(forecastLabel(h,"month"),money(f.monthly),fc,"calendar-month");
+          line(forecastLabel(h,f.monthlyLeft<0?"monthOver":"monthLeft"),money(Math.abs(f.monthlyLeft)),fc,"wallet");
+          if(f.yearly!==null){
+            line(forecastLabel(h,"year"),money(f.yearly),fc,"calendar");
+            line(forecastLabel(h,f.yearlyLeft<0?"yearOver":"yearLeft"),money(Math.abs(f.yearlyLeft)),fc,"wallet");
+          }else add("p",forecastLabel(h,"yearMissing"),"",fc);
+          const note=add("p",forecastLabel(h,"note"),"",fc);note.style.cssText="font-size:12px;color:var(--secondary-text-color);line-height:1.5";
+        }
+      }
       const d=add("details","","history");d.open=wasOpen;
       const summary=add("summary","", "",d);icon("chevron-right",summary,"chevron");add("span",t(h,"history"),"",summary);icon("chart-bar",summary,"chart-icon");
       for(const [key,cost] of this.rows){const [year,month]=key.split("-");line(new Intl.DateTimeFormat(locale(h),{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(Number(year),Number(month)-1,1))),money(cost+monthlyFee(Number(c.grundpreis),c.grundpreis_zeitraum,new Date(Date.UTC(Number(year),Number(month)-1,1)))),d);}
@@ -225,6 +295,9 @@ class StromkostenManagerEditor extends HTMLElement {
       input.addEventListener("change",()=>{if(input.value===""||!input.checkValidity())return;this.config={...this.config,[key]:Number(input.value)};this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:this.config},bubbles:true,composed:true}));});
       wrapper.append(input);this.append(wrapper);
     }
+    const forecastToggle=document.createElement("label");forecastToggle.style.cssText="display:flex;align-items:center;gap:8px;margin:12px 0";
+    const toggle=document.createElement("input");toggle.type="checkbox";toggle.checked=c.show_forecast!==false;toggle.onchange=()=>change("show_forecast",toggle.checked);
+    forecastToggle.append(toggle,document.createTextNode(forecastLabel(h,"setting")));this.append(forecastToggle);
     const p=document.createElement("p");p.textContent=t(h,"help");this.append(p);
   }
 }
@@ -239,8 +312,8 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
 (() => {
   "use strict";
   const labels = {
-    en: {daily:"Energy flow – Today",monthly:"Energy flow – Month",home:"Home consumption",grid:"Grid import",solar:"Solar",discharge:"Battery discharge",charge:"Battery charge",export:"Grid export",hub:"Energy balance",untracked:"Untracked",other:"Other devices",unknown:"Unassigned",balance:"Meter difference",supply:"Unspecified supply",loading:"Loading energy statistics…",empty:"No energy statistics for this period yet.",missing:"Incomplete source statistics. Check the Energy dashboard.",failed:"Energy statistics could not be loaded.",partial:"Some device statistics are missing; the remaining energy is unassigned.",over:"Device totals exceed home consumption. Check overlapping meters.",nested:"Submeters included in a parent meter are not counted twice.",difference:"Measured home consumption differs from the source balance.",zero:"No energy flow in this period.",energy:"Energy",cost:"Costs",costNote:"Widths represent kWh. Device amounts are estimated shares of recorded grid import costs, not individual bills. Fixed charges and export revenue excluded.",noCost:"Device cost estimates unavailable (missing cost data, storage, or inconsistent balance).",refresh:"Refresh",title:"Card title",limit:"Maximum individual devices",mode:"Default view",updated:"Statistics requested",sources:"Sources",destinations:"Destinations",retry:"Refresh failed; showing previous data.",configured:"Configure electricity sources or a home consumption meter in the Energy dashboard.",devices:"No individual devices configured.",unavailable:"Unavailable",stale:"Energy statistics may be delayed."},
-    de: {daily:"Energiefluss – Heute",monthly:"Energiefluss – Monat",home:"Hausverbrauch",grid:"Netzbezug",solar:"Solarproduktion",discharge:"Batterieentladung",charge:"Batterieladung",export:"Netzeinspeisung",hub:"Energiebilanz",untracked:"Nicht erfasst",other:"Weitere Geräte",unknown:"Nicht zugeordnet",balance:"Messdifferenz",supply:"Nicht zugeordnete Quelle",loading:"Energiestatistiken werden geladen…",empty:"Für diesen Zeitraum liegen noch keine Energiestatistiken vor.",missing:"Unvollständige Quellenstatistiken. Bitte Energie-Dashboard prüfen.",failed:"Energiestatistiken konnten nicht geladen werden.",partial:"Gerätestatistiken fehlen teilweise; die restliche Energie ist nicht zugeordnet.",over:"Geräteverbrauch übersteigt den Hausverbrauch. Überlappende Zähler prüfen.",nested:"Unterzähler eines übergeordneten Zählers werden nicht doppelt gezählt.",difference:"Gemessener Hausverbrauch weicht von der Quellenbilanz ab.",zero:"Kein Energiefluss in diesem Zeitraum.",energy:"Energie",cost:"Kosten",costNote:"Bandbreiten zeigen kWh. Gerätekosten sind geschätzte Anteile der erfassten Netzbezugskosten, keine Einzelabrechnungen. Ohne Grundpreis und Einspeisevergütung.",noCost:"Gerätekostenschätzung nicht verfügbar (fehlende Kostendaten, Speicher oder unstimmige Bilanz).",refresh:"Aktualisieren",title:"Kartentitel",limit:"Maximale Anzahl einzelner Geräte",mode:"Standardansicht",updated:"Statistiken abgefragt",sources:"Quellen",destinations:"Ziele",retry:"Aktualisierung fehlgeschlagen; bisherige Daten werden angezeigt.",configured:"Stromquellen oder einen Hausverbrauchszähler im Energie-Dashboard konfigurieren.",devices:"Keine Einzelgeräte konfiguriert.",unavailable:"Nicht verfügbar",stale:"Energiestatistiken können zeitverzögert sein."},
+    en: {daily:"Energy flow – Today",monthly:"Energy flow – Month",home:"Home consumption",grid:"Grid import",solar:"Solar",discharge:"Battery discharge",charge:"Battery charge",export:"Grid export",hub:"Energy balance",untracked:"Untracked",other:"Other devices",unknown:"Unassigned",balance:"Meter difference",supply:"Unspecified supply",loading:"Loading energy statistics…",empty:"No energy statistics for this period yet.",missing:"Incomplete source statistics. Check the Energy dashboard.",failed:"Energy statistics could not be loaded.",partial:"Some device statistics are missing; the remaining energy is unassigned.",over:"Device totals exceed home consumption. Check overlapping meters.",nested:"Submeters included in a parent meter are not counted twice.",difference:"Measured home consumption differs from the source balance.",zero:"No energy flow in this period.",energy:"Energy",cost:"Costs",costNote:"Widths represent kWh. Device amounts are estimated shares of recorded grid import costs, not individual bills. Fixed charges and export revenue excluded.",noCost:"Device cost estimates unavailable (missing cost data, storage, export, or inconsistent balance).",refresh:"Refresh",title:"Card title",limit:"Maximum individual devices",mode:"Default view",updated:"Statistics requested",sources:"Sources",destinations:"Destinations",retry:"Refresh failed; showing previous data.",configured:"Configure electricity sources or a home consumption meter in the Energy dashboard.",devices:"No individual devices configured.",unavailable:"Unavailable",stale:"Energy statistics may be delayed."},
+    de: {daily:"Energiefluss – Heute",monthly:"Energiefluss – Monat",home:"Hausverbrauch",grid:"Netzbezug",solar:"Solarproduktion",discharge:"Batterieentladung",charge:"Batterieladung",export:"Netzeinspeisung",hub:"Energiebilanz",untracked:"Nicht erfasst",other:"Weitere Geräte",unknown:"Nicht zugeordnet",balance:"Messdifferenz",supply:"Nicht zugeordnete Quelle",loading:"Energiestatistiken werden geladen…",empty:"Für diesen Zeitraum liegen noch keine Energiestatistiken vor.",missing:"Unvollständige Quellenstatistiken. Bitte Energie-Dashboard prüfen.",failed:"Energiestatistiken konnten nicht geladen werden.",partial:"Gerätestatistiken fehlen teilweise; die restliche Energie ist nicht zugeordnet.",over:"Geräteverbrauch übersteigt den Hausverbrauch. Überlappende Zähler prüfen.",nested:"Unterzähler eines übergeordneten Zählers werden nicht doppelt gezählt.",difference:"Gemessener Hausverbrauch weicht von der Quellenbilanz ab.",zero:"Kein Energiefluss in diesem Zeitraum.",energy:"Energie",cost:"Kosten",costNote:"Bandbreiten zeigen kWh. Gerätekosten sind geschätzte Anteile der erfassten Netzbezugskosten, keine Einzelabrechnungen. Ohne Grundpreis und Einspeisevergütung.",noCost:"Gerätekostenschätzung nicht verfügbar (fehlende Kostendaten, Speicher, Einspeisung oder unstimmige Bilanz).",refresh:"Aktualisieren",title:"Kartentitel",limit:"Maximale Anzahl einzelner Geräte",mode:"Standardansicht",updated:"Statistiken abgefragt",sources:"Quellen",destinations:"Ziele",retry:"Aktualisierung fehlgeschlagen; bisherige Daten werden angezeigt.",configured:"Stromquellen oder einen Hausverbrauchszähler im Energie-Dashboard konfigurieren.",devices:"Keine Einzelgeräte konfiguriert.",unavailable:"Nicht verfügbar",stale:"Energiestatistiken können zeitverzögert sein."},
     fr:{daily:"Flux d’énergie – Aujourd’hui",monthly:"Flux d’énergie – Mois",energy:"Énergie",cost:"Coûts",home:"Consommation du logement",grid:"Réseau",solar:"Solaire",discharge:"Décharge batterie",charge:"Charge batterie",export:"Injection",hub:"Bilan énergétique",untracked:"Non suivi",other:"Autres appareils",unknown:"Non attribué",refresh:"Actualiser",sources:"Sources",destinations:"Destinations"},
     es:{daily:"Flujo de energía – Hoy",monthly:"Flujo de energía – Mes",energy:"Energía",cost:"Costes",home:"Consumo del hogar",grid:"Red eléctrica",solar:"Solar",discharge:"Descarga de batería",charge:"Carga de batería",export:"Exportación",hub:"Balance energético",untracked:"Sin seguimiento",other:"Otros dispositivos",unknown:"Sin asignar",refresh:"Actualizar",sources:"Fuentes",destinations:"Destinos"},
     it:{daily:"Flusso energetico – Oggi",monthly:"Flusso energetico – Mese",energy:"Energia",cost:"Costi",home:"Consumo domestico",grid:"Rete",solar:"Solare",discharge:"Scarica batteria",charge:"Carica batteria",export:"Immissione",hub:"Bilancio energetico",untracked:"Non monitorato",other:"Altri dispositivi",unknown:"Non assegnato",refresh:"Aggiorna",sources:"Fonti",destinations:"Destinazioni"},
@@ -248,14 +321,16 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     pl:{daily:"Przepływ energii – Dzisiaj",monthly:"Przepływ energii – Miesiąc",energy:"Energia",cost:"Koszty",home:"Zużycie domu",grid:"Pobór z sieci",solar:"Fotowoltaika",discharge:"Rozładowanie baterii",charge:"Ładowanie baterii",export:"Oddawanie do sieci",hub:"Bilans energii",untracked:"Niemonitorowane",other:"Inne urządzenia",unknown:"Nieprzypisane",refresh:"Odśwież",sources:"Źródła",destinations:"Cele"},
     pt:{daily:"Fluxo de energia – Hoje",monthly:"Fluxo de energia – Mês",energy:"Energia",cost:"Custos",home:"Consumo doméstico",grid:"Rede elétrica",solar:"Solar",discharge:"Descarga da bateria",charge:"Carga da bateria",export:"Injeção na rede",hub:"Balanço energético",untracked:"Não monitorizado",other:"Outros dispositivos",unknown:"Não atribuído",refresh:"Atualizar",sources:"Fontes",destinations:"Destinos"}
   };
+  Object.assign(labels.en,{percent:"Share %",percentNote:"Shares use the total energy flowing through the balance as denominator, including export and storage.",coverage:"Measured device coverage",coverageNote:"Share of household consumption covered by valid, non-overlapping device meters.",comparison:"Comparable consumption trend",compareDay:"Same completed local hours yesterday",compareMonth:"Same completed calendar days in the previous month",compareUnavailable:"Comparable statistics are not yet available.",increase:"Largest measured device increase",compareCost:"Comparable grid cost",openDevice:"Open sensor details",shareHome:"Share of home consumption",change:"Change in comparable interval",showTrend:"Show consumption trend",close:"Close"});
+  Object.assign(labels.de,{percent:"Anteil %",percentNote:"Anteile beziehen sich auf die gesamte Energie der Bilanz einschließlich Einspeisung und Speicher.",coverage:"Erfasster Geräteverbrauch",coverageNote:"Anteil des Hausverbrauchs, der durch gültige, nicht überlappende Gerätezähler erfasst ist.",comparison:"Vergleichbarer Verbrauchstrend",compareDay:"Gleiche abgeschlossene Ortsstunden gestern",compareMonth:"Gleiche abgeschlossene Kalendertage im Vormonat",compareUnavailable:"Vergleichbare Statistiken sind noch nicht verfügbar.",increase:"Größter gemessener Geräteanstieg",compareCost:"Vergleichbare Netzbezugskosten",openDevice:"Sensordetails öffnen",shareHome:"Anteil am Hausverbrauch",change:"Änderung im Vergleichszeitraum",showTrend:"Verbrauchstrend anzeigen",close:"Schließen"});
   const tr = (h,k) => labels[locale(h).toLowerCase().split(/[-_]/)[0]]?.[k] || labels.en[k] || k;
   const colors = {grid:"#3997d0",solar:"#e5a528",discharge:"#8b71d3",charge:"#8b71d3",export:"#3997d0",supply:"#9099a2",balance:"#9099a2",unknown:"#9099a2",untracked:"#9099a2",other:"#9099a2",home:"#3997d0"};
   const palette = ["#319d88","#527dcc","#c68a42","#a575c4","#d26d83","#659c56","#509caf","#b08d54"];
   const finite = v => typeof v === "number" && Number.isFinite(v);
   const sum = xs => xs.reduce((a,b)=>a+b,0);
   const unique = xs => [...new Set(xs.filter(x=>typeof x==="string"&&x))];
-  const options = {title:"",max_devices:8,mode:"energy"};
-  const normalize = c => ({...c,title:typeof c.title==="string"?c.title:"",max_devices:Math.max(1,Math.min(24,Math.trunc(Number(c.max_devices)||8))),mode:c.mode==="cost"?"cost":"energy"});
+  const options = {title:"",max_devices:8,mode:"energy",show_trend:true};
+  const normalize = c => ({...c,title:typeof c.title==="string"?c.title:"",max_devices:Math.max(1,Math.min(24,Math.trunc(Number(c.max_devices)||8))),mode:["energy","cost","percent"].includes(c.mode)?c.mode:"energy",show_trend:c.show_trend!==false});
   const periodKey = (date,tz,period) => new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",...(period==="day"?{day:"2-digit"}:{})}).format(date);
   function rangeFor(now,tz,period){
     const key=periodKey(now,tz,period);
@@ -349,28 +424,105 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     const costValues=inv.costIds.map(id=>reading(cost,id,range));
     const gridCost=!inv.missingCost&&inv.costIds.length&&costValues.every(finite)?sum(costValues):null;
     // Do not attribute storage charging, possible re-export, or inconsistent data to appliances.
-    const allocatable=finite(gridCost)&&!inv.battery&&home>0&&g.grid<=home+tolerance&&
+    const allocatable=finite(gridCost)&&!inv.battery&&home>0&&g.grid<=home+tolerance&&g.export===0&&
       !warnings.includes("difference")&&!warnings.includes("over");
-    return {home,gridCost,allocatable,left:left.filter(n=>n.value>0),right:right.filter(n=>n.value>0),warnings,total:sum(left.map(n=>n.value))};
+    return {home,gridCost,allocatable,coverage:home>0&&deviceSum<=home&&known.length?deviceSum/home:null,deviceValues:known,left:left.filter(n=>n.value>0),right:right.filter(n=>n.value>0),warnings,total:sum(left.map(n=>n.value))};
   }
   const cache = new WeakMap();
-  function load(h,range){
-    const key=range.period+":"+range.key+":"+range.tz;
+  function load(h,range,force=false,showTrend=true){
+    const key=range.period+":"+range.key+":"+range.tz+":"+showTrend;
     const connection=h.connection||h;
     let entries=cache.get(connection);
     if(!entries){entries=new Map();cache.set(connection,entries);}
     const previous=entries.get(key);
-    if(previous&&Date.now()-previous.at<30000)return previous.promise;
+    if(!force&&previous&&Date.now()-previous.at<30000)return previous.promise;
     for(const k of entries.keys())if(k!==key&&k.startsWith(range.period+":"))entries.delete(k);
     const promise=(async()=>{
       const [prefs,info]=await Promise.all([h.callWS({type:"energy/get_prefs"}),h.callWS({type:"energy/info"}).catch(()=>({}))]);
       const inv=inventory(prefs,info);
       const query=(ids,units)=>ids.length?h.callWS({type:"recorder/statistics_during_period",start_time:range.start,end_time:range.end,statistic_ids:ids,period:range.period,types:["change"],...(units?{units}:{})}):Promise.resolve({});
       const [energy,cost]=await Promise.all([query(inv.energyIds,{energy:"kWh"}),query(inv.costIds).catch(()=>({}))]);
-      return {inv,energy,cost,range};
+      let trend=null;
+      if(showTrend){
+        try{trend=await loadTrend(h,inv,range,force);}catch{/* Comparison is optional. */}
+      }
+      return {inv,energy,cost,range,trend};
     })();
     entries.set(key,{at:Date.now(),promise});
     promise.catch(()=>{if(entries.get(key)?.promise===promise)entries.delete(key);});
+    return promise;
+  }
+  // Match completed local clock buckets. Never compare a partial day to a full day.
+  function comparableKeys(now,tz,period){
+    const local=periodKey(now,tz,"day");
+    const [y,m,d]=local.split("-").map(Number);
+    const a=[],b=[];
+    if(period==="month"){
+      const prev=new Date(Date.UTC(y,m-2,1));
+      const py=prev.getUTCFullYear(),pm=prev.getUTCMonth()+1;
+      const n=Math.min(d-1,new Date(Date.UTC(py,pm,0)).getUTCDate());
+      for(let i=1;i<=n;i++){a.push(dateCode(y,m,i));b.push(dateCode(py,pm,i));}
+    }else{
+      const hour=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(now));
+      const yesterday=dateCode(y,m,d-1);
+      for(let i=0;i<hour;i++){const suffix="T"+String(i).padStart(2,"0");a.push(local+suffix);b.push(yesterday+suffix);}
+    }
+    const start=period==="month"?new Date(Date.UTC(y,m-2,1)-2*86400000):new Date(Date.UTC(y,m-1,d)-3*86400000);
+    return {a,b,start:start.toISOString(),bucket:period==="month"?"day":"hour"};
+  }
+  function aggregateBuckets(data,ids,keys,tz,bucket){
+    const wanted=new Set(keys),out=Object.create(null);
+    const dayFmt=new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"});
+    const clockFmt=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    for(const id of ids){
+      const seen=new Map();
+      for(const row of data?.[id]||[]){
+        const dt=new Date(typeof row.start==="number"?row.start:Date.parse(row.start));
+        if(!Number.isFinite(dt.getTime()))continue;
+        let key=dayFmt.format(dt);
+        if(bucket==="hour"){
+          const clock=clockFmt.format(dt);
+          if(!clock.endsWith(":00"))continue;
+          key+="T"+clock.slice(0,2);
+        }
+        if(!wanted.has(key))continue;
+        const v=row.change==null||row.change===""?NaN:Number(row.change);
+        seen.set(key,seen.has(key)||!finite(v)?null:v);
+      }
+      if(keys.length&&keys.every(key=>finite(seen.get(key))))out[id]=sum(keys.map(key=>seen.get(key)));
+    }
+    return out;
+  }
+  function trendModel(inv,energy,cost,keys,range){
+    if(!keys.a.length)return null;
+    const fake=values=>Object.fromEntries(Object.entries(values).map(([id,change])=>[id,[{start:range.end,change}]]));
+    const a=aggregateBuckets(energy,inv.energyIds,keys.a,range.tz,keys.bucket),b=aggregateBuckets(energy,inv.energyIds,keys.b,range.tz,keys.bucket);
+    const ca=aggregateBuckets(cost,inv.costIds,keys.a,range.tz,keys.bucket),cb=aggregateBuckets(cost,inv.costIds,keys.b,range.tz,keys.bucket);
+    const curr=model(inv,fake(a),fake(ca),range,24),prev=model(inv,fake(b),fake(cb),range,24);
+    if(curr.error||prev.error)return null;
+    const delta=curr.home-prev.home;
+    const changes=new Map();
+    for(const dev of inv.devices){
+      const id=dev.stat_consumption;
+      if(finite(a[id])&&finite(b[id])&&a[id]>=0&&b[id]>=0)changes.set(id,{delta:a[id]-b[id],previous:b[id],current:a[id],name:dev.name});
+    }
+    const threshold=range.period==="day"?.2:1;
+    const increase=curr.warnings.includes("over")||prev.warnings.includes("over")?null:[...changes].filter(([,v])=>v.delta>=threshold&&(v.previous===0||v.delta/v.previous>=.25)).sort((a,b)=>b[1].delta-a[1].delta)[0]||null;
+    return {delta,previous:prev.home,current:curr.home,costDelta:finite(curr.gridCost)&&finite(prev.gridCost)?curr.gridCost-prev.gridCost:null,changes,increase,count:keys.a.length};
+  }
+  const trendCache=new WeakMap();
+  async function loadTrend(h,inv,range,force=false){
+    const keys=comparableKeys(new Date(range.end),range.tz,range.period);
+    if(!keys.a.length)return null;
+    const query=(ids,units)=>ids.length?h.callWS({type:"recorder/statistics_during_period",start_time:keys.start,end_time:range.end,statistic_ids:ids,period:keys.bucket,types:["change"],...(units?{units}:{})}):Promise.resolve({});
+    const conn=h.connection||h;
+    let entries=trendCache.get(conn);if(!entries){entries=new Map();trendCache.set(conn,entries);}
+    const key=range.period+":"+range.tz+":"+keys.a.join(",")+":"+keys.b.join(",")+":"+JSON.stringify([inv.groups,inv.devices,inv.costIds,inv.missingCost,inv.battery]);
+    const old=entries.get(range.period);
+    if(!force&&old?.key===key&&Date.now()-old.at<900000)return old.promise;
+    const promise=Promise.all([query(inv.energyIds,{energy:"kWh"}),query(inv.costIds).catch(()=>({}))]).then(([energy,cost])=>trendModel(inv,energy,cost,keys,range));
+    entries.set(range.period,{key,at:Date.now(),promise});
+    promise.then(result=>{if(!result&&entries.get(range.period)?.promise===promise)entries.delete(range.period);},()=>{if(entries.get(range.period)?.promise===promise)entries.delete(range.period);});
     return promise;
   }
   const svgNS="http://www.w3.org/2000/svg";
@@ -380,12 +532,12 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     if(text!==undefined)e.textContent=text;
     return e;
   }
-  function draw(model,label,format){
+  function draw(model,label,format,compact=false,onSelect){
     const {left,right,total}=model;
-    const w=640, x1=169, x2=314, x3=457, bar=7, gap=34;
+    const w=compact?360:640, x1=compact?111:169, x2=compact?177:314, x3=compact?242:457, bar=7, gap=compact?38:34;
     const flowHeight=Math.max(128,Math.max(left.length,right.length)*10);
     const height=64+flowHeight+(Math.max(left.length,right.length,1)-1)*gap;
-    const svg=svgEl("svg",{viewBox:"0 0 "+w+" "+height,role:"img","aria-label":label("hub")});
+    const svg=svgEl("svg",{viewBox:"0 0 "+w+" "+height,role:"group","aria-label":label("hub"),class:compact?"compact":""});
     const layout=nodes=>{
       const occupied=flowHeight+Math.max(0,nodes.length-1)*gap;
       let y=(height-occupied)/2,offset=(height-flowHeight)/2;
@@ -400,11 +552,18 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     for(const n of ls)ribbon(x1+bar,n.y,x2,n.offset,n.h,n.color,label(n)+" · "+format(n));
     for(const n of rs)ribbon(x2+bar,n.offset,x3,n.y,n.h,n.color,label(n)+" · "+format(n));
     svg.append(svgEl("rect",{x:x2,y:center,width:bar,height:flowHeight,rx:2,fill:"currentColor",opacity:".65"}));
-    const truncate=s=>Array.from(s).length>22?Array.from(s).slice(0,21).join("")+"…":s;
+    const truncate=s=>{const limit=compact?15:22;return Array.from(s).length>limit?Array.from(s).slice(0,limit-1).join("")+"…":s;};
     const textNode=(n,x,anchor)=>{
       const y=n.y+n.h/2;
       const title=svgEl("text",{x,y:y-3,"text-anchor":anchor,class:"node-name"},truncate(label(n)));
-      title.append(svgEl("title",{},label(n)));svg.append(title,svgEl("text",{x,y:y+12,"text-anchor":anchor,class:"node-value"},format(n)));
+      title.append(svgEl("title",{},label(n)));
+      const group=svgEl("g",{});
+      group.append(title,svgEl("text",{x,y:y+12,"text-anchor":anchor,class:"node-value"},format(n)));
+      if(n.id&&onSelect){
+        group.setAttribute("role","button");group.setAttribute("tabindex","0");group.setAttribute("aria-label",label(n)+" · "+format(n));group.setAttribute("class","device-link");
+        group.onclick=()=>onSelect(n);group.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onSelect(n);}};
+      }
+      svg.append(group);
     };
     for(const n of ls){svg.append(svgEl("rect",{x:x1,y:n.y,width:bar,height:n.h,fill:n.color,rx:1}));textNode(n,x1-8,"end");}
     for(const n of rs){svg.append(svgEl("rect",{x:x3,y:n.y,width:bar,height:n.h,fill:n.color,rx:1}));textNode(n,x3+bar+8,"start");}
@@ -417,27 +576,34 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     static getConfigElement(){return document.createElement("stromkosten-sankey-editor");}
     getCardSize(){return 5;}
     getGridOptions(){return {columns:12,min_columns:6,rows:"auto"};}
-    setConfig(c){this.config=normalize({...options,...c});this.mode=this.config.mode;this.render();this.refresh();}
+    setConfig(c){const prev=this.config?.show_trend;this.config=normalize({...options,...c});this.mode=this.config.mode;if(prev!==undefined&&prev!==this.config.show_trend)this.trendChanged=true;this.render();this.refresh();}
     set hass(h){const oldLocale=locale(this._hass),oldCurrency=currency(this._hass);this._hass=h;if(!this.config)return;
       if(oldLocale!==locale(h)||oldCurrency!==currency(h))this.render();
       this.tick();
     }
-    connectedCallback(){this.tick();if(!this.timer)this.timer=setInterval(()=>this.tick(),30000);}
-    disconnectedCallback(){clearInterval(this.timer);this.timer=null;}
+    connectedCallback(){
+      this.tick();if(!this.timer)this.timer=setInterval(()=>this.tick(),30000);
+      if(typeof ResizeObserver!=="undefined"&&!this.observer){this.observer=new ResizeObserver(entries=>{
+        const compact=entries[0].contentRect.width<570;
+        if(this.compact!==compact){this.compact=compact;this.render();}
+      });this.observer.observe(this);}
+    }
+    disconnectedCallback(){clearInterval(this.timer);this.timer=null;this.observer?.disconnect();this.observer=null;}
     get range(){return rangeFor(new Date(),this._hass?.config?.time_zone||"UTC",this.constructor.period);}
     tick(){if(!this._hass||!this.config)return;const range=this.range;
       if(this.lastKey!==range.key||Date.now()-(this.attempt||0)>300000)this.refresh();}
-    async refresh(){
+    async refresh(force=false){
       if(!this._hass||!this.config||this.busy)return;
       const h=this._hass,range=this.range;this.busy=true;this.attempt=Date.now();
-      if(this.lastKey!==range.key){this.data=null;this.error=null;this.lastKey=range.key;}
+      if(this.lastKey!==range.key){this.data=null;this.error=null;this.selected=null;this.updated=null;this.lastKey=range.key;}
       this.render();
       try{
-        const data=await load(h,range);
+        const showTrend=this.config.show_trend;this.trendChanged=false;
+        const data=await load(h,range,force,showTrend);
         if(this.range.key!==range.key){this.lastKey=null;return;}
         this.data=data;this.error=null;this.updated=new Date();
       }catch{this.error="failed";}
-      finally{this.busy=false;this.render();if(this.lastKey===null&&this.isConnected)this.tick();}
+      finally{this.busy=false;this.render();if(this.isConnected){if(this.trendChanged)this.refresh();else if(this.lastKey===null)this.tick();}}
     }
     render(){
       const h=this._hass,c=this.config;if(!c)return;
@@ -447,13 +613,14 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
       const money=moneyFor(h,{});
       const lang=locale(h);
       const period=this.constructor.period;
+      const detailsOpen=this.shadowRoot.querySelector(".flow-details")?.open||false;
       this.shadowRoot.innerHTML='<style>'+
         ':host{display:block;color:var(--primary-text-color)}ha-card{padding:16px;overflow:hidden}'+
         'header{display:flex;align-items:center;gap:8px}h2{font-size:19px;line-height:1.3;margin:0;flex:1;font-weight:650;overflow-wrap:anywhere}ha-icon{color:var(--primary-color);--mdc-icon-size:24px}'+
         '.period,.note{font-size:12px;color:var(--secondary-text-color);line-height:1.5}.period{margin:5px 0 14px}'+
         '.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.metric{padding:12px;border-radius:12px;background:var(--secondary-background-color,rgba(128,128,128,.1));overflow-wrap:anywhere}.metric span{display:block;font-size:12px;color:var(--secondary-text-color)}.metric strong{display:block;font-size:clamp(16px,4vw,25px);font-variant-numeric:tabular-nums;margin-top:4px}'+
         '.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}.switch{display:flex;gap:4px;background:var(--secondary-background-color);padding:3px;border-radius:10px}button{font:inherit;color:var(--primary-text-color);background:transparent;border:1px solid var(--divider-color);border-radius:8px;cursor:pointer;padding:7px 10px}button[aria-pressed=true]{background:var(--card-background-color);color:var(--primary-color);font-weight:600}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible,.chart:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}'+
-        '.chart{overflow-x:auto;max-width:100%;margin-top:8px;border-radius:8px}.chart svg{display:block;width:100%;min-width:540px;height:auto;color:var(--primary-text-color);font-family:inherit;overflow:visible}.node-name{font-size:12px;font-weight:600;fill:currentColor}.node-value{font-size:11px;fill:var(--secondary-text-color)}'+
+        '.chart{max-width:100%;margin-top:8px;border-radius:8px}.chart svg{display:block;width:100%;height:auto;color:var(--primary-text-color);font-family:inherit}.node-name{font-size:12px;font-weight:600;fill:currentColor}.node-value{font-size:11px;fill:var(--secondary-text-color)}.compact .node-name{font-size:10px}.compact .node-value{font-size:10px}.device-link{cursor:pointer}.device-link:focus-visible{outline:2px solid var(--primary-color)}.device-link:hover .node-name{text-decoration:underline}.coverage{margin:10px 0;padding:10px;border:1px solid var(--divider-color);border-radius:10px}.coverage-head{display:flex;justify-content:space-between;gap:8px;font-size:13px}.coverage-track{height:6px;border-radius:6px;background:var(--divider-color);overflow:hidden;margin:7px 0}.coverage-fill{height:100%;background:#319d88}.insight{margin:10px 0;padding:10px;border-radius:10px;background:var(--secondary-background-color);font-size:13px;overflow-wrap:anywhere}.insight strong{display:block;margin-bottom:5px}.insight p{margin:4px 0}.insight button{margin-top:6px}'+
         '.warning{font-size:13px;line-height:1.45;color:var(--primary-text-color);border-left:3px solid var(--warning-color,#e99a24);padding:6px 9px;margin:8px 0;overflow-wrap:anywhere}.status{padding:15px 0;color:var(--secondary-text-color)}details{margin-top:8px}summary{cursor:pointer;color:var(--secondary-text-color);font-size:13px}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--divider-color);font-size:13px}.line span{overflow-wrap:anywhere}.line strong{white-space:nowrap;font-variant-numeric:tabular-nums}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}.group{font-size:12px;font-weight:600;margin:12px 0 0}'+
         '</style><ha-card><header><ha-icon icon="mdi:chart-sankey"></ha-icon><h2></h2></header><div class="period"></div><main></main></ha-card>';
       const root=this.shadowRoot,main=root.querySelector("main");
@@ -469,30 +636,61 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
           const tile=add("div",undefined,"metric",metrics);add("span",title,"",tile);add("strong",value,"",tile);
         }
         const toolbar=add("div",undefined,"toolbar"),sw=add("div",undefined,"switch",toolbar);
-        for(const mode of ["energy","cost"]){const b=add("button",T(mode),"",sw);b.type="button";b.setAttribute("aria-pressed",String(this.mode===mode));b.onclick=()=>{this.mode=mode;this.render();};}
+        for(const mode of ["energy","cost","percent"]){const b=add("button",T(mode),"",sw);b.type="button";b.setAttribute("aria-pressed",String(this.mode===mode));b.onclick=()=>{this.mode=mode;this.render();};}
         const name=n=>typeof n==="string"?T(n):n.id?(n.name||h?.states?.[n.id]?.attributes?.friendly_name||n.id):T(n.key);
         const value=n=>{
+          if(this.mode==="percent")return m.total>0?fmt(n.value/m.total*100)+" %":"—";
           if(this.mode!=="cost")return kwh(n.value);
           if(n.key==="grid"&&finite(m.gridCost))return money(m.gridCost);
           if(n.household&&m.allocatable)return "≈ "+money(n.value/m.home*m.gridCost);
           return kwh(n.value);
         };
         if(m.total>0){
-          const chart=add("div",undefined,"chart");chart.tabIndex=0;chart.setAttribute("aria-label",T("hub"));chart.append(draw(m,name,value));
+          const chart=add("div",undefined,"chart");chart.tabIndex=0;chart.setAttribute("aria-label",T("hub"));chart.append(draw(m,name,value,this.compact!==false,n=>{this.selected=n.id;this.render();this.shadowRoot.querySelector(".device-insight")?.focus();}));
           // Accessible full labels, including names clipped in the SVG.
-          const details=add("details");add("summary",T("sources")+" / "+T("destinations"),"",details);
+          const details=add("details",undefined,"flow-details");details.open=detailsOpen;add("summary",T("sources")+" / "+T("destinations"),"",details);
           for(const [key,nodes] of [["sources",m.left],["destinations",m.right]]){
             add("p",T(key),"group",details);
-            for(const n of nodes){const row=add("div",undefined,"line",details),lab=add("span",undefined,"",row);const dot=add("i",undefined,"dot",lab);dot.style.backgroundColor=n.color;lab.append(document.createTextNode(name(n)));add("strong",value(n),"",row);}
+            for(const n of nodes){const row=add("div",undefined,"line",details),lab=add("span",undefined,"",row);const dot=add("i",undefined,"dot",lab);dot.style.backgroundColor=n.color;if(n.id){const b=add("button",name(n),"",lab);b.type="button";b.onclick=()=>{this.selected=n.id;this.render();this.shadowRoot.querySelector(".device-insight")?.focus();};}else lab.append(document.createTextNode(name(n)));add("strong",value(n),"",row);}
           }
         }else add("p",T("zero"),"status");
         if(this.mode==="cost"){add("p",T("costNote"),"note");if(!m.allocatable)add("p",T("noCost"),"warning");}
+        if(this.mode==="percent")add("p",T("percentNote"),"note");
+        if(finite(m.coverage)){
+          const cov=add("div",undefined,"coverage"),head=add("div",undefined,"coverage-head",cov);
+          add("span",T("coverage"),"",head);add("strong",fmt(m.coverage*100)+" %","",head);
+          const track=add("div",undefined,"coverage-track",cov);
+          track.setAttribute("role","progressbar");track.setAttribute("aria-label",T("coverage"));track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");track.setAttribute("aria-valuenow",String(Math.round(m.coverage*100)));
+          add("div",undefined,"coverage-fill",track).style.width=(m.coverage*100)+"%";
+          add("div",T("coverageNote"),"note",cov);
+        }
+        const trend=c.show_trend?this.data.trend:null;
+        const signed=(n,formatter)=>(n>0?"+":n<0?"−":"")+formatter(Math.abs(n));
+        if(c.show_trend){
+          const p=add("div",undefined,"insight");add("strong",T("comparison"),"",p);
+          add("p",T(period==="day"?"compareDay":"compareMonth"),"note",p);
+          if(trend){
+            add("p",kwh(trend.current)+" / "+kwh(trend.previous)+" · "+signed(trend.delta,kwh)+(trend.previous>0?" ("+signed(trend.delta/trend.previous*100,n=>fmt(n)+" %")+")":""),"",p);
+            if(finite(trend.costDelta))add("p",T("compareCost")+": "+signed(trend.costDelta,money),"",p);
+            if(trend.increase){const [id,v]=trend.increase;add("p",T("increase")+": "+name({id,name:v.name})+" · "+signed(v.delta,kwh),"",p);}
+          }else add("p",T("compareUnavailable"),"note",p);
+        }
+        const selected=this.selected?m.right.find(n=>n.id===this.selected):null;
+        if(selected){
+          const p=add("div",undefined,"insight device-insight");p.tabIndex=-1;
+          add("strong",name(selected),"",p);add("p",kwh(selected.value)+(m.home>0?" · "+T("shareHome")+": "+fmt(selected.value/m.home*100)+" %":""),"",p);
+          if(m.allocatable)add("p","≈ "+money(selected.value/m.home*m.gridCost),"",p);
+          const change=trend?.changes.get(selected.id);
+          if(c.show_trend&&change)add("p",T("change")+": "+signed(change.delta,kwh),"",p);
+          if(h?.states?.[selected.id]){const more=add("button",T("openDevice"),"",p);more.type="button";more.onclick=()=>this.dispatchEvent(new CustomEvent("hass-more-info",{detail:{entityId:selected.id},bubbles:true,composed:true}));}
+          const close=add("button",T("close"),"",p);close.type="button";close.onclick=()=>{this.selected=null;this.render();};
+        }
         for(const warning of m.warnings)add("p",T(warning),"warning");
         if(this.error)add("p",T("retry"),"warning");
       }
       const foot=add("div",undefined,"toolbar");
       const note=add("span",this.updated?T("updated")+": "+new Intl.DateTimeFormat(lang,{timeZone:tz,hour:"2-digit",minute:"2-digit"}).format(this.updated):T("stale"),"note",foot);
-      const refresh=add("button",T("refresh"),"",foot);refresh.type="button";refresh.disabled=!!this.busy;refresh.onclick=()=>this.refresh();
+      const refresh=add("button",T("refresh"),"",foot);refresh.type="button";refresh.disabled=!!this.busy;refresh.onclick=()=>this.refresh(true);
     }
   }
   class DailyEnergyFlow extends EnergyFlowCard {static period="day";}
@@ -508,16 +706,17 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
         const label=document.createElement("label");label.textContent=T(key==="max_devices"?"limit":key);label.style.cssText="display:block;margin:12px 0";
         const el=document.createElement(tag);el.style.cssText="box-sizing:border-box;display:block;width:100%;margin-top:5px;padding:10px;color:var(--primary-text-color);background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:6px;font:inherit";
         if(type)el.type=type;if(type==="number"){el.min=1;el.max=24;el.step=1;}
-        if(tag==="select")for(const mode of ["energy","cost"]){const op=document.createElement("option");op.value=mode;op.textContent=T(mode);el.append(op);}
+        if(tag==="select")for(const mode of ["energy","cost","percent"]){const op=document.createElement("option");op.value=mode;op.textContent=T(mode);el.append(op);}
         el.value=this.config[key];el.onchange=()=>{if(el.checkValidity())emit(key,type==="number"?Number(el.value):el.value);};
         label.append(el);this.append(label);
       };
       field("title","input","text");field("max_devices","input","number");field("mode","select");
+      const label=document.createElement("label");label.style.cssText="display:flex;align-items:center;gap:8px;margin:12px 0";const toggle=document.createElement("input");toggle.type="checkbox";toggle.checked=this.config.show_trend;toggle.onchange=()=>emit("show_trend",toggle.checked);label.append(toggle,document.createTextNode(T("showTrend")));this.append(label);
     }
   }
   if(!customElements.get("stromkosten-sankey-editor"))customElements.define("stromkosten-sankey-editor",EnergyFlowEditor);
   for(const [type,cls,key] of [["stromkosten-sankey-daily",DailyEnergyFlow,"daily"],["stromkosten-sankey-monthly",MonthlyEnergyFlow,"monthly"]]){
     if(!customElements.get(type))customElements.define(type,cls);
-    if(!window.customCards.some(c=>c.type===type))window.customCards.push({type,name:tr({language:navigator.language},key),description:tr({language:navigator.language},"hub")+" · kWh / "+tr({language:navigator.language},"cost"),preview:false});
+    if(!window.customCards.some(c=>c.type===type))window.customCards.push({type,name:tr({language:navigator.language},key),description:tr({language:navigator.language},"hub")+" · kWh / % / "+tr({language:navigator.language},"cost"),preview:false});
   }
 })();
