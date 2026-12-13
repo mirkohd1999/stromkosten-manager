@@ -71,7 +71,7 @@ class StromkostenManager extends HTMLElement {
     try{
       const [prefs,info]=await Promise.all([h.callWS({type:"energy/get_prefs"}),h.callWS({type:"energy/info"})]);
       const ids=new Set(), exportIds=new Set(), solarIds=new Set(), importEnergy=new Set(), exportEnergy=new Set();
-      let missingComp=false, battery=false;
+      let missingComp=false, missingImportCost=false, battery=false;
       for(const source of prefs.energy_sources||[]){
         if(source.type==="solar"&&source.stat_energy_from)solarIds.add(source.stat_energy_from);
         if(source.type==="battery")battery=true;
@@ -88,10 +88,10 @@ class StromkostenManager extends HTMLElement {
         if(source.type!=="grid")continue;
         for(const flow of source.flow_from||[source]){
           const id=flow.stat_cost||info.cost_sensors?.[flow.stat_energy_from];
-          if(id)ids.add(id);
+          if(id)ids.add(id);else if(flow.stat_energy_from)missingImportCost=true;
         }
       }
-      if(c.kostensensor){ids.clear();ids.add(c.kostensensor);}
+      if(c.kostensensor){ids.clear();ids.add(c.kostensensor);missingImportCost=false;}
       this.forecast=null;
       if(!ids.size)throw Error("noSource");
       const tz=h.config.time_zone;
@@ -153,7 +153,7 @@ class StromkostenManager extends HTMLElement {
       this.rows=[...totals].filter(([key])=>counts.get(key)===ids.size&&key<=current).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,12);
       this.rows=this.rows.map(([key,value])=>[key,value-compensationFor(key)]);
       this.cost=totals.get(current);this.currentMonth=new Date(Date.UTC(y,m-1,1));this.error=null;
-      if(c.show_forecast!==false&&!missingComp&&Number(today.slice(-2))>=4){
+      if(c.show_forecast!==false&&!missingComp&&!missingImportCost&&Number(today.slice(-2))>=4){
         try{
           const costIds=[...ids], compensationIds=[...exportIds];
           const dayStats=await h.callWS({type:"recorder/statistics_during_period",start_time:new Date(Date.UTC(y,m-1,1)-2*86400000).toISOString(),end_time:now.toISOString(),statistic_ids:[...new Set([...costIds,...compensationIds])],period:"day",types:["change"]});
@@ -312,8 +312,8 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
 (() => {
   "use strict";
   const labels = {
-    en: {daily:"Energy flow – Today",monthly:"Energy flow – Month",home:"Home consumption",grid:"Grid import",solar:"Solar",discharge:"Battery discharge",charge:"Battery charge",export:"Grid export",hub:"Energy balance",untracked:"Untracked",other:"Other devices",unknown:"Unassigned",balance:"Meter difference",supply:"Unspecified supply",loading:"Loading energy statistics…",empty:"No energy statistics for this period yet.",missing:"Incomplete source statistics. Check the Energy dashboard.",failed:"Energy statistics could not be loaded.",partial:"Some device statistics are missing; the remaining energy is unassigned.",over:"Device totals exceed home consumption. Check overlapping meters.",nested:"Submeters included in a parent meter are not counted twice.",difference:"Measured home consumption differs from the source balance.",zero:"No energy flow in this period.",energy:"Energy",cost:"Costs",costNote:"Widths represent kWh. Device amounts are estimated shares of recorded grid import costs, not individual bills. Fixed charges and export revenue excluded.",noCost:"Device cost estimates unavailable (missing cost data, storage, or inconsistent balance).",refresh:"Refresh",title:"Card title",limit:"Maximum individual devices",mode:"Default view",updated:"Statistics requested",sources:"Sources",destinations:"Destinations",retry:"Refresh failed; showing previous data.",configured:"Configure electricity sources or a home consumption meter in the Energy dashboard.",devices:"No individual devices configured.",unavailable:"Unavailable",stale:"Energy statistics may be delayed."},
-    de: {daily:"Energiefluss – Heute",monthly:"Energiefluss – Monat",home:"Hausverbrauch",grid:"Netzbezug",solar:"Solarproduktion",discharge:"Batterieentladung",charge:"Batterieladung",export:"Netzeinspeisung",hub:"Energiebilanz",untracked:"Nicht erfasst",other:"Weitere Geräte",unknown:"Nicht zugeordnet",balance:"Messdifferenz",supply:"Nicht zugeordnete Quelle",loading:"Energiestatistiken werden geladen…",empty:"Für diesen Zeitraum liegen noch keine Energiestatistiken vor.",missing:"Unvollständige Quellenstatistiken. Bitte Energie-Dashboard prüfen.",failed:"Energiestatistiken konnten nicht geladen werden.",partial:"Gerätestatistiken fehlen teilweise; die restliche Energie ist nicht zugeordnet.",over:"Geräteverbrauch übersteigt den Hausverbrauch. Überlappende Zähler prüfen.",nested:"Unterzähler eines übergeordneten Zählers werden nicht doppelt gezählt.",difference:"Gemessener Hausverbrauch weicht von der Quellenbilanz ab.",zero:"Kein Energiefluss in diesem Zeitraum.",energy:"Energie",cost:"Kosten",costNote:"Bandbreiten zeigen kWh. Gerätekosten sind geschätzte Anteile der erfassten Netzbezugskosten, keine Einzelabrechnungen. Ohne Grundpreis und Einspeisevergütung.",noCost:"Gerätekostenschätzung nicht verfügbar (fehlende Kostendaten, Speicher oder unstimmige Bilanz).",refresh:"Aktualisieren",title:"Kartentitel",limit:"Maximale Anzahl einzelner Geräte",mode:"Standardansicht",updated:"Statistiken abgefragt",sources:"Quellen",destinations:"Ziele",retry:"Aktualisierung fehlgeschlagen; bisherige Daten werden angezeigt.",configured:"Stromquellen oder einen Hausverbrauchszähler im Energie-Dashboard konfigurieren.",devices:"Keine Einzelgeräte konfiguriert.",unavailable:"Nicht verfügbar",stale:"Energiestatistiken können zeitverzögert sein."},
+    en: {daily:"Energy flow – Today",monthly:"Energy flow – Month",home:"Home consumption",grid:"Grid import",solar:"Solar",discharge:"Battery discharge",charge:"Battery charge",export:"Grid export",hub:"Energy balance",untracked:"Untracked",other:"Other devices",unknown:"Unassigned",balance:"Meter difference",supply:"Unspecified supply",loading:"Loading energy statistics…",empty:"No energy statistics for this period yet.",missing:"Incomplete source statistics. Check the Energy dashboard.",failed:"Energy statistics could not be loaded.",partial:"Some device statistics are missing; the remaining energy is unassigned.",over:"Device totals exceed home consumption. Check overlapping meters.",nested:"Submeters included in a parent meter are not counted twice.",difference:"Measured home consumption differs from the source balance.",zero:"No energy flow in this period.",energy:"Energy",cost:"Costs",costNote:"Widths represent kWh. Device amounts are estimated shares of recorded grid import costs, not individual bills. Fixed charges and export revenue excluded.",noCost:"Device cost estimates unavailable (missing cost data, storage, export, or inconsistent balance).",refresh:"Refresh",title:"Card title",limit:"Maximum individual devices",mode:"Default view",updated:"Statistics requested",sources:"Sources",destinations:"Destinations",retry:"Refresh failed; showing previous data.",configured:"Configure electricity sources or a home consumption meter in the Energy dashboard.",devices:"No individual devices configured.",unavailable:"Unavailable",stale:"Energy statistics may be delayed."},
+    de: {daily:"Energiefluss – Heute",monthly:"Energiefluss – Monat",home:"Hausverbrauch",grid:"Netzbezug",solar:"Solarproduktion",discharge:"Batterieentladung",charge:"Batterieladung",export:"Netzeinspeisung",hub:"Energiebilanz",untracked:"Nicht erfasst",other:"Weitere Geräte",unknown:"Nicht zugeordnet",balance:"Messdifferenz",supply:"Nicht zugeordnete Quelle",loading:"Energiestatistiken werden geladen…",empty:"Für diesen Zeitraum liegen noch keine Energiestatistiken vor.",missing:"Unvollständige Quellenstatistiken. Bitte Energie-Dashboard prüfen.",failed:"Energiestatistiken konnten nicht geladen werden.",partial:"Gerätestatistiken fehlen teilweise; die restliche Energie ist nicht zugeordnet.",over:"Geräteverbrauch übersteigt den Hausverbrauch. Überlappende Zähler prüfen.",nested:"Unterzähler eines übergeordneten Zählers werden nicht doppelt gezählt.",difference:"Gemessener Hausverbrauch weicht von der Quellenbilanz ab.",zero:"Kein Energiefluss in diesem Zeitraum.",energy:"Energie",cost:"Kosten",costNote:"Bandbreiten zeigen kWh. Gerätekosten sind geschätzte Anteile der erfassten Netzbezugskosten, keine Einzelabrechnungen. Ohne Grundpreis und Einspeisevergütung.",noCost:"Gerätekostenschätzung nicht verfügbar (fehlende Kostendaten, Speicher, Einspeisung oder unstimmige Bilanz).",refresh:"Aktualisieren",title:"Kartentitel",limit:"Maximale Anzahl einzelner Geräte",mode:"Standardansicht",updated:"Statistiken abgefragt",sources:"Quellen",destinations:"Ziele",retry:"Aktualisierung fehlgeschlagen; bisherige Daten werden angezeigt.",configured:"Stromquellen oder einen Hausverbrauchszähler im Energie-Dashboard konfigurieren.",devices:"Keine Einzelgeräte konfiguriert.",unavailable:"Nicht verfügbar",stale:"Energiestatistiken können zeitverzögert sein."},
     fr:{daily:"Flux d’énergie – Aujourd’hui",monthly:"Flux d’énergie – Mois",energy:"Énergie",cost:"Coûts",home:"Consommation du logement",grid:"Réseau",solar:"Solaire",discharge:"Décharge batterie",charge:"Charge batterie",export:"Injection",hub:"Bilan énergétique",untracked:"Non suivi",other:"Autres appareils",unknown:"Non attribué",refresh:"Actualiser",sources:"Sources",destinations:"Destinations"},
     es:{daily:"Flujo de energía – Hoy",monthly:"Flujo de energía – Mes",energy:"Energía",cost:"Costes",home:"Consumo del hogar",grid:"Red eléctrica",solar:"Solar",discharge:"Descarga de batería",charge:"Carga de batería",export:"Exportación",hub:"Balance energético",untracked:"Sin seguimiento",other:"Otros dispositivos",unknown:"Sin asignar",refresh:"Actualizar",sources:"Fuentes",destinations:"Destinos"},
     it:{daily:"Flusso energetico – Oggi",monthly:"Flusso energetico – Mese",energy:"Energia",cost:"Costi",home:"Consumo domestico",grid:"Rete",solar:"Solare",discharge:"Scarica batteria",charge:"Carica batteria",export:"Immissione",hub:"Bilancio energetico",untracked:"Non monitorato",other:"Altri dispositivi",unknown:"Non assegnato",refresh:"Aggiorna",sources:"Fonti",destinations:"Destinazioni"},
@@ -444,7 +444,7 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
       const [energy,cost]=await Promise.all([query(inv.energyIds,{energy:"kWh"}),query(inv.costIds).catch(()=>({}))]);
       let trend=null;
       if(showTrend){
-        try{trend=await loadTrend(h,inv,range);}catch{/* Comparison is optional. */}
+        try{trend=await loadTrend(h,inv,range,force);}catch{/* Comparison is optional. */}
       }
       return {inv,energy,cost,range,trend};
     })();
@@ -510,12 +510,20 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     const increase=curr.warnings.includes("over")||prev.warnings.includes("over")?null:[...changes].filter(([,v])=>v.delta>=threshold&&(v.previous===0||v.delta/v.previous>=.25)).sort((a,b)=>b[1].delta-a[1].delta)[0]||null;
     return {delta,previous:prev.home,current:curr.home,costDelta:finite(curr.gridCost)&&finite(prev.gridCost)?curr.gridCost-prev.gridCost:null,changes,increase,count:keys.a.length};
   }
-  async function loadTrend(h,inv,range){
+  const trendCache=new WeakMap();
+  async function loadTrend(h,inv,range,force=false){
     const keys=comparableKeys(new Date(range.end),range.tz,range.period);
     if(!keys.a.length)return null;
     const query=(ids,units)=>ids.length?h.callWS({type:"recorder/statistics_during_period",start_time:keys.start,end_time:range.end,statistic_ids:ids,period:keys.bucket,types:["change"],...(units?{units}:{})}):Promise.resolve({});
-    const [energy,cost]=await Promise.all([query(inv.energyIds,{energy:"kWh"}),query(inv.costIds).catch(()=>({}))]);
-    return trendModel(inv,energy,cost,keys,range);
+    const conn=h.connection||h;
+    let entries=trendCache.get(conn);if(!entries){entries=new Map();trendCache.set(conn,entries);}
+    const key=range.period+":"+range.tz+":"+keys.a.join(",")+":"+keys.b.join(",")+":"+JSON.stringify([inv.groups,inv.devices,inv.costIds,inv.missingCost,inv.battery]);
+    const old=entries.get(range.period);
+    if(!force&&old?.key===key&&Date.now()-old.at<900000)return old.promise;
+    const promise=Promise.all([query(inv.energyIds,{energy:"kWh"}),query(inv.costIds).catch(()=>({}))]).then(([energy,cost])=>trendModel(inv,energy,cost,keys,range));
+    entries.set(range.period,{key,at:Date.now(),promise});
+    promise.then(result=>{if(!result&&entries.get(range.period)?.promise===promise)entries.delete(range.period);},()=>{if(entries.get(range.period)?.promise===promise)entries.delete(range.period);});
+    return promise;
   }
   const svgNS="http://www.w3.org/2000/svg";
   function svgEl(tag,attrs={},text){
@@ -568,7 +576,7 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
     static getConfigElement(){return document.createElement("stromkosten-sankey-editor");}
     getCardSize(){return 5;}
     getGridOptions(){return {columns:12,min_columns:6,rows:"auto"};}
-    setConfig(c){this.config=normalize({...options,...c});this.mode=this.config.mode;this.render();this.refresh();}
+    setConfig(c){const prev=this.config?.show_trend;this.config=normalize({...options,...c});this.mode=this.config.mode;if(prev!==undefined&&prev!==this.config.show_trend)this.trendChanged=true;this.render();this.refresh();}
     set hass(h){const oldLocale=locale(this._hass),oldCurrency=currency(this._hass);this._hass=h;if(!this.config)return;
       if(oldLocale!==locale(h)||oldCurrency!==currency(h))this.render();
       this.tick();
@@ -590,11 +598,12 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
       if(this.lastKey!==range.key){this.data=null;this.error=null;this.selected=null;this.updated=null;this.lastKey=range.key;}
       this.render();
       try{
-        const data=await load(h,range,force,this.config.show_trend);
+        const showTrend=this.config.show_trend;this.trendChanged=false;
+        const data=await load(h,range,force,showTrend);
         if(this.range.key!==range.key){this.lastKey=null;return;}
         this.data=data;this.error=null;this.updated=new Date();
       }catch{this.error="failed";}
-      finally{this.busy=false;this.render();if(this.lastKey===null&&this.isConnected)this.tick();}
+      finally{this.busy=false;this.render();if(this.isConnected){if(this.trendChanged)this.refresh();else if(this.lastKey===null)this.tick();}}
     }
     render(){
       const h=this._hass,c=this.config;if(!c)return;
@@ -655,7 +664,7 @@ window.customCards.push({type:"stromkosten-manager",name:"Stromkosten Manager",d
           add("div",undefined,"coverage-fill",track).style.width=(m.coverage*100)+"%";
           add("div",T("coverageNote"),"note",cov);
         }
-        const trend=this.data.trend;
+        const trend=c.show_trend?this.data.trend:null;
         const signed=(n,formatter)=>(n>0?"+":n<0?"−":"")+formatter(Math.abs(n));
         if(c.show_trend){
           const p=add("div",undefined,"insight");add("strong",T("comparison"),"",p);
