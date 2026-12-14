@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.5.1
+
+- Complete UI translations across 42 European locale codes, covering all 24 official EU languages and additional languages and script variants.
+- Localize the original cost card, cost forecast, both Sankey cards, card editors, warning messages, comparisons and percentage mode.
+- New Belarusian, Bosnian, Luxembourgish, Norwegian Nynorsk, Welsh, Basque, Galician and Serbian Latin support; normalize regional language codes and retain the Norwegian `no` alias.
+- Bundled translations work offline without new dependencies; English fallback for unsupported languages.
+- Added localization completeness, placeholder and regional language resolution tests (26 tests total). No changes to energy and cost calculations or existing card configurations.
+
 ## v1.5.0
 
 - Optional calendar-based monthly and annual cost projections from complete recorded days and available preceding months.
