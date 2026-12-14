@@ -12,7 +12,7 @@
 
 <p align="center"><img src="docs/preview.webp" width="420" alt="Stromkosten Manager – Dashboard-Vorschau"></p>
 
-[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin)
+[![Im Marktplatz oder HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin)
 
 ## Überblick
 
@@ -109,25 +109,96 @@ Der größte gemessene Geräteverbrauchsanstieg wird unter folgenden Bedingungen
 
 Bei vorherigem Nullverbrauch genügt die absolute Schwelle. Eine Verbrauchssteigerung ist ein Hinweis zur weiteren Analyse und kein Nachweis einer Fehlfunktion.
 
-## Installation über HACS
+## Installation
+
+> **Hinweis zu Home Assistant:** Mit Version **2026.11** wurde HACS durch den integrierten [Marktplatz](https://www.home-assistant.io/integrations/marketplace/) ersetzt. Du findest ihn unter **Einstellungen → Marktplatz**. Für ältere Versionen bis einschließlich 2026.10 gilt weiterhin die HACS-Anleitung. Beim Wechsel werden vorhandene HACS-Installationen und benutzerdefinierte Repositorys automatisch übernommen. Der HACS-Button oben funktioniert weiterhin.
 
 ### Voraussetzungen
 
 - Home Assistant ab Version 2024.8.0 laut Repository-Konfiguration
-- Installiertes HACS
 - Eingerichtetes Energie-Dashboard mit geeigneten Energiestatistiken
 - Aufgezeichnete Netzbezugskosten für Kostenanzeigen und Prognosen
+- Integrierter [Marktplatz](https://www.home-assistant.io/integrations/marketplace/) ab Home Assistant 2026.11 bzw. [HACS](https://www.hacs.xyz/) bei älteren Versionen für die empfohlene Installation
 
-### Einrichtung
+Der Stromkosten Manager ist eine **Dashboard-Erweiterung**, keine Integration und kein Add-on. Zusätzliche Helfer oder eine Einrichtung unter „Geräte & Dienste“ sind nicht erforderlich.
 
-1. Öffne [Stromkosten Manager in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin).
-2. Falls das Repository noch nicht vorhanden ist, füge unter **Benutzerdefinierte Repositorys** die Adresse `https://github.com/mirkohd1999/stromkosten-manager` mit der Kategorie **Dashboard** hinzu.
-3. Lade die aktuelle Version herunter.
+### Direkt über den Marktplatz (ab Home Assistant 2026.11)
+
+1. Öffne als Administrator **Einstellungen → Marktplatz** oder verwende den HACS-Button oben.
+2. Suche nach **Stromkosten Manager**. Falls das Projekt nicht angezeigt wird, verwende die unten beschriebene Einrichtung über einen Link.
+3. Öffne den Eintrag, wähle **Installieren** und bestätige die gewünschte Version.
 4. Aktualisiere den Browser mit **Strg + F5**.
-5. Öffne dein Dashboard und wähle **Dashboard bearbeiten → Karte hinzufügen**.
-6. Suche nach **Stromkosten Manager**, **Energiefluss – Heute** oder **Energiefluss – Monat** und konfiguriere die gewünschte Karte.
+5. Öffne dein gewünschtes Dashboard und füge die Karten wie unten beschrieben hinzu.
 
-Eine zusätzliche Integration unter „Geräte & Dienste“ ist nicht erforderlich.
+Die JavaScript-Ressource wird normalerweise automatisch registriert. Wenn du Dashboard-Ressourcen über YAML verwaltest, übernimm die im Installationsdialog angegebene Ressource in deine Konfiguration. Falls Home Assistant einen Neustart verlangt, führe diesen durch.
+
+### Direkt über HACS (bis Home Assistant 2026.10)
+
+1. Verwende den HACS-Button oben oder öffne HACS und suche nach **Stromkosten Manager**.
+2. Öffne den Eintrag und lade die aktuelle veröffentlichte Version herunter.
+3. Aktualisiere den Browser mit **Strg + F5**.
+4. Füge die gewünschten Karten zu deinem Dashboard hinzu.
+
+Falls das Projekt in der Suche fehlt, füge es als benutzerdefiniertes Repository hinzu.
+
+### Alternative: Benutzerdefiniertes Repository
+
+Die GitHub-Adresse lautet:
+
+```text
+https://github.com/mirkohd1999/stromkosten-manager
+```
+
+**Ab Home Assistant 2026.11:**
+
+1. Öffne **Einstellungen → Marktplatz → Über Link hinzufügen**.
+2. Gib die oben genannte GitHub-Adresse ein.
+3. Verbinde bei Aufforderung dein GitHub-Konto.
+4. Wähle bei Bedarf den Typ **Dashboard** und füge das Repository hinzu.
+5. Öffne den Eintrag und installiere die gewünschte Version.
+
+**Bis Home Assistant 2026.10:**
+
+1. Öffne **HACS → ⋮ → Benutzerdefinierte Repositorys**.
+2. Trage die oben genannte GitHub-Adresse ein.
+3. Wähle die Kategorie **Dashboard** und füge das Repository hinzu.
+4. Lade den Stromkosten Manager über HACS herunter.
+
+Aktualisiere nach der Installation den Browser und füge die gewünschten Karten hinzu.
+
+### Manuell ohne Marktplatz oder HACS
+
+1. Lade die veröffentlichte Datei [`stromkosten-manager.js`](https://github.com/mirkohd1999/stromkosten-manager/releases/latest/download/stromkosten-manager.js) herunter.
+2. Speichere sie unter `/config/www/stromkosten-manager/stromkosten-manager.js`. Erstelle die benötigten Ordner bei Bedarf. Wurde der Ordner `www` neu angelegt, starte Home Assistant einmal neu.
+3. Öffne **Einstellungen → Dashboards → ⋮ → Ressourcen**. Aktiviere gegebenenfalls den erweiterten Modus in deinem Benutzerprofil.
+4. Füge folgende Ressource hinzu:
+
+   | Einstellung | Wert |
+   | --- | --- |
+   | URL | `/local/stromkosten-manager/stromkosten-manager.js` |
+   | Ressourcentyp | JavaScript-Modul |
+
+5. Aktualisiere den Browser mit **Strg + F5**.
+
+Wenn du Ressourcen über YAML verwaltest, ergänze stattdessen den folgenden Eintrag in deiner vorhandenen Ressourcenliste:
+
+```yaml
+- url: /local/stromkosten-manager/stromkosten-manager.js
+  type: module
+```
+
+Siehe auch die [offizielle Anleitung zur Registrierung von Dashboard-Ressourcen](https://contributors.home-assistant.io/frontend/custom-ui/resources/).
+
+Die JavaScript-Datei muss nur einmal eingebunden werden und stellt alle drei Karten bereit. Verwende nicht gleichzeitig eine manuelle und eine über Marktplatz oder HACS verwaltete Installation. Bei manueller Installation musst du spätere Aktualisierungen selbst herunterladen und die Datei ersetzen.
+
+### Karten zum Dashboard hinzufügen
+
+1. Öffne dein gewünschtes Dashboard.
+2. Wähle **Dashboard bearbeiten → Karte hinzufügen**.
+3. Suche nach **Stromkosten Manager**, **Energiefluss – Heute** oder **Energiefluss – Monat**.
+4. Richte die gewünschte Karte im grafischen Karteneditor ein.
+
+Alle drei Karten können unabhängig voneinander verwendet werden. Die unten aufgeführten YAML-Beispiele stehen alternativ zur Verfügung.
 
 ## Konfiguration
 
@@ -272,7 +343,9 @@ Die Formatierung richtet sich nach Sprache und Währung. Es findet keine Währun
 
 ## Aktualisierungen und Fehlerbehebung
 
-**Neue Funktionen fehlen nach einem Update?** Prüfe die installierte Version in HACS, lade sie gegebenenfalls erneut herunter und aktualisiere den Browser mit **Strg + F5**.
+**Aktualisierungen:** Ab Home Assistant 2026.11 findest du verfügbare Marktplatz-Updates unter **Einstellungen → Aktualisierungen**. Bei älteren Versionen verwendest du HACS. Bei manueller Installation ersetzt du die JavaScript-Datei selbst.
+
+**Neue Funktionen fehlen nach einem Update?** Prüfe die installierte Version im Marktplatz oder in HACS beziehungsweise deine manuell eingebundene JavaScript-Datei und aktualisiere den Browser mit **Strg + F5**.
 
 **Keine Stromkosten sichtbar?** Kontrolliere die Einrichtung der Netzbezugskosten im Energie-Dashboard.
 
