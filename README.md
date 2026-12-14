@@ -12,7 +12,9 @@ Behalte deinen Stromverbrauch und dein Budget im Blick, schätze zukünftige Str
 [![HACS-Prüfung](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/hacs.yml/badge.svg)](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/hacs.yml)
 ![Sprachcodes: 42](https://img.shields.io/badge/Sprachcodes-42-blue)
 
+
 [![Im Marktplatz öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin)
+
 
 ## Inhalt
 
