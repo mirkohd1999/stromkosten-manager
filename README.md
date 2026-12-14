@@ -39,7 +39,7 @@ Stromkosten Manager ist eine internationale Dashboard-Karte für Home Assistant.
 - **Verbrauchstrend:** Tageskarte vergleicht dieselben abgeschlossenen Ortsstunden mit gestern; Monatskarte dieselben abgeschlossenen Kalendertage mit dem Vormonat (bei kürzerem Vormonat entsprechend begrenzt). Fehlende oder mehrdeutige Stunden werden nicht geschätzt. Die aktuelle Stunde bzw. der aktuelle Tag sind vom Vergleich ausgeschlossen. Auf Wunsch lässt sich der Trend im Editor deaktivieren.
 - **Geräteanstieg:** Größter gemessener Anstieg bei mindestens 25 % und 0,2 kWh (Tag) bzw. 1 kWh (Monat); bei vorherigem Nullverbrauch genügt die absolute Schwelle. Kein Nachweis einer Fehlfunktion oder Ursache.
 - **Kostengenauigkeit:** Gerätekostenschätzungen bleiben auch bei Netzeinspeisung unverfügbar, da die Herkunft des eingespeisten Stroms nicht eindeutig aus aggregierten Daten folgt. Aufgezeichnete Netzbezugskosten bleiben sichtbar.
-- Eigene Implementierung ohne fremde Kartenbibliotheken. Deutsch und Englisch für neue Texte; andere Sprachen verwenden den englischen Fallback.
+- Eigene Implementierung ohne fremde Kartenbibliotheken. Alle Karten und Karteneditoren sind in 42 Sprachcodes vollständig übersetzt.
 
 ### Energiefluss-Karten (Tag und Monat)
 
@@ -61,7 +61,7 @@ mode: energy
 
 Die Karten übernehmen Netzbezug, Solarproduktion, Speicher, Einspeisung und konfigurierte Einzelgeräte aus dem Energie-Dashboard. Ein vorhandener Hausverbrauchszähler wird berücksichtigt; Abweichungen werden als Messdifferenz oder nicht zugeordnete Quelle ausgewiesen. Unterzähler, die in übergeordneten Gerätezählern enthalten sind, werden nicht doppelt gezählt. Fehlende Gerätestatistiken werden als nicht zugeordnet und fehlende Quellenstatistiken als Fehler angezeigt. Ohne Einzelgeräte wird der Hausverbrauch als nicht erfasst angezeigt. Die Statistikabfrage erfolgt etwa alle fünf Minuten; Recorder-Daten können verzögert vorliegen.
 
-Die Bandbreiten im Diagramm stellen stets Energie in kWh dar. Im Kostenmodus erscheinen aufgezeichnete Netzbezugskosten und, sofern sinnvoll berechenbar, geschätzte Gerätekostenanteile in der Home-Assistant-Währung. Es handelt sich nicht um tatsächliche Einzelabrechnungen; Grundpreis und Einspeisevergütung sind nicht enthalten. Bei Batteriespeichern, Netzeinspeisung, fehlenden Kostendaten oder unplausibler Bilanz bleiben Gerätekosten unverfügbar. Keine zusätzlichen Helfer nötig. Auf kleinen Bildschirmen verwendet das Diagramm ein kompaktes Layout; vollständige Gerätenamen stehen in den aufklappbaren Flussdetails (keine zusätzliche Gerätekarte). Deutsch und Englisch sind vollständig verfügbar, weitere Sprachen teilweise mit englischem Fallback.
+Die Bandbreiten im Diagramm stellen stets Energie in kWh dar. Im Kostenmodus erscheinen aufgezeichnete Netzbezugskosten und, sofern sinnvoll berechenbar, geschätzte Gerätekostenanteile in der Home-Assistant-Währung. Es handelt sich nicht um tatsächliche Einzelabrechnungen; Grundpreis und Einspeisevergütung sind nicht enthalten. Bei Batteriespeichern, Netzeinspeisung, fehlenden Kostendaten oder unplausibler Bilanz bleiben Gerätekosten unverfügbar. Keine zusätzlichen Helfer nötig. Auf kleinen Bildschirmen verwendet das Diagramm ein kompaktes Layout; vollständige Gerätenamen stehen in den aufklappbaren Flussdetails (keine zusätzliche Gerätekarte). Alle 42 unterstützten Sprachcodes verfügen über vollständige Übersetzungen.
 
 ### Installation über HACS
 
@@ -114,7 +114,7 @@ Einspeisevergütung wird nur bei vollständigen Vergütungsstatistiken abgezogen
 
 ### Sprachen und Währungen
 
-Die Karte enthält alle 24 EU-Amtssprachen sowie weitere europäische Sprachvarianten. Die Sprache wird automatisch aus Home Assistant übernommen. Internationale Währungen wie EUR, CHF, GBP, USD, CAD, AUD, NZD, PLN, CZK, DKK, SEK, NOK, JPY und weitere können unabhängig von der Sprache gewählt werden. Die Formatierung richtet sich nach Sprache und Währung.
+Alle drei Karten und Karteneditoren unterstützen 42 Sprachcodes mit jeweils 106 vollständig belegten Textschlüsseln (41 Kostenkarte, 11 Prognose, 54 Energiefluss). Enthalten sind alle 24 EU-Amtssprachen sowie Albanisch, Baskisch, Belarussisch, Bosnisch, Galicisch, Isländisch, Katalanisch, Luxemburgisch, Mazedonisch, Norwegisch (Bokmål/Nynorsk, einschließlich `no`), Russisch, Serbisch (Kyrillisch/Lateinisch), Türkisch, Ukrainisch und Walisisch. Die Sprache wird automatisch aus Home Assistant übernommen; regionale Codes werden berücksichtigt. Nicht enthaltene Sprachen verwenden Englisch. Die Verfügbarkeit einer Sprache im Home-Assistant-Sprachmenü hängt von Home Assistant ab. Die Übersetzungen sind technisch auf Vollständigkeit geprüft, nicht von allen Muttersprachlern sprachlich lektoriert. Internationale Währungen wie EUR, CHF, GBP, USD, CAD, AUD, NZD, PLN, CZK, DKK, SEK, NOK, JPY und weitere können unabhängig von der Sprache gewählt werden. Die Formatierung richtet sich nach Sprache und Währung.
 
 Die Verfügbarkeit einzelner Übersetzungen variiert nach Funktion: Die internationalen Einstellungstexte sind in Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Portugiesisch und Polnisch verfügbar; einzelne Texte und Solar-Funktionen verwenden andernfalls Englisch. Übersetzungsfeedback ist willkommen.
 
@@ -142,7 +142,7 @@ Stromkosten Manager is an international Home Assistant dashboard card that combi
 - **Trends:** Daily comparison uses matching completed local hours yesterday; monthly comparison uses matching completed calendar days in the previous month, capped by the shorter month. Incomplete or ambiguous hourly data is not estimated. The current hour/day is excluded. Trends can be disabled.
 - **Device increase:** Largest measured increase of at least 25% and 0.2 kWh (day) or 1 kWh (month); a zero baseline only requires the absolute threshold. It does not diagnose device faults.
 - **Cost attribution:** Device cost estimates are suppressed during grid export, storage use or inconsistent balances. Recorded import costs remain visible.
-- Original implementation without third-party card libraries; new strings in German and English, English fallback elsewhere.
+- Original implementation without third-party card libraries. All cards and card editors have complete translations for 42 locale codes.
 
 ### Energy flow cards (day and month)
 
@@ -164,7 +164,7 @@ mode: energy
 
 The cards use existing Energy dashboard statistics for grid import, solar, batteries, export, and configured devices. An explicit home consumption meter is supported; discrepancies are shown as an unassigned source or meter difference. Nested device meters are not counted twice. Missing source statistics prevent a misleading diagram, while missing device statistics leave an unassigned balance. Statistics refresh approximately every five minutes and may be delayed by Recorder.
 
-Ribbon widths always represent kWh. Cost mode shows recorded grid import costs and estimated device cost shares where supported, in the Home Assistant currency; no fixed charges or export compensation are included. Estimates are unavailable with battery storage, grid export, incomplete costs, or inconsistent balances. No additional helpers are required. The diagram uses a compact layout on narrow screens; full labels are available in expandable flow details. German and English have full translations; additional languages are partial with English fallback.
+Ribbon widths always represent kWh. Cost mode shows recorded grid import costs and estimated device cost shares where supported, in the Home Assistant currency; no fixed charges or export compensation are included. Estimates are unavailable with battery storage, grid export, incomplete costs, or inconsistent balances. No additional helpers are required. The diagram uses a compact layout on narrow screens; full labels are available in expandable flow details. All 42 supported locale codes have complete translations.
 
 ### Installation via HACS
 
@@ -217,7 +217,7 @@ Export compensation is deducted only when complete compensation statistics are a
 
 ### Languages and currencies
 
-All 24 official EU languages and additional European language variants are included. Language is selected automatically from Home Assistant. International currencies are independently selectable, including EUR, CHF, GBP, USD, CAD, AUD, NZD, PLN, CZK, DKK, SEK, NOK, JPY and many more supported by the browser.
+All three cards and card editors support 42 locale codes, each with 106 complete translation keys (41 cost card, 11 forecast, 54 energy flow). Includes all 24 official EU languages plus Albanian, Basque, Belarusian, Bosnian, Galician, Icelandic, Catalan, Luxembourgish, Macedonian, Norwegian (Bokmål/Nynorsk, including `no`), Russian, Serbian (Cyrillic/Latin), Turkish, Ukrainian and Welsh. Language is selected automatically from Home Assistant; regional codes are recognized. Unlisted languages fall back to English. Available choices in the Home Assistant language menu depend on Home Assistant. Translation completeness is tested, but not every locale has received native-speaker review. International currencies are independently selectable, including EUR, CHF, GBP, USD, CAD, AUD, NZD, PLN, CZK, DKK, SEK, NOK, JPY and many more supported by the browser.
 
 Translation coverage varies by feature. International settings are available in English, German, French, Spanish, Italian, Dutch, Portuguese and Polish; individual labels and solar features fall back to English where translations are unavailable. Community translation feedback is welcome.
 
