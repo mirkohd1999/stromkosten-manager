@@ -12,9 +12,18 @@ from pathlib import Path
 LANGUAGES = {
     "de": "Deutsch", "en": "English", "fr": "Français", "es": "Español",
     "it": "Italiano", "nl": "Nederlands", "pl": "Polski", "pt": "Português",
-    "cs": "Čeština", "da": "Dansk", "sv": "Svenska", "nb": "Norsk",
-    "fi": "Suomi", "tr": "Türkçe",
+    "cs": "Čeština", "da": "Dansk", "sv": "Svenska", "fi": "Suomi",
+    "bg": "Български", "el": "Ελληνικά", "et": "Eesti", "ga": "Gaeilge",
+    "hr": "Hrvatski", "hu": "Magyar", "lt": "Lietuvių", "lv": "Latviešu",
+    "mt": "Malti", "ro": "Română", "sk": "Slovenčina", "sl": "Slovenščina",
 }
+# Argos has English-pivot models for the other EU languages. OPUS-MT provides
+# direct German-to-Croatian and German-to-Maltese models, licensed Apache-2.0.
+OPUS_MODELS = {
+    "hr": "Helsinki-NLP/opus-mt-de-hr",
+    "mt": "Helsinki-NLP/opus-mt-de-mt",
+}
+EU_CODES = set("bg hr cs da nl en et fi fr de el hu ga it lv lt mt pl pt ro sk sl es sv".split())
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "translated-readmes"
 NAV_START = "<!-- readme-languages:start -->"
@@ -35,9 +44,19 @@ NOTICE = {
     "cs": "Automatický překlad. Rozhodující je německá verze README.",
     "da": "Automatisk oversættelse. Den tyske README er den gældende version.",
     "sv": "Automatisk översättning. Den tyska README-filen är originalet.",
-    "nb": "Automatisk oversettelse. Den tyske README-filen er originalen.",
     "fi": "Automaattinen käännös. Saksankielinen README on alkuperäinen.",
-    "tr": "Otomatik çeviri. Almanca README esas alınır.",
+    "bg": "Автоматичен превод. Оригиналът на немски език е водещ.",
+    "el": "Αυτόματη μετάφραση. Το γερμανικό README είναι το πρωτότυπο.",
+    "et": "Automaattõlge. Saksakeelne README on algtekst.",
+    "ga": "Aistriúchán uathoibríoch. Is é an README Gearmáinise an bunleagan.",
+    "hr": "Automatski prijevod. Njemački README je mjerodavan.",
+    "hu": "Automatikus fordítás. A német README az irányadó.",
+    "lt": "Automatinis vertimas. Vokiečių kalbos README yra originalas.",
+    "lv": "Automātisks tulkojums. Vācu README ir oriģināls.",
+    "mt": "Traduzzjoni awtomatika. Ir-README bil-Ġermaniż huwa l-oriġinal.",
+    "ro": "Traducere automată. Versiunea germană a README este cea de referință.",
+    "sk": "Automatický preklad. Rozhodujúca je nemecká verzia README.",
+    "sl": "Samodejni prevod. Nemški README je izvirnik.",
 }
 # Match complete badges and images before smaller Markdown syntax.
 # Preserve code spans, link targets, raw HTML and product/technical identifiers.
@@ -151,12 +170,29 @@ def generate(lang):
     if old.exists() and old.read_text(encoding="utf-8").startswith(marker + "\n"):
         (OUT / filename).write_bytes(old.read_bytes())
         return
-    install_models(lang)
-    from argostranslate.translate import translate
+    if lang in OPUS_MODELS:
+        import torch
+        from transformers import MarianMTModel, MarianTokenizer
+        torch.set_num_threads(2)
+        model_id = OPUS_MODELS[lang]
+        tokenizer = MarianTokenizer.from_pretrained(model_id)
+        model = MarianMTModel.from_pretrained(model_id).eval()
 
-    @lru_cache(maxsize=16384)
-    def convert(text):
-        return translate(text, "de", lang)
+        @lru_cache(maxsize=16384)
+        def convert(text):
+            inputs = tokenizer(text, return_tensors="pt", truncation=False)
+            if inputs.input_ids.shape[-1] > model.config.max_position_embeddings:
+                raise ValueError(f"Translation segment too long: {lang}")
+            with torch.inference_mode():
+                outputs = model.generate(**inputs, max_new_tokens=512, num_beams=4)
+            return tokenizer.decode(outputs[0], skip_special_tokens=True)
+    else:
+        install_models(lang)
+        from argostranslate.translate import translate
+
+        @lru_cache(maxsize=16384)
+        def convert(text):
+            return translate(text, "de", lang)
 
     print(f"Translating README: {lang}", flush=True)
     body = render_document(source, convert)
@@ -182,6 +218,11 @@ def publish():
     for filename, data in translations.items():
         (ROOT / filename).write_text(data, encoding="utf-8")
     (ROOT / "README.md").write_text(NAVIGATION + "\n\n" + source, encoding="utf-8")
+    # Retire the two formerly selected non-EU machine-generated files, if present.
+    for lang in ("nb", "tr"):
+        old = ROOT / f"README.{lang}.md"
+        if old.exists() and old.read_text(encoding="utf-8").startswith("<!-- readme-translation-sha256:"):
+            old.unlink()
 
 
 def self_test():
@@ -210,7 +251,9 @@ def self_test():
     assert '\x60/custom/path\x60' in result
     assert '\x60\x60\x60yaml\ntype: custom:stromkosten-sankey-daily\n\x60\x60\x60' in result
     assert NAV_RE.sub("", NAVIGATION + "\n\n" + sample, count=1) == sample
-    assert len(LANGUAGES) == 14 and set(NOTICE) == set(LANGUAGES) - {"de"}
+    assert len(LANGUAGES) == 24 and set(LANGUAGES) == EU_CODES
+    assert set(NOTICE) == EU_CODES - {"de"}
+    assert set(OPUS_MODELS) == {"hr", "mt"}
     # Check that every real README code fence, badge and link target is retained.
     source = canonical()
     output = render_document(source, lambda text: text)
