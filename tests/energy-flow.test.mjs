@@ -8,8 +8,8 @@ const registry=new Map();
 const context=vm.createContext({HTMLElement:class{},navigator:{language:"de"},window:{},customElements:{get:k=>registry.get(k),define:(k,v)=>registry.set(k,v)}});
 const hook="  class DailyEnergyFlow extends EnergyFlowCard";
 assert.ok(code.includes(hook));
-vm.runInContext(code.replace(hook,"  globalThis.testEnergy = {rangeFor,reading,inventory,model,normalize,forecastFromDays,monthlyFee,comparableKeys,aggregateBuckets,trendModel,load};\n"+hook),context);
-const {rangeFor,reading,inventory,model,normalize,forecastFromDays,monthlyFee,comparableKeys,aggregateBuckets,trendModel,load}=context.testEnergy;
+vm.runInContext(code.replace(hook,"  globalThis.testEnergy = {rangeFor,reading,inventory,model,normalize,forecastFromDays,monthlyFee,comparableKeys,aggregateBuckets,trendModel,load,translations,forecastText,labels,t,forecastLabel,tr,languageKey};\n"+hook),context);
+const {rangeFor,reading,inventory,model,normalize,forecastFromDays,monthlyFee,comparableKeys,aggregateBuckets,trendModel,load,translations,forecastText,labels,t,forecastLabel,tr,languageKey}=context.testEnergy;
 const r=rangeFor(new Date("2026-12-09T12:00:00Z"),"Europe/Berlin","day");
 const stats=values=>Object.fromEntries(Object.entries(values).map(([id,change])=>[id,[{start:"2026-12-08T23:00:00Z",change}]]));
 const grid={type:"grid",flow_from:[{stat_energy_from:"g",stat_cost:"c"}],flow_to:[]};
@@ -161,4 +161,45 @@ test("manual refresh bypasses cache; disabled trends do not request comparison b
   await load(h,r,false,false);assert.equal(calls,4);
   await load(h,r,false,false);assert.equal(calls,4);
   await load(h,r,true,false);assert.equal(calls,8);
+});
+
+
+const euLocales="bg hr cs da nl en et fi fr de el hu ga it lv lt mt pl pt ro sk sl es sv".split(" ");
+const europeanLocales="en de fr es it pt nl pl cs sk da sv nb fi el ro hu bg hr sl et lv lt uk ru tr is ga mt ca sr sq mk no be lb bs nn cy eu gl sr-latn".split(" ");
+test("all 24 official EU languages and all 42 locale codes cover every UI key",()=>{
+  assert.equal(euLocales.length,24);
+  assert.equal(europeanLocales.length,42);
+  for(const lang of [...new Set([...euLocales,...europeanLocales])]){
+    for(const dict of [translations,forecastText,labels]){
+      assert.ok(dict[lang],lang+" missing");
+      for(const key of Object.keys(dict.en)){
+        assert.ok(Object.prototype.hasOwnProperty.call(dict[lang],key),lang+" missing "+key);
+        assert.equal(typeof dict[lang][key],"string");
+        assert.ok(dict[lang][key].trim().length>0,lang+" empty "+key);
+      }
+    }
+  }
+});
+test("all translated budget amount placeholders are preserved and substituted",()=>{
+  for(const lang of europeanLocales){
+    for(const [key,value] of Object.entries(translations.en)){
+      if(!value.includes("{amount}"))continue;
+      assert.ok(translations[lang][key].includes("{amount}"),lang+" "+key);
+      assert.ok(t({locale:{language:lang}},key,"123 EUR").includes("123 EUR"));
+      assert.ok(!t({locale:{language:lang}},key,"123 EUR").includes("{amount}"));
+    }
+  }
+});
+test("localized forecasts and energy cards use Home Assistant language and regional tags",()=>{
+  for(const [lang,code] of [["fr-FR","fr"],["de-CH","de"],["pt_BR","pt"],["nb-NO","nb"],["nn-NO","nn"],["sr-Latn-RS","sr-latn"],["sr-Cyrl-RS","sr"],["be-BY","be"],["cy-GB","cy"]]){
+    const h={locale:{language:lang}};
+    assert.equal(languageKey(h),code);
+    assert.equal(forecastLabel(h,"title"),forecastText[code].title);
+    assert.equal(tr(h,"daily"),labels[code].daily);
+    assert.equal(t(h,"total"),translations[code].total);
+  }
+  assert.equal(tr({language:"sr-Latn"},"daily"),"Tok energije – Danas");
+  assert.equal(tr({language:"sr"},"daily"),"Ток енергије – Данас");
+  assert.equal(forecastLabel({language:"ja"},"title"),forecastText.en.title);
+  assert.equal(tr({language:"ja"},"daily"),labels.en.daily);
 });
