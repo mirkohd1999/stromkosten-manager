@@ -1,49 +1,43 @@
 # ⚡ Stromkosten Manager
 
-**Your electricity costs at a glance – directly in Home Assistant.**
+**Deine Stromkosten auf einen Blick – direkt in Home Assistant.**
 
-[![Latest release](https://img.shields.io/github/v/release/mirkohd1999/stromkosten-manager)](https://github.com/mirkohd1999/stromkosten-manager/releases/latest)
-[![Total downloads](https://img.shields.io/github/downloads/mirkohd1999/stromkosten-manager/total?label=Downloads%20total)](https://github.com/mirkohd1999/stromkosten-manager/releases)
-[![Latest release downloads](https://img.shields.io/github/downloads/mirkohd1999/stromkosten-manager/latest/total?label=Downloads%20latest)](https://github.com/mirkohd1999/stromkosten-manager/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![JavaScript validation](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/test.yml/badge.svg)](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/test.yml)
-[![HACS validation](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/hacs.yml/badge.svg)](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/hacs.yml)
+[![Aktuelle Version](https://img.shields.io/github/v/release/mirkohd1999/stromkosten-manager?label=Version)](https://github.com/mirkohd1999/stromkosten-manager/releases/latest)
+[![Downloads gesamt](https://img.shields.io/github/downloads/mirkohd1999/stromkosten-manager/total?label=Downloads%20gesamt)](https://github.com/mirkohd1999/stromkosten-manager/releases)
+[![Downloads aktuelle Version](https://img.shields.io/github/downloads/mirkohd1999/stromkosten-manager/latest/total?label=Downloads%20aktuell)](https://github.com/mirkohd1999/stromkosten-manager/releases/latest)
+[![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-blue.svg)](LICENSE)
+[![JavaScript-Prüfung](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/test.yml/badge.svg)](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/test.yml)
+[![HACS-Prüfung](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/hacs.yml/badge.svg)](https://github.com/mirkohd1999/stromkosten-manager/actions/workflows/hacs.yml)
+![Sprachcodes: 42](https://img.shields.io/badge/Sprachcodes-42-blue)
 
-<p align="center"><img src="docs/preview.webp" width="420" alt="Stromkosten Manager – Dashboard preview"></p>
+<p align="center"><img src="docs/preview.webp" width="420" alt="Stromkosten Manager – Dashboard-Vorschau"></p>
 
-[Deutsch](#deutsch) · [English](#english)
+[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin)
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin)
+## Überblick
 
-## Deutsch
+Der Stromkosten Manager ist eine eigenständig entwickelte, internationale Dashboard-Erweiterung für Home Assistant. Er verbindet die vorhandenen Verbrauchs- und Kostenstatistiken des Energie-Dashboards mit deinem Stromtarif und deinem monatlichen Budget.
 
-Stromkosten Manager ist eine internationale Dashboard-Karte für Home Assistant. Sie verbindet die Verbrauchs- und Kostenstatistiken des Energie-Dashboards mit deinem Stromtarif und monatlichen Budget. So siehst du auf einen Blick, was dein Strom heute und im laufenden Monat kostet und wie viel Geld noch verfügbar ist.
+Du siehst auf einen Blick, was dein Strom heute und im laufenden Monat kostet, wie viel Budget noch verfügbar ist und wohin deine Energie fließt.
 
-### Funktionen
+**Aktueller Stand:** [Version 1.5.1](https://github.com/mirkohd1999/stromkosten-manager/releases/tag/v1.5.1). Die bereits vorhandene Mehrsprachigkeit wurde vervollständigt und erweitert. Alle bisherigen Funktionen und Karten bleiben erhalten.
 
-- **Monatskosten:** Gesamtkosten inklusive Grundpreis und verfügbarer Einspeisevergütung.
+## Funktionen
+
+- **Monatskosten:** Gesamtkosten inklusive Grundpreis und abzüglich verfügbarer Einspeisevergütung.
 - **Tagesverbrauch:** Heutiger Netzbezug in kWh und zugehörige Stromkosten.
-- **Verbrauchsbudget:** Abschlag oder frei definiertes Monatsbudget abzüglich des vollständigen monatlichen Grundpreises.
+- **Verbrauchsbudget:** Monatlicher Abschlag oder frei definiertes Strombudget abzüglich des vollständigen monatlichen Grundpreises.
 - **Budgetampel:** Grün unter 80 %, Orange ab 80 %, Rot bei Budgetüberschreitung.
-- **Flexible Tarife:** Grundpreis pro Tag, Monat oder Jahr; aufgezeichnete Arbeitspreise aus dem Energie-Dashboard.
-- **International:** Automatische oder manuelle Währungsauswahl unabhängig von der Sprache.
-- **Photovoltaik:** Automatische Erkennung, verfügbare Einspeisevergütung und geschätzte Solar-Ersparnis.
+- **Flexible Tarife:** Grundpreis pro Tag, Monat oder Jahr; aufgezeichnete Stromkosten aus dem Energie-Dashboard, auch bei dynamischen Tarifen.
+- **Kostenprognose:** Voraussichtliche Monats- und Jahreskosten sowie verbleibendes Budget oder erwartete Überschreitung.
+- **Energiefluss:** Zwei eigenständig entwickelte Sankey-Diagramme für Tag und Monat.
+- **Geräteanalyse:** Anklickbare Geräte, Verbrauchsanteile und vergleichbare Verbrauchszeiträume.
+- **Photovoltaik und Speicher:** Solarproduktion, Einspeisung, verfügbare Einspeisevergütung, geschätzte Solar-Ersparnis sowie Batterieladung und -entladung im Energiefluss.
 - **Monatsübersicht:** Aufklappbare Kostendetails und bis zu zwölf Monate mit verfügbaren Statistiken.
-- **Einfache Einrichtung:** Grafischer Karteneditor, helle und dunkle Themes, keine zusätzlichen Helfer oder YAML erforderlich.
+- **International:** 42 Sprachcodes und unabhängige Währungsauswahl.
+- **Einfache Einrichtung:** Grafischer Karteneditor, helle und dunkle Designs, kompaktes Layout für Smartphones; keine zusätzlichen Helfer oder zwingende YAML-Konfiguration.
 
-
-### Neue Energie- und Kostenanalysen (v1.5.0)
-
-- **Kostenprognose:** Aufklappbarer, optionaler Bereich der bestehenden Karte. Mindestens drei abgeschlossene Tage mit vollständigen aufgezeichneten Stromkosten sind nötig. Der durchschnittliche Nettokostenbetrag pro Tag wird auf die tatsächliche Monatslänge hochgerechnet; der Grundpreis wird einmal ergänzt. Bei vorhandenen Einspeisedaten wird die Vergütung berücksichtigt. Für das Kalenderjahr werden die verfügbaren abgeschlossenen Vormonate und die Hochrechnung der restlichen Monate verwendet; fehlen notwendige Monatswerte, bleibt die Jahresprognose unverfügbar. Historische und zukünftige Grundpreise beruhen auf der aktuellen Konfiguration. Jahresbudget = 12 × aktuelles Monatsbudget, keine Aussage über tatsächliche Abschlagszahlungen oder einen abweichenden Abrechnungszeitraum.
-- **Sankey:** Prozentmodus mit Gesamtenergie der Bilanz als Bezugsgröße, zusätzlich Erfassungsquote bezogen auf den Hausverbrauch. Kompaktes Layout ohne horizontales Scrollen. Geräte lassen sich im Diagramm anklicken; sofern eine Entität existiert, können ihre Home-Assistant-Details geöffnet werden.
-- **Verbrauchstrend:** Tageskarte vergleicht dieselben abgeschlossenen Ortsstunden mit gestern; Monatskarte dieselben abgeschlossenen Kalendertage mit dem Vormonat (bei kürzerem Vormonat entsprechend begrenzt). Fehlende oder mehrdeutige Stunden werden nicht geschätzt. Die aktuelle Stunde bzw. der aktuelle Tag sind vom Vergleich ausgeschlossen. Auf Wunsch lässt sich der Trend im Editor deaktivieren.
-- **Geräteanstieg:** Größter gemessener Anstieg bei mindestens 25 % und 0,2 kWh (Tag) bzw. 1 kWh (Monat); bei vorherigem Nullverbrauch genügt die absolute Schwelle. Kein Nachweis einer Fehlfunktion oder Ursache.
-- **Kostengenauigkeit:** Gerätekostenschätzungen bleiben auch bei Netzeinspeisung unverfügbar, da die Herkunft des eingespeisten Stroms nicht eindeutig aus aggregierten Daten folgt. Aufgezeichnete Netzbezugskosten bleiben sichtbar.
-- Eigene Implementierung ohne fremde Kartenbibliotheken. Alle Karten und Karteneditoren sind in 42 Sprachcodes vollständig übersetzt.
-
-### Energiefluss-Karten (Tag und Monat)
-
-Eine HACS-Installation stellt drei unabhängig platzierbare Karten bereit. Die bestehende Stromkosten-Manager-Karte behält alle bisherigen Funktionen und erhält eine optionale Kostenprognose. Die zwei zusätzlichen Sankey-Karten zeigen den heutigen Tag beziehungsweise den laufenden Kalendermonat (Home-Assistant-Zeitzone).
+## Drei Karten – eine Installation
 
 | Karte | YAML-Typ |
 | --- | --- |
@@ -51,40 +45,147 @@ Eine HACS-Installation stellt drei unabhängig platzierbare Karten bereit. Die b
 | Energiefluss – Heute | `custom:stromkosten-sankey-daily` |
 | Energiefluss – Monat | `custom:stromkosten-sankey-monthly` |
 
-Im Karteneditor kannst du den Titel, die maximale Zahl einzelner Geräte (1–24, Standard 8) und die Standardansicht Energie/Kosten festlegen. Weitere Geräte werden zusammengefasst. Ein Beispiel:
+Alle drei Karten können unabhängig voneinander im Dashboard platziert werden. Zusätzliche Einzelgerätekarten sind nicht erforderlich.
+
+### 1. Stromkosten Manager
+
+Die ursprüngliche Karte zeigt die monatlichen Gesamtkosten, den heutigen Netzbezug, das verbleibende Budget, Kostendetails und die Monatsübersicht.
+
+| Budgetampel | Bedeutung |
+| --- | --- |
+| 🟢 Grün | Weniger als 80 % des Verbrauchsbudgets genutzt |
+| 🟠 Orange | Ab 80 %, solange das Budget nicht überschritten ist |
+| 🔴 Rot | Budget überschritten |
+
+#### Kostenprognose
+
+Die aufklappbare Kostenprognose befindet sich zwischen den Kostendetails und der Monatsübersicht. Sie ist standardmäßig aktiviert und kann im Karteneditor ausgeschaltet werden.
+
+- Voraussichtliche Monats- und Jahreskosten
+- Erwartetes verbleibendes Monats- und Jahresbudget
+- Voraussichtliche Budgetüberschreitungen
+- Berücksichtigung des Grundpreises und vollständig erfasster Einspeisevergütungen
+
+Mindestens drei abgeschlossene Tage mit vollständigen Kostendaten des laufenden Monats sind erforderlich. Der durchschnittliche Nettokostenbetrag pro Tag wird auf die tatsächliche Monatslänge hochgerechnet und um den Grundpreis ergänzt.
+
+Die Jahresprognose verwendet die aufgezeichneten Kosten der abgeschlossenen Vormonate und die Hochrechnung der übrigen Monate des Kalenderjahres. Fehlen notwendige Monatswerte, bleibt die Jahresprognose unverfügbar. Historische und zukünftige Grundpreise beruhen auf der aktuellen Konfiguration. Das Jahresbudget entspricht dem Zwölffachen des aktuellen Monatsbudgets.
+
+Die Prognosen sind lineare Schätzungen, keine verbindlichen Abrechnungen. Künftige Tarife und Verbrauchsänderungen können nicht vorhergesagt werden.
+
+### 2. Energiefluss – Heute
+
+Ein dynamisches Sankey-Diagramm zeigt den heutigen Energiefluss vom Stromnetz, der Photovoltaikanlage und dem Batteriespeicher bis zum Hausverbrauch und zu den einzelnen Geräten. Auch Netzeinspeisung, Batterieladung und nicht erfasster Verbrauch werden berücksichtigt.
+
+### 3. Energiefluss – Monat
+
+Die Monatskarte zeigt die entsprechende Energiebilanz für den laufenden Kalendermonat. Beide Karten verwenden die Zeitzone von Home Assistant.
+
+### Anzeigemodi und Geräteanalyse
+
+| Anzeigemodus | Bedeutung |
+| --- | --- |
+| Energie | Energiemengen in kWh |
+| Kosten | Aufgezeichnete Netzbezugskosten und, sofern berechenbar, geschätzte Gerätekosten |
+| Anteil % | Prozentuale Anteile an der gesamten Energiebilanz einschließlich Speicher und Einspeisung |
+
+Die Breite der Diagrammflüsse entspricht in allen Modi der Energiemenge in kWh.
+
+Durch Anklicken eines Geräts lassen sich Verbrauch, Anteil am Hausverbrauch, gegebenenfalls geschätzte Kosten und Verbrauchsänderungen anzeigen. Wenn eine entsprechende Home-Assistant-Entität vorhanden ist, können deren Sensordetails geöffnet werden.
+
+Die Erfassungsquote zeigt den Anteil des Hausverbrauchs, der durch gültige, nicht überlappende Gerätezähler gemessen wird.
+
+### Verbrauchsvergleiche
+
+Die Tageskarte vergleicht dieselben abgeschlossenen Ortsstunden mit gestern. Die Monatskarte vergleicht dieselben abgeschlossenen Kalendertage mit dem Vormonat. Bei unterschiedlich langen Monaten wird der Zeitraum entsprechend begrenzt. Die aktuelle Stunde beziehungsweise der aktuelle Tag bleiben vom Vergleich ausgeschlossen.
+
+Fehlende oder mehrdeutige Statistiken werden nicht geschätzt. Der Verbrauchsvergleich kann im Karteneditor deaktiviert werden.
+
+Der größte gemessene Geräteverbrauchsanstieg wird unter folgenden Bedingungen hervorgehoben:
+
+| Zeitraum | Relative Steigerung | Absoluter Mehrverbrauch |
+| --- | ---: | ---: |
+| Tag | mindestens 25 % | mindestens 0,2 kWh |
+| Monat | mindestens 25 % | mindestens 1,0 kWh |
+
+Bei vorherigem Nullverbrauch genügt die absolute Schwelle. Eine Verbrauchssteigerung ist ein Hinweis zur weiteren Analyse und kein Nachweis einer Fehlfunktion.
+
+## Installation über HACS
+
+### Voraussetzungen
+
+- Home Assistant ab Version 2024.8.0 laut Repository-Konfiguration
+- Installiertes HACS
+- Eingerichtetes Energie-Dashboard mit geeigneten Energiestatistiken
+- Aufgezeichnete Netzbezugskosten für Kostenanzeigen und Prognosen
+
+### Einrichtung
+
+1. Öffne [Stromkosten Manager in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin).
+2. Falls das Repository noch nicht vorhanden ist, füge unter **Benutzerdefinierte Repositorys** die Adresse `https://github.com/mirkohd1999/stromkosten-manager` mit der Kategorie **Dashboard** hinzu.
+3. Lade die aktuelle Version herunter.
+4. Aktualisiere den Browser mit **Strg + F5**.
+5. Öffne dein Dashboard und wähle **Dashboard bearbeiten → Karte hinzufügen**.
+6. Suche nach **Stromkosten Manager**, **Energiefluss – Heute** oder **Energiefluss – Monat** und konfiguriere die gewünschte Karte.
+
+Eine zusätzliche Integration unter „Geräte & Dienste“ ist nicht erforderlich.
+
+## Konfiguration
+
+Alle Karten lassen sich über den grafischen Karteneditor einrichten. YAML ist optional.
+
+### Stromkosten Manager
+
+| Einstellung | Beschreibung |
+| --- | --- |
+| Währung | Automatisch aus Home Assistant oder manuell aus den unterstützten Währungen |
+| Budgetart | Monatlicher Abschlag oder persönliches Strombudget |
+| Betrag | Gesamtes monatliches Budget einschließlich Grundpreis |
+| Grundpreis | Feste Gebühr gemäß Stromtarif |
+| Grundpreis-Zeitraum | Pro Tag, Monat oder Jahr |
+| Kostenprognose anzeigen | Optional; standardmäßig aktiviert |
+
+Der Arbeitspreis wird nicht erneut eingegeben. Die Karte verwendet die aufgezeichneten Stromkosten aus dem Energie-Dashboard.
+
+```yaml
+type: custom:stromkosten-manager
+abschlag: 120
+grundpreis: 12.50
+grundpreis_zeitraum: month
+budget_typ: payment
+currency: EUR
+show_forecast: true
+```
+
+Für den Grundpreis-Zeitraum stehen `day`, `month` und `year` zur Verfügung. Die Budgetart kann `payment` (Abschlag) oder `budget` (persönliches Budget) sein. Eine leere Währungsangabe übernimmt die Home-Assistant-Währung.
+
+### Energiefluss – Heute
 
 ```yaml
 type: custom:stromkosten-sankey-daily
 max_devices: 8
 mode: energy
+show_trend: true
 ```
 
-Die Karten übernehmen Netzbezug, Solarproduktion, Speicher, Einspeisung und konfigurierte Einzelgeräte aus dem Energie-Dashboard. Ein vorhandener Hausverbrauchszähler wird berücksichtigt; Abweichungen werden als Messdifferenz oder nicht zugeordnete Quelle ausgewiesen. Unterzähler, die in übergeordneten Gerätezählern enthalten sind, werden nicht doppelt gezählt. Fehlende Gerätestatistiken werden als nicht zugeordnet und fehlende Quellenstatistiken als Fehler angezeigt. Ohne Einzelgeräte wird der Hausverbrauch als nicht erfasst angezeigt. Die Statistikabfrage erfolgt etwa alle fünf Minuten; Recorder-Daten können verzögert vorliegen.
+### Energiefluss – Monat
 
-Die Bandbreiten im Diagramm stellen stets Energie in kWh dar. Im Kostenmodus erscheinen aufgezeichnete Netzbezugskosten und, sofern sinnvoll berechenbar, geschätzte Gerätekostenanteile in der Home-Assistant-Währung. Es handelt sich nicht um tatsächliche Einzelabrechnungen; Grundpreis und Einspeisevergütung sind nicht enthalten. Bei Batteriespeichern, Netzeinspeisung, fehlenden Kostendaten oder unplausibler Bilanz bleiben Gerätekosten unverfügbar. Keine zusätzlichen Helfer nötig. Auf kleinen Bildschirmen verwendet das Diagramm ein kompaktes Layout; vollständige Gerätenamen stehen in den aufklappbaren Flussdetails (keine zusätzliche Gerätekarte). Alle 42 unterstützten Sprachcodes verfügen über vollständige Übersetzungen.
-
-### Installation über HACS
-
-1. Öffne [Stromkosten Manager in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin). Füge bei Bedarf das Repository `https://github.com/mirkohd1999/stromkosten-manager` unter **Benutzerdefinierte Repositorys** als **Dashboard** hinzu.
-2. Lade die Karte herunter und aktualisiere deinen Browser.
-3. Bearbeite dein Home-Assistant-Dashboard, wähle **Karte hinzufügen** und suche nach **Stromkosten Manager**.
-4. Konfiguriere die Karte im grafischen Editor.
-
-**Voraussetzungen:** Home Assistant ab 2024.8.0 laut Repository-Konfiguration; Netzbezug mit aufgezeichneten Stromkosten im Energie-Dashboard.
-
-### Konfiguration
+```yaml
+type: custom:stromkosten-sankey-monthly
+max_devices: 8
+mode: energy
+show_trend: true
+```
 
 | Einstellung | Beschreibung |
 | --- | --- |
-| Währung | Automatisch aus Home Assistant oder manuell aus den vom Browser unterstützten Währungen |
-| Budgetart | Monatlicher Abschlag oder frei definiertes monatliches Strombudget |
-| Betrag | Gesamtes monatliches Budget einschließlich Grundpreis |
-| Grundpreis | Feste Gebühr gemäß Stromtarif |
-| Grundpreis-Zeitraum | Pro Tag, Monat oder Jahr |
+| `title` | Individueller Kartentitel |
+| `max_devices` | Maximale Anzahl einzelner Geräte (1–24, Standard 8) |
+| `mode` | Standardansicht: `energy`, `cost` oder `percent` |
+| `show_trend` | Verbrauchsvergleich anzeigen (`true` oder `false`) |
 
-Der Arbeitspreis wird nicht erneut eingegeben: Die Karte verwendet die aufgezeichneten Stromkosten aus dem Energie-Dashboard. Die gewählte Währung muss mit der Währung aller Kostendaten übereinstimmen. Es erfolgt keine Währungsumrechnung.
+Weitere Geräte werden automatisch zusammengefasst.
 
-### Berechnung und Beispiel
+## Berechnung und Beispiel
 
 Ein täglicher Grundpreis wird mit der tatsächlichen Anzahl der Kalendertage des jeweiligen Monats multipliziert, einschließlich Schaltjahren. Ein jährlicher Grundpreis wird durch zwölf geteilt. Der monatliche Grundpreis wird vollständig vom Budget abgezogen.
 
@@ -94,137 +195,105 @@ Ein täglicher Grundpreis wird mit der tatsächlichen Anzahl der Kalendertage de
 | Monatlicher Grundpreis | −10,90 € |
 | Verfügbares Verbrauchsbudget | **14,10 €** |
 | Bisherige Verbrauchskosten | −0,84 € |
-| Restguthaben | **13,26 €** |
+| Monatliche Gesamtkosten | **11,74 €** |
+| Verbleibendes Budget | **13,26 €** |
 | Budgetauslastung | 5,96 % |
 
-Die monatlichen Gesamtkosten betragen in diesem Beispiel 11,74 € ohne Einspeisevergütung.
+Beispiel ohne Einspeisevergütung.
 
-- Gesamtkosten = Netzbezugskosten + monatlicher Grundpreis − verfügbare Einspeisevergütung.
-- Verbrauchsbudget = Monatsbudget − monatlicher Grundpreis.
-- Restguthaben = Monatsbudget − Gesamtkosten.
-- Budgetauslastung = Netto-Netzbezugskosten / Verbrauchsbudget × 100 (bei positivem Verbrauchsbudget; negative Auslastung wird auf null begrenzt).
-
-### Daten und Photovoltaik
-
-Die Karte verwendet die vorhandenen Home-Assistant-Energiestatistiken und aktualisiert sie regelmäßig. Die Tagesanzeige folgt der Home-Assistant-Zeitzone und zeigt Netzbezugskosten ohne Grundpreis oder Einspeisevergütung. Fehlende Tageskosten werden gekennzeichnet; fehlende Monatsdaten werden nicht als null ausgegeben.
+- **Gesamtkosten:** Netzbezugskosten + monatlicher Grundpreis − verfügbare Einspeisevergütung.
+- **Verbrauchsbudget:** Monatsbudget − monatlicher Grundpreis.
+- **Verbleibendes Budget:** Monatsbudget − Gesamtkosten.
+- **Budgetauslastung:** Netto-Netzbezugskosten ÷ Verbrauchsbudget × 100, bei positivem Verbrauchsbudget und mindestens null Prozent.
 
 Der Grundpreis darf nicht bereits in den aufgezeichneten Kosten enthalten sein. Historische Arbeitspreise stammen aus den gespeicherten Kosten; historische Grundpreise werden mit dem aktuell eingestellten Tarif berechnet.
 
-Einspeisevergütung wird nur bei vollständigen Vergütungsstatistiken abgezogen. Die Solar-Ersparnis ist eine Schätzung aus Solarproduktion abzüglich Netzeinspeisung, multipliziert mit den durchschnittlichen Netzbezugskosten pro kWh. Sie setzt vollständige benötigte Energiestatistiken, positiven Netzbezug und keine konfigurierte Batterie voraus. Sie wird nicht nochmals von den Gesamtkosten abgezogen.
+## Daten, Photovoltaik und Batteriespeicher
 
-### Sprachen und Währungen
+Die Karten übernehmen vorhandene Energie- und Kostenstatistiken aus Home Assistant. Ein vorhandener Hausverbrauchszähler wird berücksichtigt. Messabweichungen werden als Messdifferenz oder nicht zugeordnete Quelle ausgewiesen.
 
-Alle drei Karten und Karteneditoren unterstützen 42 Sprachcodes mit jeweils 106 vollständig belegten Textschlüsseln (41 Kostenkarte, 11 Prognose, 54 Energiefluss). Enthalten sind alle 24 EU-Amtssprachen sowie Albanisch, Baskisch, Belarussisch, Bosnisch, Galicisch, Isländisch, Katalanisch, Luxemburgisch, Mazedonisch, Norwegisch (Bokmål/Nynorsk, einschließlich `no`), Russisch, Serbisch (Kyrillisch/Lateinisch), Türkisch, Ukrainisch und Walisisch. Die Sprache wird automatisch aus Home Assistant übernommen; regionale Codes werden berücksichtigt. Nicht enthaltene Sprachen verwenden Englisch. Die Verfügbarkeit einer Sprache im Home-Assistant-Sprachmenü hängt von Home Assistant ab. Die Übersetzungen sind technisch auf Vollständigkeit geprüft, nicht von allen Muttersprachlern sprachlich lektoriert. Internationale Währungen wie EUR, CHF, GBP, USD, CAD, AUD, NZD, PLN, CZK, DKK, SEK, NOK, JPY und weitere können unabhängig von der Sprache gewählt werden. Die Formatierung richtet sich nach Sprache und Währung.
+Unterzähler, die in übergeordneten Gerätezählern enthalten sind, werden nicht doppelt gezählt. Fehlende Gerätestatistiken werden als nicht zugeordnet gekennzeichnet. Bei fehlenden Quellenstatistiken wird eine entsprechende Meldung angezeigt. Ohne konfigurierte Einzelgeräte wird der Hausverbrauch als nicht erfasst dargestellt.
 
-Die Verfügbarkeit einzelner Übersetzungen variiert nach Funktion: Die internationalen Einstellungstexte sind in Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Portugiesisch und Polnisch verfügbar; einzelne Texte und Solar-Funktionen verwenden andernfalls Englisch. Übersetzungsfeedback ist willkommen.
+Die Statistikabfrage erfolgt ungefähr alle fünf Minuten. Daten des Home-Assistant-Recorders können verzögert vorliegen. Die Tageskosten zeigen den Netzbezug ohne Grundpreis oder Einspeisevergütung.
 
-## English
+### Einspeisevergütung und Solar-Ersparnis
 
-Stromkosten Manager is an international Home Assistant dashboard card that combines recorded Energy dashboard statistics with your electricity tariff and monthly budget. Track today's grid consumption and costs, monthly expenses and remaining spending allowance at a glance.
+Die Einspeisevergütung wird nur bei vollständigen Vergütungsstatistiken abgezogen.
 
-### Features
+Die Solar-Ersparnis ist eine Schätzung aus Solarproduktion abzüglich Netzeinspeisung, multipliziert mit den durchschnittlichen Netzbezugskosten je kWh. Voraussetzung sind die vollständigen erforderlichen Energiestatistiken, positiver Netzbezug und keine konfigurierte Batterie. Die geschätzte Ersparnis wird nicht nochmals von den Gesamtkosten abgezogen.
 
-- Monthly total costs including fixed fees and available export compensation.
-- Today's grid import in kWh and recorded import costs.
-- Remaining monthly payment or custom electricity budget after reserving the full monthly fixed fee.
-- Green, orange and red budget indicator based on the consumption budget: green below 80%, orange from 80%, red when over budget.
-- Daily, monthly or annual fixed fees.
-- Automatic or manually selected currency, independent of language.
-- Automatic solar detection, recorded feed-in compensation and estimated solar savings.
-- Expandable cost details and up to twelve months of available history.
-- Visual configuration, light and dark themes; no additional helpers or YAML required.
+### Gerätekosten
 
+Die Gerätekosten im Sankey-Diagramm sind geschätzte Anteile der aufgezeichneten Netzbezugskosten, keine individuellen Stromabrechnungen. Grundpreis und Einspeisevergütung sind darin nicht enthalten.
 
-### New energy and cost insights (v1.5.0)
+Bei konfigurierten Batteriespeichern, Netzeinspeisung, fehlenden Kostendaten oder unstimmiger Energiebilanz werden keine Gerätekosten geschätzt. Verfügbare aufgezeichnete Netzbezugskosten bleiben sichtbar.
 
-- **Cost forecast:** Optional expandable section of the original card. At least three completed days with complete recorded costs are required. The net daily average is projected over the actual calendar month and the fixed fee is added once. The calendar-year projection uses recorded preceding months and projected remaining months; missing required monthly or compensation data disables the estimate. Current configured fixed fees apply throughout. Annual budget means twelve times the current monthly budget, not actual payments or a different billing cycle.
-- **Sankey:** Percentage mode (share of total balance), device coverage (share of home consumption), compact layout without horizontal scrolling and selectable device details. Home Assistant sensor details can be opened if an entity exists.
-- **Trends:** Daily comparison uses matching completed local hours yesterday; monthly comparison uses matching completed calendar days in the previous month, capped by the shorter month. Incomplete or ambiguous hourly data is not estimated. The current hour/day is excluded. Trends can be disabled.
-- **Device increase:** Largest measured increase of at least 25% and 0.2 kWh (day) or 1 kWh (month); a zero baseline only requires the absolute threshold. It does not diagnose device faults.
-- **Cost attribution:** Device cost estimates are suppressed during grid export, storage use or inconsistent balances. Recorded import costs remain visible.
-- Original implementation without third-party card libraries. All cards and card editors have complete translations for 42 locale codes.
+## Sprachen und Währungen
 
-### Energy flow cards (day and month)
+Der Stromkosten Manager ist bereits seit früheren Versionen mehrsprachig. Mit v1.5.1 wurden die bestehenden Übersetzungen vervollständigt und weitere Sprachvarianten ergänzt.
 
-One HACS installation registers three independent cards. The original Stromkosten Manager card retains its existing functionality and gains an optional cost forecast. The two Sankey cards show today's energy and the current calendar month in the Home Assistant time zone.
+Alle drei Karten und Karteneditoren unterstützen nun **42 Sprachcodes mit jeweils 106 Textschlüsseln**. Dazu gehören alle 24 Amtssprachen der Europäischen Union.
 
-| Card | YAML type |
+| Sprache | Sprache |
 | --- | --- |
-| Stromkosten Manager | `custom:stromkosten-manager` |
-| Energy flow – Today | `custom:stromkosten-sankey-daily` |
-| Energy flow – Month | `custom:stromkosten-sankey-monthly` |
+| Albanisch | Baskisch |
+| Belarussisch | Bosnisch |
+| Bulgarisch | Dänisch |
+| Deutsch | Englisch |
+| Estnisch | Finnisch |
+| Französisch | Galicisch |
+| Griechisch | Irisch |
+| Isländisch | Italienisch |
+| Katalanisch | Kroatisch |
+| Lettisch | Litauisch |
+| Luxemburgisch | Maltesisch |
+| Mazedonisch | Niederländisch |
+| Norwegisch (Bokmål) | Norwegisch (Nynorsk) |
+| Polnisch | Portugiesisch |
+| Rumänisch | Russisch |
+| Schwedisch | Serbisch (Kyrillisch) |
+| Serbisch (Lateinisch) | Slowakisch |
+| Slowenisch | Spanisch |
+| Tschechisch | Türkisch |
+| Ukrainisch | Ungarisch |
+| Walisisch | |
 
-The visual editor supports a custom title, maximum individual devices (1–24, default 8), and default energy/cost view. Remaining devices are grouped.
+Zusätzlich wird der bisherige norwegische Sprachcode `no` unterstützt.
 
-```yaml
-type: custom:stromkosten-sankey-monthly
-max_devices: 8
-mode: energy
-```
+Die Sprache wird automatisch aus Home Assistant übernommen. Regionale Sprachcodes werden berücksichtigt. Nicht enthaltene Sprachen verwenden Englisch. Welche Sprachen im Einstellungsmenü ausgewählt werden können, hängt von Home Assistant ab.
 
-The cards use existing Energy dashboard statistics for grid import, solar, batteries, export, and configured devices. An explicit home consumption meter is supported; discrepancies are shown as an unassigned source or meter difference. Nested device meters are not counted twice. Missing source statistics prevent a misleading diagram, while missing device statistics leave an unassigned balance. Statistics refresh approximately every five minutes and may be delayed by Recorder.
+Die Übersetzungen sind technisch auf Vollständigkeit geprüft, aber noch nicht alle von Muttersprachlern lektoriert. Verbesserungsvorschläge sind willkommen.
 
-Ribbon widths always represent kWh. Cost mode shows recorded grid import costs and estimated device cost shares where supported, in the Home Assistant currency; no fixed charges or export compensation are included. Estimates are unavailable with battery storage, grid export, incomplete costs, or inconsistent balances. No additional helpers are required. The diagram uses a compact layout on narrow screens; full labels are available in expandable flow details. All 42 supported locale codes have complete translations.
+### Währungen
 
-### Installation via HACS
+Die Währung ist unabhängig von der Sprache wählbar. Unterstützt werden unter anderem EUR, CHF, GBP, USD, CAD, AUD, NZD, PLN, CZK, DKK, SEK, NOK, HUF, RON, TRY und weitere vom Browser unterstützte Währungen.
 
-1. [Open in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=stromkosten-manager&category=plugin). If necessary, add `https://github.com/mirkohd1999/stromkosten-manager` as a custom **Dashboard** repository.
-2. Download the card and refresh your browser.
-3. Edit your dashboard, select **Add card** and search for **Stromkosten Manager**.
-4. Configure the card using the visual editor.
+Die Formatierung richtet sich nach Sprache und Währung. Es findet keine Währungsumrechnung statt; die ausgewählte Währung muss mit sämtlichen aufgezeichneten Kostendaten übereinstimmen.
 
-**Requirements:** Home Assistant 2024.8.0 or later as declared in the repository configuration; grid import with recorded electricity costs in the Energy dashboard.
+## Aktualisierungen und Fehlerbehebung
 
-### Configuration
+**Neue Funktionen fehlen nach einem Update?** Prüfe die installierte Version in HACS, lade sie gegebenenfalls erneut herunter und aktualisiere den Browser mit **Strg + F5**.
 
-| Setting | Description |
-| --- | --- |
-| Currency | Automatic from Home Assistant or manually selected from browser-supported currencies |
-| Budget type | Monthly payment or custom monthly electricity budget |
-| Amount | Total monthly allowance including the fixed fee |
-| Fixed fee | Fixed charge specified by your tariff |
-| Fixed fee period | Per day, month or year |
+**Keine Stromkosten sichtbar?** Kontrolliere die Einrichtung der Netzbezugskosten im Energie-Dashboard.
 
-Recorded electricity costs are taken directly from the Energy dashboard. No duplicate energy price entry is required. The selected currency must match all recorded cost data; currency formatting does not perform exchange-rate conversion.
+**Einzelgeräte fehlen?** Prüfe, ob die Geräte als individuelle Verbraucher im Energie-Dashboard eingerichtet sind und gültige Energiestatistiken liefern.
 
-### How it works
+**Kostenprognose nicht verfügbar?** Prüfe die vollständigen Kostendaten für mindestens drei abgeschlossene Tage des laufenden Monats sowie gegebenenfalls die Einspeisevergütung. Für die Jahresprognose müssen zusätzlich die erforderlichen Vormonate vorliegen.
 
-Daily fixed fees are multiplied by the actual number of calendar days in each month, including leap years. Annual fees are divided by twelve. The full monthly fee is reserved from the budget.
+## Eigenentwicklung und Qualitätssicherung
 
-| Example | Amount |
-| --- | ---: |
-| Monthly payment | €25.00 |
-| Monthly fixed fee | −€10.90 |
-| Consumption budget | **€14.10** |
-| Recorded consumption costs | −€0.84 |
-| Remaining budget | **€13.26** |
-| Budget used | 5.96% |
+Der Stromkosten Manager verwendet eigenen JavaScript- und SVG-Code sowie die Schnittstellen von Home Assistant. Es werden keine fremden Dashboard-Karten oder zusätzlichen Kartenbibliotheken übernommen. Die Kartendarstellung und Berechnungen benötigen keine zusätzlichen Cloud-Dienste oder externen Benutzerkonten.
 
-Monthly total costs in this example are €11.74 before any export compensation.
+Die automatischen Prüfungen umfassen JavaScript-Syntax, HACS-Validierung sowie 26 Logik- und Übersetzungstests. Geprüft werden unter anderem Energiebilanzen, Prognosen, fehlende Statistiken, Zeitumstellungen, Sprachcodes und Übersetzungsplatzhalter.
 
-- Total costs = grid import costs + monthly fixed fee − available export compensation.
-- Consumption budget = monthly allowance − monthly fixed fee.
-- Remaining budget = monthly allowance − total costs.
-- Budget used = net grid import costs / consumption budget × 100 (for a positive consumption budget, floored at zero).
+## Unterstützung und Lizenz
 
-### Energy data and solar
+- [Aktuelle Version und Downloads](https://github.com/mirkohd1999/stromkosten-manager/releases/latest)
+- [Änderungsverlauf](CHANGELOG.md)
+- [Fehler melden und Verbesserungen vorschlagen](https://github.com/mirkohd1999/stromkosten-manager/issues)
+- [Entwickler: mirkohd1999](https://github.com/mirkohd1999)
+- [MIT-Lizenz](LICENSE)
 
-The card regularly refreshes recorded Home Assistant energy statistics. Today's grid import costs exclude the fixed fee and export compensation; day boundaries follow the Home Assistant time zone. Missing daily cost data is indicated, and missing monthly data is not displayed as zero.
+Wenn dir das Projekt gefällt, freue ich mich über einen Stern auf GitHub und deine Rückmeldungen.
 
-Do not include fixed fees twice. Historical electricity prices are reflected in recorded costs; historical fixed fees use the currently configured tariff.
-
-Export compensation is deducted only when complete compensation statistics are available. Solar savings are estimated from generation minus measured grid export, multiplied by average grid import cost per kWh. This requires complete relevant energy statistics, positive grid imports and no configured battery. Estimated savings are not deducted again from total costs.
-
-### Languages and currencies
-
-All three cards and card editors support 42 locale codes, each with 106 complete translation keys (41 cost card, 11 forecast, 54 energy flow). Includes all 24 official EU languages plus Albanian, Basque, Belarusian, Bosnian, Galician, Icelandic, Catalan, Luxembourgish, Macedonian, Norwegian (Bokmål/Nynorsk, including `no`), Russian, Serbian (Cyrillic/Latin), Turkish, Ukrainian and Welsh. Language is selected automatically from Home Assistant; regional codes are recognized. Unlisted languages fall back to English. Available choices in the Home Assistant language menu depend on Home Assistant. Translation completeness is tested, but not every locale has received native-speaker review. International currencies are independently selectable, including EUR, CHF, GBP, USD, CAD, AUD, NZD, PLN, CZK, DKK, SEK, NOK, JPY and many more supported by the browser.
-
-Translation coverage varies by feature. International settings are available in English, German, French, Spanish, Italian, Dutch, Portuguese and Polish; individual labels and solar features fall back to English where translations are unavailable. Community translation feedback is welcome.
-
-## Support & License
-
-- [Latest release](https://github.com/mirkohd1999/stromkosten-manager/releases/latest)
-- [Report bugs or request features](https://github.com/mirkohd1999/stromkosten-manager/issues)
-- [MIT License](LICENSE)
-
-Stromkosten Manager is an independent community project, not affiliated with Home Assistant or HACS.
+Der Stromkosten Manager ist ein unabhängiges Community-Projekt und kein offizielles Produkt von Home Assistant oder HACS.
