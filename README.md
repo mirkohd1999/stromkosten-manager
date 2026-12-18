@@ -38,7 +38,7 @@ Behalte deinen Stromverbrauch und dein Budget im Blick, schätze zukünftige Str
 | Stromkosten | Tageskosten, monatliche Gesamtkosten und bis zu zwölf Monate mit verfügbaren Statistiken |
 | Budget | Monatlicher Abschlag oder eigenes Strombudget mit verbleibendem Betrag und Budgetampel |
 | Stromtarif | Grundpreis pro Tag, Monat oder Jahr; aufgezeichnete Kosten aus dem Energie-Dashboard, auch bei dynamischen Tarifen |
-| Prognose | Geschätzte Monats- und Jahreskosten sowie erwartetes Restbudget |
+| Prognose | Geschätzte Monats- und Jahreskosten, erwartetes Restbudget und optionaler jährlicher Abrechnungszeitraum mit Nachzahlung, Rückerstattung und Abschlagsempfehlung |
 | Energiefluss | Sankey-Diagramme für heute und den laufenden Monat in kWh, Kosten oder Prozent |
 | Geräte | Anklickbare Geräte, Verbrauchsanteile, Erfassungsquote und Verbrauchsvergleiche |
 | Photovoltaik | Solarproduktion, Netzeinspeisung, verfügbare Einspeisevergütung und geschätzte Ersparnis |
@@ -105,6 +105,8 @@ Im Karteneditor stellst du den monatlichen Abschlag oder dein Budget, den Grundp
 
 Die aufklappbare Kostenprognose ist standardmäßig aktiviert. Sie benötigt mindestens drei abgeschlossene Tage mit vollständigen Kostendaten des laufenden Monats. Für die Jahresprognose müssen zusätzlich die erforderlichen Vormonate vorliegen. Das Jahresbudget entspricht zwölf aktuellen Monatsbudgets.
 
+Optional kannst du im Karteneditor den **Abrechnungsbeginn** als Datum festlegen. Der Abrechnungszeitraum wiederholt sich automatisch alle zwölf Monate; bei einem Start am 29. Februar gilt in Jahren ohne Schalttag der 28. Februar. Die zusätzliche Abrechnungsprognose erscheint im vorhandenen Bereich **Kostenprognose**. Im Abschlagsmodus zeigt sie die voraussichtliche Nachzahlung oder Rückerstattung sowie einen geschätzten monatlichen Abschlag. Im Budgetmodus werden nur die prognostizierten Abrechnungskosten angezeigt. Ohne Startdatum ändert sich die Anzeige nicht.
+
 ### Energiefluss
 
 Beide Energiefluss-Karten zeigen Netzbezug, Solarproduktion, Speicher, Netzeinspeisung, Hausverbrauch und konfigurierte Einzelgeräte. Im Karteneditor kannst du Titel, Anzeigemodus, Verbrauchsvergleich und die Anzahl einzelner Geräte (1–24, Standard 8) einstellen.
@@ -132,9 +134,10 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
-Grundpreis-Zeitraum: `day`, `month` oder `year`. Budgetart: `payment` oder `budget`. Eine leere Währungsangabe übernimmt die Home-Assistant-Währung.
+Grundpreis-Zeitraum: `day`, `month` oder `year`. Budgetart: `payment` oder `budget`. Eine leere Währungsangabe übernimmt die Home-Assistant-Währung. `billing_start` ist optional (Datum im Format `JJJJ-MM-TT`).
 
 **Energiefluss – Heute**
 
@@ -186,6 +189,7 @@ Gesamtkosten ergeben sich aus Netzbezugskosten plus Grundpreis abzüglich vollst
 
 - Das Verbrauchsbudget entspricht dem Monatsbudget abzüglich des monatlichen Grundpreises. Die Budgetauslastung bezieht sich bei positivem Verbrauchsbudget auf die Netto-Netzbezugskosten und wird mindestens mit null Prozent angegeben.
 - Prognosen beruhen auf einer linearen Hochrechnung abgeschlossener Tage. Die Jahresprognose berücksichtigt vorhandene abgeschlossene Monate. Historische und zukünftige Grundpreise beruhen auf der aktuellen Konfiguration. Prognosen ersetzen keine Stromabrechnung.
+- Die Abrechnungsprognose verwendet mindestens drei abgeschlossene Tage und vollständige Kostenstatistiken seit dem Beginn des laufenden Abrechnungszeitraums. Der Grundpreis wird zeitanteilig berücksichtigt. Die Prognose nimmt zwölf Zahlungen in Höhe des aktuellen Monatsabschlags an; tatsächliche Zahlungen und frühere Abschlagsänderungen sind nicht bekannt. Der empfohlene Monatsabschlag entspricht einem Zwölftel der prognostizierten Gesamtkosten (mindestens null, auf die kleinste Währungseinheit aufgerundet).
 - Die Solar-Ersparnis wird aus Solarproduktion abzüglich Netzeinspeisung und durchschnittlichen Netzbezugskosten pro kWh geschätzt. Voraussetzung sind vollständige Energiestatistiken, positiver Netzbezug und keine konfigurierte Batterie. Sie wird nicht nochmals von den Gesamtkosten abgezogen.
 - Gerätekosten sind geschätzte Anteile der aufgezeichneten Netzbezugskosten, ohne Grundpreis oder Einspeisevergütung. Eine Verbrauchssteigerung ist kein Nachweis eines defekten Geräts.
 - Bekannte Unterzähler werden nicht doppelt gezählt. Messdifferenzen und fehlende Gerätewerte werden gesondert dargestellt. Die Statistikabfrage erfolgt etwa alle fünf Minuten. Die Recorder-Daten können verzögert vorliegen.
@@ -216,6 +220,7 @@ Die Währung ist unabhängig von der Sprache wählbar, beispielsweise EUR, CHF, 
 | Einzelgeräte fehlen | Geräte als individuelle Verbraucher im Energie-Dashboard einrichten und Statistiken prüfen |
 | Keine Kostenprognose | Vollständige Kostendaten des laufenden Monats und gegebenenfalls Einspeisevergütungen prüfen |
 | Keine Jahresprognose | Erforderliche vollständige Vormonate prüfen |
+| Keine Abrechnungsprognose | Startdatum und vollständige tägliche Kostenstatistiken seit Abrechnungsbeginn prüfen |
 
 ## Aktualisierungen und Support
 

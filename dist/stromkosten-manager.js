@@ -43,7 +43,7 @@ const currencyFor=(h,c)=>{const code=String(c?.currency||currency(h)).toUpperCas
 const supportedCurrencies=()=>{try{return Intl.supportedValuesOf("currency");}catch{return ["EUR","CHF","GBP","PLN","CZK","DKK","SEK","NOK","HUF","RON","ISK","USD","CAD","AUD","NZD","JPY","INR","BRL","ZAR","MXN","SGD","HKD","KRW","CNY","TWD","ILS","TRY"];}};
 const moneyFor = (h,c) => x => new Intl.NumberFormat(locale(h),{style:"currency",currency:currencyFor(h,c)}).format(x);
 const numberFor = h => x => new Intl.NumberFormat(locale(h),{maximumFractionDigits:2}).format(x);
-const defaults = {abschlag:120,grundpreis:12.5,grundpreis_zeitraum:"month",budget_typ:"payment",currency:"",show_forecast:true};
+const defaults = {abschlag:120,grundpreis:12.5,grundpreis_zeitraum:"month",budget_typ:"payment",currency:"",show_forecast:true,billing_start:""};
 function monthlyFee(value,period,date){if(period==="day")return value*new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate();if(period==="year")return value/12;return value;}
 const budgetLabel=(h,c)=>t(h,c.budget_typ==="budget"?"monthlyBudget":"payment");
 function balance(cost, base, payment){return {total:cost+base,left:payment-cost-base};}
@@ -54,6 +54,58 @@ const forecastText={
 };
 applyLocalePacks(forecastText,"forecast");
 const forecastLabel=(h,k)=>forecastText[languageKey(h)]?.[k]||forecastText.en[k];
+/* Billing forecast labels use the same locale and alias rules as the existing card. */
+const billingKeys=["start","period","costs","refund","extra","payment","missing","note"];
+const billingPacks={
+"de":["Abrechnungsbeginn (jährlich, optional)","Abrechnungszeitraum","Voraussichtliche Abrechnungskosten","Voraussichtliche Rückerstattung","Voraussichtliche Nachzahlung","Empfohlener monatlicher Abschlag","Keine Abrechnungsprognose: mindestens drei abgeschlossene Tage und vollständige Kostenstatistiken ab Abrechnungsbeginn erforderlich.","Lineare Schätzung aus den abgeschlossenen Tagen des Abrechnungszeitraums; Grundpreis zeitanteilig. Im Abschlagsmodus werden zwölf aktuelle Monatsabschläge angenommen, keine tatsächlichen Zahlungen."],
+"en":["Billing start (annual, optional)","Billing period","Estimated billing costs","Estimated refund","Estimated additional payment","Suggested monthly payment","No billing forecast: at least three completed days and complete cost statistics since the billing start are required.","Linear estimate from completed days in the billing period; fixed fee prorated. Payment mode assumes twelve current monthly payments, not actual payments."],
+"fr":["Début de facturation (annuel, facultatif)","Période de facturation","Coût estimé de la période","Remboursement estimé","Supplément estimé à payer","Mensualité conseillée","Prévision indisponible : au moins trois jours terminés et des statistiques de coûts complètes depuis le début de la période sont nécessaires.","Estimation linéaire à partir des jours terminés ; abonnement au prorata. Le mode mensualités suppose douze mensualités actuelles, non les paiements réels."],
+"es":["Inicio de facturación (anual, opcional)","Período de facturación","Coste estimado de facturación","Reembolso estimado","Pago adicional estimado","Cuota mensual recomendada","Previsión no disponible: se requieren al menos tres días completos y estadísticas de costes completas desde el inicio de la facturación.","Estimación lineal de los días completos; cuota fija prorrateada. El modo de cuotas supone doce cuotas mensuales actuales, no pagos reales."],
+"it":["Inizio fatturazione (annuale, facoltativo)","Periodo di fatturazione","Costo stimato del periodo","Rimborso stimato","Conguaglio stimato da pagare","Rata mensile consigliata","Previsione non disponibile: servono almeno tre giorni conclusi e statistiche dei costi complete dall'inizio del periodo.","Stima lineare dai giorni conclusi; quota fissa proporzionale. La modalità rate presume dodici rate mensili attuali, non i pagamenti effettivi."],
+"pt":["Início da faturação (anual, opcional)","Período de faturação","Custo estimado da faturação","Reembolso estimado","Pagamento adicional estimado","Prestação mensal recomendada","Previsão indisponível: são necessários pelo menos três dias completos e estatísticas de custos completas desde o início da faturação.","Estimativa linear dos dias completos; encargo fixo proporcional. O modo de prestações assume doze prestações mensais atuais, não pagamentos reais."],
+"nl":["Begin afrekenperiode (jaarlijks, optioneel)","Afrekenperiode","Geschatte afrekenkosten","Geschatte terugbetaling","Geschatte bijbetaling","Aanbevolen maandbedrag","Geen prognose: minimaal drie voltooide dagen en volledige kostenstatistieken vanaf het begin van de afrekenperiode zijn vereist.","Lineaire schatting op basis van voltooide dagen; vaste kosten naar rato. De voorschotmodus gaat uit van twaalf huidige maandbedragen, niet van werkelijke betalingen."],
+"pl":["Początek okresu rozliczeniowego (roczny, opcjonalny)","Okres rozliczeniowy","Szacowany koszt rozliczenia","Szacowany zwrot","Szacowana dopłata","Zalecana miesięczna zaliczka","Brak prognozy: wymagane są co najmniej trzy zakończone dni i pełne statystyki kosztów od początku okresu.","Szacunek liniowy na podstawie zakończonych dni; opłata stała proporcjonalna do czasu. Tryb zaliczek zakłada dwanaście obecnych zaliczek, a nie rzeczywiste wpłaty."],
+"cs":["Začátek zúčtování (roční, volitelný)","Zúčtovací období","Odhadované náklady za období","Odhadovaný přeplatek","Odhadovaný nedoplatek","Doporučená měsíční záloha","Prognóza není dostupná: jsou nutné alespoň tři dokončené dny a úplné statistiky nákladů od začátku období.","Lineární odhad z dokončených dnů; pevný poplatek poměrně podle času. Režim záloh předpokládá dvanáct současných měsíčních záloh, nikoli skutečné platby."],
+"sk":["Začiatok zúčtovania (ročný, voliteľný)","Zúčtovacie obdobie","Odhadované náklady za obdobie","Odhadovaný preplatok","Odhadovaný nedoplatok","Odporúčaná mesačná záloha","Prognóza nie je dostupná: sú potrebné aspoň tri ukončené dni a úplné štatistiky nákladov od začiatku obdobia.","Lineárny odhad z ukončených dní; fixný poplatok pomerne podľa času. Režim záloh predpokladá dvanásť súčasných mesačných záloh, nie skutočné platby."],
+"da":["Afregningsstart (årlig, valgfri)","Afregningsperiode","Anslåede afregningsomkostninger","Anslået tilbagebetaling","Anslået efterbetaling","Anbefalet månedligt acontobeløb","Ingen prognose: mindst tre afsluttede dage og komplette omkostningsdata fra periodens begyndelse er nødvendige.","Lineært skøn fra afsluttede dage; fast gebyr forholdsmæssigt. Acontotilstanden antager tolv aktuelle månedlige acontobeløb, ikke faktiske betalinger."],
+"sv":["Avräkningsstart (årlig, valfri)","Avräkningsperiod","Beräknad kostnad för perioden","Beräknad återbetalning","Beräknad tilläggsbetalning","Rekommenderad månadsbetalning","Ingen prognos: minst tre avslutade dagar och fullständig kostnadsstatistik från periodens början krävs.","Linjär uppskattning från avslutade dagar; fast avgift proportionellt. Betalningsläget antar tolv aktuella månadsbetalningar, inte faktiska betalningar."],
+"nb":["Avregningsstart (årlig, valgfritt)","Avregningsperiode","Anslåtte avregningskostnader","Anslått tilbakebetaling","Anslått etterbetaling","Anbefalt månedlig betaling","Ingen prognose: minst tre avsluttede dager og fullstendig kostnadsstatistikk fra periodens start kreves.","Lineært anslag fra avsluttede dager; fastbeløpet fordeles forholdsmessig. Betalingsmodus antar tolv gjeldende månedsbetalinger, ikke faktiske betalinger."],
+"nn":["Avrekningsstart (årleg, valfritt)","Avrekningsperiode","Estimerte avrekningskostnader","Estimert tilbakebetaling","Estimert etterbetaling","Tilrådd månadleg betaling","Ingen prognose: minst tre avslutta dagar og fullstendig kostnadsstatistikk frå starten av perioden er nødvendig.","Lineært overslag frå avslutta dagar; fastbeløpet blir fordelt forholdsmessig. Betalingsmodus føreset tolv gjeldande månadsbetalingar, ikkje faktiske betalingar."],
+"fi":["Laskutuskauden alku (vuosittainen, valinnainen)","Laskutuskausi","Arvioidut laskutuskauden kulut","Arvioitu palautus","Arvioitu lisämaksu","Suositeltu kuukausierä","Ennustetta ei ole: tarvitaan vähintään kolme päättynyttä päivää ja kattavat kustannustilastot kauden alusta.","Lineaarinen arvio päättyneistä päivistä; perusmaksu suhteutetaan aikaan. Maksutilassa oletetaan kaksitoista nykyistä kuukausierää, ei toteutuneita maksuja."],
+"el":["Έναρξη εκκαθάρισης (ετήσια, προαιρετική)","Περίοδος εκκαθάρισης","Εκτιμώμενο κόστος περιόδου","Εκτιμώμενη επιστροφή","Εκτιμώμενη πρόσθετη πληρωμή","Προτεινόμενη μηνιαία δόση","Δεν υπάρχει πρόβλεψη: απαιτούνται τουλάχιστον τρεις ολοκληρωμένες ημέρες και πλήρη στατιστικά κόστους από την έναρξη της περιόδου.","Γραμμική εκτίμηση από ολοκληρωμένες ημέρες· αναλογικό πάγιο. Η λειτουργία δόσεων υποθέτει δώδεκα τρέχουσες μηνιαίες δόσεις, όχι πραγματικές πληρωμές."],
+"ro":["Începutul facturării (anual, opțional)","Perioadă de facturare","Cost estimat al perioadei","Rambursare estimată","Plată suplimentară estimată","Rată lunară recomandată","Prognoză indisponibilă: sunt necesare cel puțin trei zile încheiate și statistici complete ale costurilor de la începutul perioadei.","Estimare liniară din zilele încheiate; tarif fix proporțional. Modul ratelor presupune douăsprezece rate lunare actuale, nu plăți efective."],
+"hu":["Elszámolás kezdete (éves, opcionális)","Elszámolási időszak","Becsült elszámolási költség","Becsült visszatérítés","Becsült pótlólagos fizetés","Javasolt havi részlet","Nincs előrejelzés: legalább három lezárt nap és teljes költségstatisztika szükséges az időszak kezdetétől.","Lineáris becslés a lezárt napokból; az alapdíj időarányos. A részletfizetési mód tizenkét jelenlegi havi részlettel számol, nem tényleges befizetésekkel."],
+"bg":["Начало на отчетния период (годишен, незадължителен)","Отчетен период","Прогнозна стойност за периода","Прогнозно възстановяване","Прогнозно доплащане","Препоръчителна месечна вноска","Няма прогноза: необходими са поне три завършени дни и пълна статистика за разходите от началото на периода.","Линейна оценка от завършените дни; фиксираната такса е пропорционална на времето. Режимът на вноски приема дванадесет текущи месечни вноски, а не реални плащания."],
+"hr":["Početak obračuna (godišnji, opcionalno)","Obračunsko razdoblje","Procijenjeni troškovi obračuna","Procijenjeni povrat","Procijenjena nadoplata","Preporučeni mjesečni predujam","Prognoza nije dostupna: potrebna su najmanje tri završena dana i potpuna statistika troškova od početka razdoblja.","Linearna procjena iz završenih dana; fiksna naknada razmjerna vremenu. Način predujma pretpostavlja dvanaest trenutačnih mjesečnih predujmova, ne stvarne uplate."],
+"sl":["Začetek obračuna (letni, neobvezno)","Obračunsko obdobje","Ocenjeni stroški obračuna","Ocenjeno vračilo","Ocenjeno doplačilo","Priporočeni mesečni obrok","Napoved ni na voljo: potrebni so vsaj trije zaključeni dnevi in popolna statistika stroškov od začetka obdobja.","Linearna ocena iz zaključenih dni; sorazmerni fiksni stroški. Način obrokov predvideva dvanajst trenutnih mesečnih obrokov, ne dejanskih plačil."],
+"et":["Arveldusperioodi algus (aastane, valikuline)","Arveldusperiood","Arveldusperioodi hinnanguline kulu","Hinnanguline tagasimakse","Hinnanguline juurdemakse","Soovituslik kuumakse","Prognoos puudub: vaja on vähemalt kolme lõppenud päeva ja täielikku kulustatistikat perioodi algusest.","Lineaarne hinnang lõppenud päevade põhjal; püsitasu proportsionaalne. Maksete režiim eeldab kahtteist praegust kuumakset, mitte tegelikke makseid."],
+"lv":["Norēķinu sākums (ikgadējs, neobligāts)","Norēķinu periods","Paredzamās perioda izmaksas","Paredzamā atmaksa","Paredzamā piemaksa","Ieteicamais mēneša maksājums","Prognoze nav pieejama: nepieciešamas vismaz trīs pabeigtas dienas un pilnīga izmaksu statistika no perioda sākuma.","Lineāra aplēse no pabeigtajām dienām; fiksētā maksa proporcionāla laikam. Maksājumu režīmā pieņem divpadsmit pašreizējos mēneša maksājumus, ne faktiskos maksājumus."],
+"lt":["Atsiskaitymo pradžia (kasmetinė, nebūtina)","Atsiskaitymo laikotarpis","Numatomos laikotarpio išlaidos","Numatoma grąžintina suma","Numatoma priemoka","Rekomenduojama mėnesio įmoka","Prognozės nėra: reikia bent trijų pasibaigusių dienų ir išsamios išlaidų statistikos nuo laikotarpio pradžios.","Tiesinis įvertis pagal pasibaigusias dienas; fiksuotas mokestis proporcingas laikui. Įmokų režimas numato dvylika dabartinių mėnesio įmokų, ne faktinius mokėjimus."],
+"uk":["Початок розрахункового періоду (щорічний, необов’язково)","Розрахунковий період","Прогнозовані витрати за період","Прогнозоване повернення коштів","Прогнозована доплата","Рекомендований щомісячний платіж","Прогноз недоступний: потрібні щонайменше три завершені дні та повна статистика витрат від початку періоду.","Лінійна оцінка за завершеними днями; фіксована плата пропорційна часу. Режим авансів припускає дванадцять поточних щомісячних платежів, а не фактичні платежі."],
+"ru":["Начало расчётного периода (ежегодно, необязательно)","Расчётный период","Прогноз расходов за период","Прогноз возврата","Прогноз доплаты","Рекомендуемый ежемесячный платёж","Прогноз недоступен: необходимы как минимум три завершённых дня и полная статистика расходов с начала периода.","Линейная оценка по завершённым дням; фиксированная плата пропорциональна времени. Режим авансов предполагает двенадцать текущих ежемесячных платежей, а не фактические платежи."],
+"tr":["Faturalandırma başlangıcı (yıllık, isteğe bağlı)","Faturalandırma dönemi","Tahmini dönem maliyeti","Tahmini iade","Tahmini ek ödeme","Önerilen aylık ödeme","Tahmin yok: dönemin başlangıcından itibaren en az üç tamamlanmış gün ve eksiksiz maliyet istatistikleri gerekir.","Tamamlanmış günlere göre doğrusal tahmin; sabit ücret süreye orantılıdır. Ödeme modu gerçek ödemeler yerine mevcut aylık ödemenin on iki katını varsayar."],
+"is":["Upphaf uppgjörs (árlegt, valfrjálst)","Uppgjörstímabil","Áætlaður kostnaður tímabils","Áætluð endurgreiðsla","Áætluð viðbótargreiðsla","Ráðlögð mánaðargreiðsla","Engin spá: að minnsta kosti þrír liðnir dagar og fullnægjandi kostnaðartölur frá upphafi tímabilsins eru nauðsynlegar.","Línulegt mat út frá liðnum dögum; fast gjald hlutfallslegt við tíma. Greiðsluhamur gerir ráð fyrir tólf núverandi mánaðargreiðslum, ekki raunverulegum greiðslum."],
+"ga":["Tús na tréimhse billeála (bliantúil, roghnach)","Tréimhse bhilleála","Costais mheasta na tréimhse","Aisíocaíocht mheasta","Íocaíocht bhreise mheasta","Íocaíocht mhíosúil mholta","Níl réamhaisnéis ar fáil: teastaíonn trí lá críochnaithe ar a laghad agus staitisticí costais iomlána ó thús na tréimhse.","Meastachán líneach ó laethanta críochnaithe; táille sheasta i gcomhréir leis an am. Glactar le dhá íocaíocht mhíosúla déag reatha sa mhód íocaíochta, ní le híocaíochtaí iarbhír."],
+"mt":["Bidu tal-perjodu tal-kont (annwali, mhux obbligatorju)","Perjodu tal-kont","Spiża stmata tal-perjodu","Rifużjoni stmata","Ħlas addizzjonali stmat","Ħlas fix-xahar rakkomandat","Tbassir mhux disponibbli: huma meħtieġa mill-inqas tlett ijiem kompluti u statistika sħiħa tal-ispejjeż mill-bidu tal-perjodu.","Stima lineari mill-jiem kompluti; tariffa fissa proporzjonali għaż-żmien. Il-modalità tal-ħlas tassumi tnax-il ħlas fix-xahar attwali, mhux ħlasijiet reali."],
+"ca":["Inici de facturació (anual, opcional)","Període de facturació","Cost estimat del període","Reemborsament estimat","Pagament addicional estimat","Quota mensual recomanada","Previsió no disponible: calen almenys tres dies complets i estadístiques de costos completes des de l'inici del període.","Estimació lineal dels dies complets; quota fixa prorratejada. El mode de quotes assumeix dotze quotes mensuals actuals, no pagaments reals."],
+"sr":["Почетак обрачуна (годишњи, опционо)","Обрачунски период","Процењени трошкови обрачуна","Процењени повраћај","Процењена доплата","Препоручени месечни аванс","Прогноза није доступна: потребна су најмање три завршена дана и потпуна статистика трошкова од почетка периода.","Линеарна процена из завршених дана; фиксна накнада сразмерна времену. Режим аванса претпоставља дванаест тренутних месечних аванса, а не стварне уплате."],
+"sq":["Fillimi i faturimit (vjetor, opsional)","Periudha e faturimit","Kostoja e parashikuar e periudhës","Rimbursimi i parashikuar","Pagesa shtesë e parashikuar","Pagesa mujore e rekomanduar","Nuk ka parashikim: duhen të paktën tri ditë të përfunduara dhe statistika të plota të kostove nga fillimi i periudhës.","Vlerësim linear nga ditët e përfunduara; tarifë fikse proporcionale me kohën. Modaliteti i pagesave supozon dymbëdhjetë pagesa mujore aktuale, jo pagesat reale."],
+"mk":["Почеток на пресметката (годишен, незадолжително)","Пресметковен период","Проценети трошоци за периодот","Проценет поврат","Проценета доплата","Препорачана месечна рата","Нема прогноза: потребни се најмалку три завршени дена и целосна статистика на трошоците од почетокот на периодот.","Линеарна проценка од завршените денови; фиксната такса е пропорционална на времето. Режимот на рати претпоставува дванаесет тековни месечни рати, а не реални плаќања."],
+"be":["Пачатак разліковага перыяду (штогадовы, неабавязкова)","Разліковы перыяд","Прагноз выдаткаў за перыяд","Прагноз вяртання сродкаў","Прагноз даплаты","Рэкамендаваны месячны плацёж","Прагноз недаступны: патрэбны не менш за тры завершаныя дні і поўная статыстыка выдаткаў з пачатку перыяду.","Лінейная ацэнка па завершаных днях; фіксаваная плата прапарцыянальная часу. Рэжым авансаў прадугледжвае дванаццаць бягучых штомесячных плацяжоў, а не фактычныя плацяжы."],
+"lb":["Ufank vun der Ofrechnung (jäerlech, fakultativ)","Ofrechnungszäitraum","Geschaten Ofrechnungskäschten","Geschate Remboursement","Geschaten Nobezuelsbetrag","Recommandéierte monatlechen Acompte","Keng Prognos: mindestens dräi ofgeschloss Deeg a komplett Käschtestatistike vum Ufank vum Zäitraum un si néideg.","Linear Schätzung aus ofgeschlossenen Deeg; Grondtax zäitproportional. Am Acompte-Modus ginn zwielef aktuell monatlech Acompten ugeholl, net déi tatsächlech Bezuelungen."],
+"bs":["Početak obračuna (godišnji, opcionalno)","Obračunski period","Procijenjeni troškovi obračuna","Procijenjeni povrat","Procijenjena doplata","Preporučena mjesečna akontacija","Prognoza nije dostupna: potrebna su najmanje tri završena dana i potpuna statistika troškova od početka perioda.","Linearna procjena iz završenih dana; fiksna naknada srazmjerna vremenu. Režim akontacije pretpostavlja dvanaest trenutnih mjesečnih akontacija, ne stvarne uplate."],
+"cy":["Dechrau bilio (blynyddol, dewisol)","Cyfnod bilio","Costau amcangyfrifedig y cyfnod","Ad-daliad amcangyfrifedig","Taliad ychwanegol amcangyfrifedig","Taliad misol a argymhellir","Dim rhagolwg: mae angen o leiaf dri diwrnod cyflawn ac ystadegau cost cyflawn ers dechrau'r cyfnod.","Amcangyfrif llinol o ddiwrnodau cyflawn; ffi sefydlog yn gymesur ag amser. Mae'r modd taliadau'n tybio deuddeg taliad misol presennol, nid taliadau gwirioneddol."],
+"eu":["Fakturazioaren hasiera (urtekoa, aukerakoa)","Fakturazio-aldia","Aldiko kostu zenbatetsia","Itzulketa zenbatetsia","Ordainketa gehigarri zenbatetsia","Gomendatutako hileko ordainketa","Ez dago aurreikuspenik: gutxienez hiru egun amaitu eta aldiaren hasierako kostuen estatistika osoak behar dira.","Amaitutako egunen araberako estimazio lineala; kuota finkoa denborarekiko proportzionala. Ordainketa moduak egungo hamabi hileko ordainketa hartzen ditu oinarri, ez benetako ordainketak."],
+"gl":["Inicio da facturación (anual, opcional)","Período de facturación","Custo estimado do período","Reembolso estimado","Pagamento adicional estimado","Cota mensual recomendada","Previsión non dispoñible: precísanse polo menos tres días completos e estatísticas de custos completas desde o inicio do período.","Estimación lineal dos días completos; cota fixa proporcional ao tempo. O modo de cotas supón doce cotas mensuais actuais, non pagamentos reais."]
+};
+const billingText={};
+for(const [lang,values] of Object.entries(billingPacks)){
+  if(values.length!==billingKeys.length)throw Error("Invalid billing translation: "+lang);
+  billingText[lang]=Object.fromEntries(billingKeys.map((key,i)=>[key,values[i]]));
+}
+billingText.no={...billingText.nb};
+billingText["sr-latn"]=Object.fromEntries(Object.entries(billingText.sr).map(([k,v])=>[k,serbianLatin(v)]));
+const billingLabel=(h,k)=>billingText[languageKey(h)]?.[k]||billingText.en[k];
 const dateCode=(y,m,d)=>new Date(Date.UTC(y,m-1,d)).toISOString().slice(0,10);
 function dailyIndex(data,ids,tz){
   const keyOf=new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"});
@@ -93,6 +145,46 @@ function forecastFromDays(data,ids,exportIds,tz,today,priorMonths,fee,payment,co
   }
   return {monthly,monthlyLeft:payment-monthly,yearly,yearlyLeft:yearly===null?null:payment*12-yearly,days:d-1};
 }
+/* Annual billing periods use local calendar dates, never fixed 24-hour local increments.
+   The end is exclusive; February 29 becomes February 28 in non-leap years. */
+const DAY_MS=86400000;
+function validBillingDate(value){
+  if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const dt=new Date(value+"T00:00:00Z");
+  return Number.isFinite(dt.getTime())&&dt.toISOString().slice(0,10)===value&&Number(value.slice(0,4))>=1900&&Number(value.slice(0,4))<=9997;
+}
+function billingPeriod(anchor,today){
+  if(!validBillingDate(anchor)||!validBillingDate(today)||today<anchor)return null;
+  const [ay,month,day]=anchor.split("-").map(Number);
+  const anniversary=year=>dateCode(year,month,Math.min(day,new Date(Date.UTC(year,month,0)).getUTCDate()));
+  let year=Number(today.slice(0,4));
+  if(anniversary(year)>today)year--;
+  if(year<ay)return null;
+  return {start:anniversary(year),end:anniversary(year+1)};
+}
+function billingForecastFromDays(data,ids,exportIds,tz,today,period,fee,feePeriod,payment,compensationComplete){
+  if(!period||!compensationComplete||!ids.length||!Number.isFinite(fee)||fee<0||!Number.isFinite(payment)||payment<0)return null;
+  const start=Date.parse(period.start+"T00:00:00Z"),end=Date.parse(period.end+"T00:00:00Z"),until=Date.parse(today+"T00:00:00Z");
+  if(![start,end,until].every(Number.isFinite)||until<start||until>=end)return null;
+  const elapsed=(until-start)/DAY_MS,totalDays=(end-start)/DAY_MS;
+  if(elapsed<3||totalDays<365||totalDays>366)return null;
+  const index=dailyIndex(data,[...new Set([...ids,...exportIds])],tz);
+  let cost=0,base=0;
+  for(let time=start;time<end;time+=DAY_MS){
+    const date=new Date(time);
+    const daysInMonth=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate();
+    // Use the configured fee on a proportional basis for partial calendar months.
+    base+=monthlyFee(fee,feePeriod,date)/daysInMonth;
+    if(time>=until)continue;
+    const key=date.toISOString().slice(0,10);
+    for(const [list,sign] of [[ids,1],[exportIds,-1]]){
+      for(const id of list){const amount=index.get(id)?.get(key);if(!Number.isFinite(amount))return null;cost+=sign*amount;}
+    }
+  }
+  const total=cost/elapsed*totalDays+base;
+  if(!Number.isFinite(total))return null;
+  return {start:period.start,end:period.end,total,settlement:payment*12-total,recommended:Math.max(0,total/12),elapsed,totalDays};
+}
 class StromkostenManager extends HTMLElement {
   constructor(){super();this.attachShadow({mode:"open"});}
   setConfig(config){this.config={...defaults,...config};this.loaded=0;this.refresh();}
@@ -129,7 +221,7 @@ class StromkostenManager extends HTMLElement {
         }
       }
       if(c.kostensensor){ids.clear();ids.add(c.kostensensor);missingImportCost=false;}
-      this.forecast=null;
+      this.forecast=null;this.billingForecast=null;
       if(!ids.size)throw Error("noSource");
       const tz=h.config.time_zone;
       const now=new Date();
@@ -198,8 +290,25 @@ class StromkostenManager extends HTMLElement {
           this.forecast=forecastFromDays(dayStats,costIds,compensationIds,tz,today,previous,date=>monthlyFee(Number(c.grundpreis),c.grundpreis_zeitraum,date),Number(c.abschlag),!exportEnergy.size||(!missingComp&&compensationIds.length>0&&this.compensationAvailable));
         }catch{/* The original card remains usable without optional forecast data. */}
       }
+      // Optional, independent of the existing calendar-year forecast. Fetch one day
+      // series for the active period and require every completed day for every source.
+      if(c.show_forecast!==false&&c.billing_start&&!missingImportCost&&!missingComp){
+        const period=billingPeriod(c.billing_start,today);
+        if(period){
+          try{
+            const costIds=[...ids],compensationIds=[...exportIds];
+            const compensationComplete=!exportEnergy.size||(!missingComp&&compensationIds.length>0&&this.compensationAvailable);
+            const elapsed=(Date.parse(today)-Date.parse(period.start))/DAY_MS;
+            if(compensationComplete&&elapsed>=3){
+              const data=await h.callWS({type:"recorder/statistics_during_period",start_time:new Date(Date.parse(period.start)-2*DAY_MS).toISOString(),end_time:now.toISOString(),statistic_ids:[...new Set([...costIds,...compensationIds])],period:"day",types:["change"]});
+              this.billingForecast=billingForecastFromDays(data,costIds,compensationIds,tz,today,period,Number(c.grundpreis),c.grundpreis_zeitraum,Number(c.abschlag),compensationComplete);
+              this.billingForecastConfig=c;
+            }
+          }catch{/* Billing stats are optional; leave the existing cost card intact. */}
+        }
+      }
     }catch(e){this.error=e.message||String(e);}
-    finally{this.busy=false;this.render();}
+    finally{this.busy=false;if(this.config!==c)this.refresh();else this.render();}
   }
   render(){
     const h=this._hass,c=this.config||defaults, money=moneyFor(h,c), number=numberFor(h);
@@ -303,6 +412,27 @@ class StromkostenManager extends HTMLElement {
           }else add("p",forecastLabel(h,"yearMissing"),"",fc);
           const note=add("p",forecastLabel(h,"note"),"",fc);note.style.cssText="font-size:12px;color:var(--secondary-text-color);line-height:1.5";
         }
+        if(c.billing_start){
+          const period=billingPeriod(c.billing_start,today),f=this.billingForecast;
+          if(period){
+            const fmt=new Intl.DateTimeFormat(locale(h),{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+            const dates=fmt.format(new Date(period.start+"T00:00:00Z"))+" – "+fmt.format(new Date(Date.parse(period.end)-DAY_MS));
+            const label=add("p",billingLabel(h,"period")+": "+dates,"",fc);
+            label.style.cssText="font-size:12px;color:var(--secondary-text-color);line-height:1.5";
+          }
+          if(!period||!f||!fresh||this.billingForecastConfig!==c||f.start!==period.start||f.end!==period.end){
+            add("p",billingLabel(h,"missing"),"",fc);
+          }else{
+            line(billingLabel(h,"costs"),money(f.total),fc,"calendar");
+            if(!budgetMode){
+              const settlement=Math.round(f.settlement*factor)/factor;
+              line(billingLabel(h,settlement<0?"extra":"refund"),money(Math.abs(settlement)),fc,"wallet");
+              const recommended=Math.ceil(f.recommended*factor-1e-8)/factor;
+              line(billingLabel(h,"payment"),money(Math.max(0,recommended)),fc,"wallet");
+            }
+            const note=add("p",billingLabel(h,"note"),"",fc);note.style.cssText="font-size:12px;color:var(--secondary-text-color);line-height:1.5";
+          }
+        }
       }
       const d=add("details","","history");d.open=wasOpen;
       const summary=add("summary","", "",d);icon("chevron-right",summary,"chevron");add("span",t(h,"history"),"",summary);icon("chart-bar",summary,"chart-icon");
@@ -335,6 +465,12 @@ class StromkostenManagerEditor extends HTMLElement {
     const forecastToggle=document.createElement("label");forecastToggle.style.cssText="display:flex;align-items:center;gap:8px;margin:12px 0";
     const toggle=document.createElement("input");toggle.type="checkbox";toggle.checked=c.show_forecast!==false;toggle.onchange=()=>change("show_forecast",toggle.checked);
     forecastToggle.append(toggle,document.createTextNode(forecastLabel(h,"setting")));this.append(forecastToggle);
+    const billingWrapper=document.createElement("label");billingWrapper.style.cssText="display:block;margin:12px 0";
+    billingWrapper.textContent=billingLabel(h,"start");
+    const billingInput=document.createElement("input");billingInput.type="date";billingInput.min="1900-01-01";billingInput.max="9997-12-31";billingInput.value=validBillingDate(c.billing_start)?c.billing_start:"";
+    billingInput.style.cssText="display:block;width:95%;padding:10px;margin-top:5px;color:var(--primary-text-color);background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:6px;color-scheme:light dark";
+    billingInput.addEventListener("change",()=>{if(billingInput.value&&!validBillingDate(billingInput.value))return;change("billing_start",billingInput.value);});
+    billingWrapper.append(billingInput);this.append(billingWrapper);
     const p=document.createElement("p");p.textContent=t(h,"help");this.append(p);
   }
 }
