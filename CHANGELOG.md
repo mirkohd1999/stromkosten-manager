@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Optional recurring annual billing period with configurable start date, leap-day handling and prorated fixed fees.
+- Estimated billing costs, additional payment or refund and suggested monthly instalment within the existing forecast section. Payment estimates assume twelve current instalments; no payment history is inferred.
+- Preserve the original calendar-month/year forecasts, card layout, themes and energy-flow cards.
+- Localize the new billing settings and labels across all 42 locale codes; add date, statistics, editor and rendering regression tests.
+
 ## v1.5.1
 
 - Complete UI translations across 42 European locale codes, covering all 24 official EU languages and additional languages and script variants.

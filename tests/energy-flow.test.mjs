@@ -8,8 +8,8 @@ const registry=new Map();
 const context=vm.createContext({HTMLElement:class{},navigator:{language:"de"},window:{},customElements:{get:k=>registry.get(k),define:(k,v)=>registry.set(k,v)}});
 const hook="  class DailyEnergyFlow extends EnergyFlowCard";
 assert.ok(code.includes(hook));
-vm.runInContext(code.replace(hook,"  globalThis.testEnergy = {rangeFor,reading,inventory,model,normalize,forecastFromDays,monthlyFee,comparableKeys,aggregateBuckets,trendModel,load,translations,forecastText,labels,t,forecastLabel,tr,languageKey};\n"+hook),context);
-const {rangeFor,reading,inventory,model,normalize,forecastFromDays,monthlyFee,comparableKeys,aggregateBuckets,trendModel,load,translations,forecastText,labels,t,forecastLabel,tr,languageKey}=context.testEnergy;
+vm.runInContext(code.replace(hook,"  globalThis.testEnergy = {rangeFor,reading,inventory,model,normalize,forecastFromDays,billingPeriod,billingForecastFromDays,validBillingDate,billingText,billingLabel,monthlyFee,comparableKeys,aggregateBuckets,trendModel,load,translations,forecastText,labels,t,forecastLabel,tr,languageKey};\n"+hook),context);
+const {rangeFor,reading,inventory,model,normalize,forecastFromDays,billingPeriod,billingForecastFromDays,validBillingDate,billingText,billingLabel,monthlyFee,comparableKeys,aggregateBuckets,trendModel,load,translations,forecastText,labels,t,forecastLabel,tr,languageKey}=context.testEnergy;
 const r=rangeFor(new Date("2026-12-09T12:00:00Z"),"Europe/Berlin","day");
 const stats=values=>Object.fromEntries(Object.entries(values).map(([id,change])=>[id,[{start:"2026-12-08T23:00:00Z",change}]]));
 const grid={type:"grid",flow_from:[{stat_energy_from:"g",stat_cost:"c"}],flow_to:[]};
@@ -170,7 +170,7 @@ test("all 24 official EU languages and all 42 locale codes cover every UI key",(
   assert.equal(euLocales.length,24);
   assert.equal(europeanLocales.length,42);
   for(const lang of [...new Set([...euLocales,...europeanLocales])]){
-    for(const dict of [translations,forecastText,labels]){
+    for(const dict of [translations,forecastText,billingText,labels]){
       assert.ok(dict[lang],lang+" missing");
       for(const key of Object.keys(dict.en)){
         assert.ok(Object.prototype.hasOwnProperty.call(dict[lang],key),lang+" missing "+key);
@@ -202,4 +202,59 @@ test("localized forecasts and energy cards use Home Assistant language and regio
   assert.equal(tr({language:"sr"},"daily"),"Ток енергије – Данас");
   assert.equal(forecastLabel({language:"ja"},"title"),forecastText.en.title);
   assert.equal(tr({language:"ja"},"daily"),labels.en.daily);
+});
+
+test("billing dates validate strictly and recur annually, including February 29",()=>{
+  assert.equal(validBillingDate("2026-02-29"),false);
+  assert.equal(validBillingDate("2026-2-01"),false);
+  assert.equal(validBillingDate("2024-02-29"),true);
+  assert.equal(billingPeriod("2027-07-14","2027-07-13"),null);
+  const a=billingPeriod("2025-07-14","2026-07-13");
+  assert.equal(a.start,"2025-07-14");assert.equal(a.end,"2026-07-14");
+  const b=billingPeriod("2025-07-14","2026-07-14");
+  assert.equal(b.start,"2026-07-14");assert.equal(b.end,"2027-07-14");
+  const leap=billingPeriod("2024-02-29","2027-02-28");
+  assert.equal(leap.start,"2027-02-28");assert.equal(leap.end,"2028-02-29");
+  const after=billingPeriod("2024-02-29","2028-02-29");
+  assert.equal(after.start,"2028-02-29");assert.equal(after.end,"2029-02-28");
+});
+const period=billingPeriod("2026-07-14","2026-07-17");
+const billDays={c:[14,15,16].map(day=>({start:2026+"-07-"+day+"T00:00:00Z",change:2}))};
+const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,actual+" != "+expected);
+test("billing forecast projects complete days, prorates fixed fees and compares 12 payments",()=>{
+  const f=billingForecastFromDays(billDays,["c"],[],"UTC","2026-07-17",period,12.5,"month",120,true);
+  assert.equal(f.elapsed,3);assert.equal(f.totalDays,365);
+  near(f.total,880);near(f.settlement,560);near(f.recommended,880/12);
+  const extra=billingForecastFromDays(billDays,["c"],[],"UTC","2026-07-17",period,.5,"day",30,true);
+  near(extra.total,912.5);near(extra.settlement,-552.5);
+  const yearly=billingForecastFromDays(billDays,["c"],[],"UTC","2026-07-17",period,150,"year",120,true);
+  near(yearly.total,880);
+});
+test("billing forecast refuses missing, duplicate, invalid and incomplete compensation data",()=>{
+  const run=(data=billDays,ids=["c"],exports=[],today="2026-07-17",complete=true)=>billingForecastFromDays(data,ids,exports,"UTC",today,period,12.5,"month",120,complete);
+  assert.equal(run(billDays,["c"],[],"2026-07-16"),null);
+  assert.equal(run({c:billDays.c.slice(1)}),null);
+  assert.equal(run({c:[...billDays.c,billDays.c[0]]}),null);
+  assert.equal(run({c:billDays.c.map((r,i)=>i===1?{...r,change:null}:r)}),null);
+  assert.equal(run(billDays,["c","d"]),null);
+  assert.equal(run(billDays,["c"],["e"]),null);
+  assert.equal(run(billDays,["c"],[],"2026-07-17",false),null);
+  assert.equal(run(billDays,["c"],[],"2027-07-14"),null);
+  assert.equal(run({...billDays,c:[...billDays.c,{start:"2026-07-17T00:00:00Z",change:10000}]}).total,run().total);
+});
+test("billing forecast handles local days, leap years, export compensation and negative net costs",()=>{
+  const dates=["2028-02-28T23:00:00Z","2028-02-29T23:00:00Z","2028-03-01T23:00:00Z"];
+  const data={c:dates.map(start=>({start,change:1})),e:dates.map(start=>({start,change:4}))};
+  const leap=billingPeriod("2028-02-29","2028-03-03");
+  const f=billingForecastFromDays(data,["c"],["e"],"Europe/Berlin","2028-03-03",leap,0,"day",0,true);
+  assert.equal(f.totalDays,365);near(f.total,-1095);near(f.settlement,1095);assert.equal(f.recommended,0);
+  const mid=billingPeriod("2027-07-14","2027-07-17");
+  const lf=billingForecastFromDays({c:billDays.c.map(r=>({...r,start:r.start.replace("2026","2027")}))},["c"],[],"UTC","2027-07-17",mid,1,"day",100,true);
+  assert.equal(lf.totalDays,366);near(lf.total,1098);
+});
+test("new billing labels follow the card language and its aliases",()=>{
+  assert.equal(billingLabel({locale:{language:"de-DE"}},"refund"),"Voraussichtliche Rückerstattung");
+  assert.equal(billingLabel({locale:{language:"no-NO"}},"period"),billingText.nb.period);
+  assert.equal(billingLabel({locale:{language:"sr-Latn-RS"}},"period"),billingText["sr-latn"].period);
+  assert.equal(billingLabel({locale:{language:"ja"}},"period"),billingText.en.period);
 });
