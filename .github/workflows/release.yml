@@ -22,8 +22,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.5.1 >/dev/null 2>&1; then
+          if gh release view v1.6.0 >/dev/null 2>&1; then
             echo "Release already exists"
           else
-            gh release create v1.5.1 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v1.5.1 – European Languages" --notes "Complete translations for 42 European locale codes, including all 24 official EU languages. All three cards, forecasts, energy-flow views and editors are translated. 26 regression tests. Existing features and HACS configuration remain unchanged; no new dependencies."
+            cat > "$RUNNER_TEMP/release-notes.md" <<'RELEASE_NOTES'
+          ### Neu in v1.6.0
+          - Optionaler, jährlich wiederkehrender Abrechnungszeitraum mit frei wählbarem Startdatum.
+          - Prognose der Abrechnungskosten, Nachzahlung oder Rückerstattung und monatliche Abschlagsempfehlung.
+          - Bestehendes Kartenlayout, Monats- und Jahresprognose sowie beide Energiefluss-Karten unverändert.
+          - 42 Sprachcodes und 36 automatisierte Tests.
+          
+          Die Prognose setzt vollständige Kostenstatistiken voraus und rechnet mit zwölf aktuellen Monatsabschlägen, nicht mit tatsächlichen Zahlungen.
+          RELEASE_NOTES
+            gh release create v1.6.0 dist/stromkosten-manager.js --target "$GITHUB_SHA" --title "v1.6.0 – Abrechnungsprognose" --notes-file "$RUNNER_TEMP/release-notes.md"
           fi

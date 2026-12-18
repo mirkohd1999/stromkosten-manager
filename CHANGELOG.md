@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.6.0
 
 - Optional recurring annual billing period with configurable start date, leap-day handling and prorated fixed fees.
 - Estimated billing costs, additional payment or refund and suggested monthly instalment within the existing forecast section. Payment estimates assume twelve current instalments; no payment history is inferred.
